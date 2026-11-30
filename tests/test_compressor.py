@@ -54,3 +54,25 @@ def test_compressor_strips_extended_filler_phrases() -> None:
     assert "40" in result.compressed_text
     assert "redis" in result.compressed_text.lower()
     assert result.filler_phrases >= 3
+
+
+def test_compressor_strips_email_greetings_and_near_duplicate_instructions() -> None:
+    original = (
+        "Hello team, I hope this message finds you well. I just wanted to ask if you could possibly "
+        "write a short product description for our new water bottle. The bottle is made of steel, "
+        "holds 750 ml, and keeps drinks cold for 24 hours. write the product description for our new "
+        "water bottle. It should be friendly in tone and under 60 words. Thank you so much in advance, "
+        "I really appreciate your help"
+    )
+    result = compress(original)
+
+    lowered = result.compressed_text.lower()
+    assert "hello team" not in lowered
+    assert "finds you well" not in lowered
+    assert "just wanted to ask" not in lowered
+    assert "thank you so much in advance" not in lowered
+    assert "appreciate your help" not in lowered
+    assert "750 ml" in lowered
+    assert "24 hours" in lowered
+    assert "60 words" in lowered
+    assert result.duplicate_sentences >= 1

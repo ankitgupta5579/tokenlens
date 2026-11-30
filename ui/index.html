@@ -764,6 +764,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       clearBtn.addEventListener("click", () => {
         sampleSelect.value = "";
         rawInput.value = "";
+        attachedFiles.forEach((e) => { if (e.meta && e.meta.thumbUrl) URL.revokeObjectURL(e.meta.thumbUrl); });
+        attachedFiles = [];
+        lastAttachmentsPayload = [];
+        renderFileChips();
         rawInput.focus();
         runLiveOptimize({ track: false });
       });

@@ -474,8 +474,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         monthlyGrid.innerHTML = models.map((m, idx) => {
           const pricePer1k = Number(m.input_price_per_1k || 0);
-          const monthly = (tokensSaved * (pricePer1k / 1000) * 100000);
-          const formatted = monthly >= 10 ? `$${Math.round(monthly).toLocaleString()}` : `$${monthly.toFixed(2)}`;
+          const monthlyUsd = (tokensSaved * (pricePer1k / 1000) * 100000);
+          const monthlyInr = monthlyUsd * 84.5;
+          const formattedUsd = monthlyUsd >= 10 ? `$${Math.round(monthlyUsd).toLocaleString()}` : `$${monthlyUsd.toFixed(2)}`;
+          const formattedInr = `₹${Math.round(monthlyInr).toLocaleString()}`;
           const cardCls = idx === 0
             ? 'bg-success-container/60 border border-outline-variant rounded-md p-3'
             : idx === 1
@@ -485,7 +487,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const valCls = idx === 0 ? 'text-on-success-container' : idx === 1 ? 'text-on-secondary-container' : 'text-primary';
           return `<div class="${cardCls}">
             <span class="font-label text-label-sm ${textCls} block">${UI.escapeHtml(m.name)}</span>
-            <span class="font-metric text-headline-md ${valCls} tabular-nums">${formatted}</span>
+            <span class="font-metric text-headline-md ${valCls} tabular-nums">${formattedUsd} <span class="text-body-sm opacity-80">(${formattedInr})</span></span>
             <span class="font-body text-body-sm ${textCls} block">-${Number(savingPct || 0).toFixed(0)}% input spend</span>
           </div>`;
         }).join("");
@@ -559,7 +561,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       async function runFullOptimizeAndReply() {
         const prompt = (promptInput.value || "").trim();
-        if (!prompt) return;
+        if (!prompt) {
+          UI.showToast("Enter a prompt before asking the AI.", "warning");
+          promptInput.focus();
+          return;
+        }
         askAiBtn.disabled = true;
         askAiLabel.textContent = "Generating...";
         parityBadge.textContent = "Calling AI...";
@@ -572,9 +578,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           aiResponseBody.textContent = gen.reply || "(empty response)";
           parityBadge.textContent = `${gen.provider || "AI"} · ${gen.route_tier || "auto"}`;
           responseModelBadge.textContent = `${gen.provider || "model"} · ${(gen.route_tier || "cheap").toUpperCase()} TIER`;
+          UI.showToast("AI reply generated cleanly.", "success");
           await refreshAnalyticsSummary();
         } catch (err) {
           aiResponseBody.textContent = err.message || "AI call failed.";
+          UI.showToast(`AI call error: ${err.message}`, "error");
           parityBadge.textContent = "Error";
         } finally {
           askAiBtn.disabled = false;
@@ -596,6 +604,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       promptInput.addEventListener("input", () => {
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(() => runPreview({ track: false }), 220);
+      });
+      promptInput.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          askAiBtn.click();
+        }
       });
       compressToggle.addEventListener("change", () => runPreview({ track: false }));
       askAiBtn.addEventListener("click", runFullOptimizeAndReply);

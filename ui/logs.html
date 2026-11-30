@@ -271,7 +271,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-wrap items-center gap-2">
             <div class="relative flex items-center">
               <span class="material-symbols-outlined text-on-surface-variant text-base absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-              <input id="logs-search-input" type="search" aria-label="Search activity logs" placeholder="Filter model, prompt, tier..." class="pl-9 pr-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-sm placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary w-56">
+              <input id="logs-search-input" type="search" aria-label="Search activity logs" placeholder="Filter model, route, waste, status..." class="pl-9 pr-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-sm placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary w-56">
             </div>
 
             <div class="flex items-center gap-1.5">
@@ -423,8 +423,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       logsSearchInput.addEventListener("input", filterLogs);
-      refreshBtn.addEventListener("click", loadAnalytics);
+      refreshBtn.addEventListener("click", async () => {
+        await loadAnalytics();
+        UI.showToast("Activity logs refreshed.", "info");
+      });
       exportBtn.addEventListener("click", () => {
+        if (!cachedEntries.length) {
+          UI.showToast("No activity rows to export yet.", "warning");
+          return;
+        }
         const header = ["timestamp", "model", "route_tier", "tokens_before", "tokens_after", "tokens_saved", "cost_saved", "filler_phrases", "duplicate_sentences", "verdict"];
         const lines = [header.join(",")];
         for (const row of cachedEntries) {
@@ -450,6 +457,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        UI.showToast(`Exported ${cachedEntries.length} rows to CSV.`, "success");
       });
 
       document.querySelectorAll(".log-filter-btn").forEach(btn => {

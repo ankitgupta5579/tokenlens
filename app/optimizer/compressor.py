@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 
@@ -21,13 +22,18 @@ _FILLER_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\b(i\s+hope\s+this\s+(?:message|email)\s+finds\s+you\s+well)\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(i\s+hope\s+you\s+are\s+doing\s+well(?:\s+today)?)\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(i\s+really\s+appreciate\s+your\s+help)\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b(thank\s+you\s+so\s+much\s+for\s+your\s+help)\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(thank\s+you\s+so\s+much\s+in\s+advance)\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(thank\s+you\s+in\s+advance)\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(thanks\s+in\s+advance)\b[\s,!.]*", re.IGNORECASE),
-    re.compile(r"\b(thanks\s+(?:so\s+much|a\s+lot))\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b(thanks\s+for\s+your\s+help)\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b(thanks\s+(?:so\s+much|a\s+lot)|many\s+thanks)\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(as\s+i\s+mentioned\s+earlier)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b((?:hello|hi|dear)\s+(?:there|team|everyone|assistant|ai\s+assistant))\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b((?:could|can|would)\s+you\s+(?:please|kindly))\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(i\s+(?:would\s+like|need|want)\s+you\s+to)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(if\s+you\s+don't\s+mind|would\s+you\s+mind)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(as\s+a\s+reminder|for\s+your\s+information)\b[\s,:]*", re.IGNORECASE),
     re.compile(r"\b(it\s+is\s+important\s+to\s+note\s+that)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(due\s+to\s+the\s+fact\s+that)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(at\s+this\s+point\s+in\s+time)\b[\s,]*", re.IGNORECASE),
@@ -36,6 +42,7 @@ _FILLER_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\b(kindly)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(please)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(basically|actually)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"(?:\s|^)\b(thank\s+you)\b[\s,!.]*$", re.IGNORECASE),
 )
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
@@ -108,6 +115,7 @@ def compress(text: str) -> CompressionResult:
     protected = re.sub(r"([.!?])\s*[,.!?;:]+", r"\1", protected)
     protected = re.sub(r"([.!?]\s+)[,.;:]+", r"\1", protected)
     protected = re.sub(r"^[\s,.;:!?]+", "", protected)
+    protected = re.sub(r"[\s,;:-]+$", "", protected)
     protected = re.sub(r"\s+", " ", protected).strip()
 
     restored = _restore_quotes(protected, sentinels)
@@ -117,7 +125,11 @@ def compress(text: str) -> CompressionResult:
     kept_word_sets: list[set[str]] = []
     kept: list[str] = []
     duplicate_count = 0
-    stopwords = {"a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in", "is", "it", "of", "on", "or", "our", "that", "the", "this", "to", "with", "your"}
+    stopwords = {
+        "a", "again", "also", "an", "and", "are", "as", "at", "be", "by", "for",
+        "from", "in", "is", "it", "just", "now", "of", "on", "or", "our", "that",
+        "the", "this", "to", "too", "well", "with", "your",
+    }
 
     for sentence in sentences:
         cleaned = sentence.strip()
@@ -131,7 +143,10 @@ def compress(text: str) -> CompressionResult:
         is_subset_dup = (
             len(content_words) >= 4
             and not has_num_or_neg
-            and any(content_words <= prev for prev in kept_word_sets)
+            and any(
+                len(content_words & prev) >= max(4, math.ceil(0.85 * len(content_words)))
+                for prev in kept_word_sets
+            )
         )
         if normalized in seen or is_subset_dup:
             duplicate_count += 1

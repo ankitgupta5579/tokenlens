@@ -805,6 +805,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       promptInput.addEventListener('input', scheduleAnalysis);
+      promptInput.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          runAbBtn.click();
+        }
+      });
       adaptiveToggle.addEventListener('change', () => runLiveAnalysis({ track: false }));
       fitBudgetToggle.addEventListener('change', () => { alertDismissedForCap = false; runLiveAnalysis({ track: false }); });
       budgetSlider.addEventListener('input', () => { alertDismissedForCap = false; scheduleAnalysis(); });
@@ -812,6 +818,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       copyEngineBtn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(engineCompressedView.textContent || '');
+          UI.showToast('Optimized prompt copied.', 'success');
           copyEngineBtn.textContent = 'Copied!';
           setTimeout(() => { copyEngineBtn.textContent = 'Copy'; }, 1200);
         } catch (_) {}
@@ -819,7 +826,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       runAbBtn.addEventListener('click', async () => {
         const prompt = (promptInput.value || '').trim();
-        if (!prompt) return;
+        if (!prompt) {
+          UI.showToast('Enter a prompt first to run an A/B test.', 'warning');
+          promptInput.focus();
+          return;
+        }
         runAbBtn.disabled = true;
         runAbLabel.textContent = 'Running A/B Check...';
         abVerdictPill.textContent = 'Calling AI model for both variants...';
@@ -831,8 +842,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           abAMeta.textContent = `${res.tokens_original} tokens`;
           abBMeta.textContent = `${res.tokens_optimized} tokens · ${res.similarity_pct}% match`;
           abVerdictPill.textContent = `${res.verdict} (${res.similarity_pct}% word overlap)`;
+          UI.showToast('Live A/B comparison complete.', 'success');
         } catch (err) {
           abVerdictPill.textContent = err.message || 'A/B comparison failed';
+          UI.showToast(`A/B test error: ${err.message}`, 'error');
         } finally {
           runAbBtn.disabled = false;
           runAbLabel.textContent = 'Run A/B Test';

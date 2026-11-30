@@ -464,6 +464,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         feedbackBox.classList.remove('hidden');
       }
 
+      const existingEmail = UI ? UI.getUserEmail() : '';
+      if (existingEmail) {
+        const emailEl = document.getElementById('email-input');
+        if (emailEl) emailEl.value = existingEmail;
+        feedbackText.innerHTML = 'Signed in as <strong>' + (UI ? UI.escapeHtml(existingEmail) : existingEmail) + '</strong>. <button id="signout-btn" type="button" class="underline text-primary ml-1 cursor-pointer">Sign Out</button>';
+        feedbackBox.classList.remove('hidden');
+        const soBtn = document.getElementById('signout-btn');
+        if (soBtn) {
+          soBtn.addEventListener('click', function () {
+            if (UI) UI.setUserEmail('');
+            if (emailEl) emailEl.value = '';
+            showFeedback('Signed out cleanly.');
+          });
+        }
+      }
+
       togglePasswordBtn.addEventListener('click', function () {
         const isPassword = passwordInput.type === 'password';
         passwordInput.type = isPassword ? 'text' : 'password';
