@@ -369,7 +369,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function renderRows(entries) {
         if (!entries || !entries.length) {
-          logsBody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center font-body text-body-sm text-on-surface-variant">No tracked runs yet. Run <a href="/" class="text-primary underline">Optimize &amp; Send</a> in the Playground to log your first optimization.</td></tr>';
+          logsBody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center font-body text-body-sm text-on-surface-variant">No tracked runs yet. Click <a href="/" class="text-primary underline">Optimize Prompt</a> in the Playground to log your first optimization.</td></tr>';
           logsCountPill.textContent = "0 requests";
           return;
         }
