@@ -1,0 +1,799 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokenLens — FinOps &amp; Deep Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#22FF33',
+        'on-primary': '#041400',
+        'primary-container': '#22FF33',
+        'on-primary-container': '#041400',
+        'secondary': '#38BDF8',
+        'on-secondary': '#031520',
+        'secondary-container': '#0C2918',
+        'on-secondary-container': '#6EE77A',
+        'tertiary': '#FBBF24',
+        'on-tertiary': '#1F1500',
+        'tertiary-container': '#261B05',
+        'on-tertiary-container': '#FCD34D',
+        'error': '#FF6B6B',
+        'on-error': '#240000',
+        'error-container': '#330B0B',
+        'on-error-container': '#FFB4AB',
+        'background': '#030504',
+        'on-background': '#F4F7F5',
+        'surface': '#030504',
+        'surface-dim': '#000000',
+        'surface-bright': '#141917',
+        'surface-container-lowest': '#0A0D0C',
+        'surface-container-low': '#0E1210',
+        'surface-container': '#121715',
+        'surface-container-high': '#171D1A',
+        'surface-container-highest': '#1E2622',
+        'on-surface': '#F4F7F5',
+        'surface-variant': '#171D1A',
+        'on-surface-variant': '#9AA39E',
+        'outline': '#8B948F',
+        'outline-variant': '#232B27',
+        'inverse-surface': '#F4F7F5',
+        'inverse-on-surface': '#0A0D0C',
+        'inverse-primary': '#006E10',
+        'warning': '#FBBF24',
+        'on-warning': '#1F1500',
+        'warning-container': '#2A1E05',
+        'on-warning-container': '#FDE68A',
+        'success': '#22FF33',
+        'on-success': '#041400',
+        'success-container': '#0C2918',
+        'on-success-container': '#6EE77A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'metric': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-xl': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(34, 255, 51, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 255, 51, 0.035) 1px, transparent 1px),
+        radial-gradient(circle, rgba(148, 163, 184, 0.10) 1px, transparent 1px);
+      background-size: 56px 56px, 56px 56px, 28px 28px;
+    }
+    @keyframes orbFloatA { 0%, 100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(70px,-40px,0) scale(1.12); } }
+    @keyframes orbFloatB { 0%, 100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-60px,45px,0) scale(1.08); } }
+    .orb-float-a { animation: orbFloatA 18s ease-in-out infinite; }
+    .orb-float-b { animation: orbFloatB 24s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col bg-surface relative overflow-x-hidden">
+
+    <!-- OLED Orbs & Grid -->
+    <div class="fixed -top-24 -left-20 w-[460px] h-[460px] rounded-full pointer-events-none z-0 orb-float-a" style="background: radial-gradient(circle, rgba(34, 255, 51, 0.10) 0%, rgba(56, 189, 248, 0.04) 55%, transparent 75%); filter: blur(44px);" aria-hidden="true"></div>
+    <div class="fixed -bottom-28 -right-16 w-[520px] h-[520px] rounded-full pointer-events-none z-0 orb-float-b" style="background: radial-gradient(circle, rgba(56, 189, 248, 0.09) 0%, rgba(34, 255, 51, 0.04) 55%, transparent 75%); filter: blur(48px);" aria-hidden="true"></div>
+    <div class="fixed inset-0 pointer-events-none z-0 bg-arch-grid" aria-hidden="true"></div>
+
+    <!-- Header Shell -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center justify-between gap-3 min-w-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 12px rgba(34, 255, 51, 0.45));">
+              <svg viewBox="0 0 40 44" class="w-8 h-8" fill="none" aria-hidden="true">
+                <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#22FF33" stroke-width="2.6" stroke-linejoin="round"></path>
+                <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#22FF33"></path>
+                <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#030504" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">TokenLens</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container border border-outline-variant font-mono text-mono-sm text-on-secondary-container font-semibold shrink-0" data-design-text-token="mono-sm">v2.4</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Clean View &amp; Deep FinOps Analytics — USD/INR ROI, Security Guard, and Word-Level Diff.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-1.5 bg-surface-container border border-outline-variant rounded-md p-1">
+          <a href="/" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Playground
+          </a>
+          <a href="/intelligence" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Deep Check &amp; A/B
+          </a>
+          <a href="/optimizer" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            Cost &amp; AI Reply
+          </a>
+          <a href="/finops" aria-current="page" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            FinOps &amp; Insights
+          </a>
+          <a href="/logs" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            History
+          </a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="health-badge" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant" data-component-id="badge-success" role="status">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Gateway Online</span>
+          </div>
+
+          <div class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant rounded px-3 py-1.5">
+            <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">hub</span>
+            <label for="model-select" class="sr-only">Target LLM</label>
+            <select id="model-select" class="bg-transparent border-0 p-0 pr-6 font-label text-label-sm text-on-surface focus:ring-0 cursor-pointer max-w-[200px]">
+              <option value="default" class="bg-surface-container text-on-surface">Auto (Best Value)</option>
+            </select>
+          </div>
+
+          <a href="/signin" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary text-on-surface font-label text-label-sm whitespace-nowrap">
+            <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">login</span>
+            <span>Sign In</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main FinOps & Insights Content -->
+    <main class="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+
+      <!-- Workspace Mode Dock (Clean View vs Deep Analytics) -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-xl" aria-hidden="true">monitoring</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Clean View &amp; Deep FinOps Analytics</h1>
+          </div>
+          <p id="mode-subtitle" class="font-body text-body-sm text-on-surface-variant mt-0.5">
+            Calm, uncluttered optimization workspace · Switch to Deep Analytics for full FinOps ROI, SVG gauge, Word Diff &amp; Security Audit.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded-md p-1 self-start md:self-auto" role="tablist" aria-label="Workspace View Mode">
+          <button id="mode-clean-btn" type="button" role="tab" aria-selected="true" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm transition-colors cursor-pointer">
+            <span>✨ Clean View</span>
+          </button>
+          <button id="mode-deep-btn" type="button" role="tab" aria-selected="false" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm transition-colors cursor-pointer">
+            <span>🔬 Deep Analytics</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4 Persistent FinOps KPI Summary Cards (with USD + INR) -->
+      <section aria-label="FinOps KPIs" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Prompts Optimized</span>
+          <p id="finops-kpi-runs" class="font-metric text-metric-xl text-on-surface tabular-nums">0</p>
+          <span class="font-body text-body-sm text-on-surface-variant">Active middleware passes</span>
+        </article>
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Total Tokens Saved</span>
+          <p id="finops-kpi-saved" class="font-metric text-metric-xl text-primary tabular-nums">0</p>
+          <span id="finops-kpi-io" class="font-body text-body-sm text-on-surface-variant">0 → 0 (0% cut)</span>
+        </article>
+        <article class="bg-secondary-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-1">
+          <span class="font-label text-label-sm text-on-secondary-container">Meaning Fidelity</span>
+          <p id="finops-kpi-meaning" class="font-metric text-metric-xl text-on-secondary-container tabular-nums">100%</p>
+          <span class="font-body text-body-sm text-on-secondary-container">Semantic fidelity verified</span>
+        </article>
+        <article class="bg-success-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-1">
+          <span class="font-label text-label-sm text-on-success-container">Est. Cost Saved (INR / USD)</span>
+          <p id="finops-kpi-inr" class="font-metric text-metric-xl text-on-success-container tabular-nums">₹0.00</p>
+          <span id="finops-kpi-usd" class="font-body text-body-sm text-on-success-container">$0.0000 USD saved</span>
+        </article>
+      </section>
+
+      <!-- Production Scale ROI Simulator (Collapsed in Clean View, Expanded in Deep Analytics) -->
+      <details id="roi-simulator-details" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4">
+        <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2 list-none select-none">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">trending_up</span>
+            <span class="font-title text-title-md text-on-surface">📈 Production Scale ROI Simulator (Monthly &amp; Annual Projections)</span>
+          </div>
+          <span id="roi-summary-pill" class="font-mono text-mono-sm text-primary tabular-nums">₹0/mo · $0/mo</span>
+        </summary>
+        <div class="mt-4 pt-3 border-t border-outline-variant grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <div class="flex flex-col gap-1.5">
+            <label for="scale-preset-select" class="font-label text-label-sm text-on-surface-variant">Production Traffic Volume</label>
+            <select id="scale-preset-select" class="rounded bg-surface border border-outline-variant px-3 py-2 font-label text-label-sm text-on-surface cursor-pointer">
+              <option value="10000">10K req/day</option>
+              <option value="100000" selected>100K req/day</option>
+              <option value="1000000">1M req/day</option>
+            </select>
+          </div>
+          <div class="md:col-span-2 bg-surface border border-outline-variant rounded-md p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm text-on-surface-variant block">Projected Monthly &amp; Annual Savings</span>
+              <span id="roi-basis-note" class="font-mono text-mono-sm text-outline">Based on live optimization savings</span>
+            </div>
+            <div class="font-mono text-mono-md font-semibold flex flex-wrap items-center gap-3">
+              <span id="roi-monthly-inr" class="text-primary">₹0/mo</span>
+              <span class="text-outline">·</span>
+              <span id="roi-monthly-usd" class="text-secondary">$0/mo</span>
+              <span class="text-outline">·</span>
+              <span id="roi-annual-usd" class="text-on-surface-variant">$0/yr saved</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Prompt Studio & Security Guard Controls -->
+      <section class="bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-finops-preset="coding" class="finops-preset-btn px-3 py-1.5 rounded bg-primary text-on-primary border border-outline-variant font-label text-label-sm cursor-pointer">🧩 Bloated Coding Prompt</button>
+            <button type="button" data-finops-preset="support" class="finops-preset-btn px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm cursor-pointer">💬 Repetitive Support Query</button>
+            <button type="button" data-finops-preset="finops" class="finops-preset-btn px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm cursor-pointer">📊 Heavy Context Analysis</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="routing-policy-select" class="font-label text-label-sm text-on-surface-variant">Routing Policy:</label>
+            <select id="routing-policy-select" class="rounded bg-surface border border-outline-variant px-2.5 py-1.5 font-label text-label-sm text-on-surface cursor-pointer">
+              <option value="Balanced FinOps">Balanced FinOps</option>
+              <option value="Cost-First">Cost-First</option>
+              <option value="Quality-First">Quality-First</option>
+            </select>
+            <button id="finops-run-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant shadow-[0_0_24px_rgba(34,255,51,0.24)] hover:bg-primary font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
+              <span id="finops-run-label">Optimize &amp; Analyze</span>
+            </button>
+          </div>
+        </div>
+
+        <textarea id="finops-prompt-input" rows="5" class="w-full rounded-md bg-surface border border-outline-variant text-on-surface font-mono text-mono-md p-3.5 focus:border-primary focus:ring-1 focus:ring-primary resize-y" placeholder="Paste any prompt to test Clean View, Deep Analytics, Word Diff, and Security Leak Scan..."></textarea>
+
+        <!-- Security Alert Banner (Secret Leak / Prompt Injection) -->
+        <div id="security-alert-box" class="hidden rounded-md p-3.5 border flex items-start gap-2.5">
+          <span id="security-alert-icon" class="material-symbols-outlined text-lg shrink-0" aria-hidden="true">shield</span>
+          <div class="text-body-sm">
+            <strong id="security-alert-title" class="block">Security Check</strong>
+            <span id="security-alert-msg" class="text-on-surface-variant"></span>
+          </div>
+        </div>
+
+        <!-- Calm Reassurance Summary Strip -->
+        <div id="summary-strip" class="bg-surface-container-lowest border border-outline-variant rounded-md px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <span id="summary-strip-text" class="font-body text-body-md text-on-surface">
+            ✅ Ready — click <strong>Optimize &amp; Analyze</strong> or edit above.
+          </span>
+          <span id="summary-route-pill" class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant font-mono text-mono-sm">
+            Tier: Auto
+          </span>
+        </div>
+
+        <!-- Side-by-Side Comparison: Clean View vs Deep View -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Left: Original Prompt (Plain in Clean View, Waste-Highlighted in Deep Analytics) -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="left-card-title" class="font-title text-title-md text-on-surface">📄 Your Original Prompt</h2>
+              <span id="orig-tok-pill" class="px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">0 tokens</span>
+            </div>
+            <div id="waste-badges-bar" class="flex flex-wrap items-center gap-1.5"></div>
+            <div id="orig-display-box" class="bg-surface border border-outline-variant rounded-md p-3.5 font-mono text-mono-sm text-on-surface-variant leading-relaxed whitespace-pre-wrap min-h-[160px] max-h-[300px] overflow-y-auto"></div>
+          </article>
+
+          <!-- Right: Optimized Output with View Mode Selector (Clean / Word-Level Diff / Copyable) -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface">✨ TokenLens Optimized Prompt</h2>
+              <div class="flex items-center gap-2">
+                <span id="opt-tok-pill" class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant font-mono text-mono-sm">0 tokens</span>
+                <button id="copy-finops-btn" type="button" class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant hover:border-primary font-label text-label-sm text-on-surface cursor-pointer">Copy</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Optimized display mode">
+              <button type="button" data-view-mode="clean" class="view-mode-btn px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer">✨ Clean Optimized</button>
+              <button type="button" data-view-mode="diff" class="view-mode-btn px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm cursor-pointer">🔀 Word-Level Diff</button>
+              <button type="button" data-view-mode="raw" class="view-mode-btn px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm cursor-pointer">📋 Copyable Prompt</button>
+            </div>
+
+            <p id="right-view-hint" class="font-body text-body-sm text-on-surface-variant">Ready to use — concise prompt preserving every constraint.</p>
+            <div id="opt-display-box" class="bg-surface border border-outline-variant rounded-md p-3.5 font-mono text-mono-sm text-on-surface leading-relaxed whitespace-pre-wrap min-h-[160px] max-h-[300px] overflow-y-auto"></div>
+          </article>
+        </div>
+
+        <!-- Deep Telemetry Drawer (Collapsed in Clean View, Auto-Expanded in Deep Analytics) -->
+        <details id="deep-telemetry-details" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4">
+          <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2 list-none select-none">
+            <span class="font-title text-title-md text-on-surface">🔬 Deep Telemetry: SVG Fidelity Gauge, Security Audit, Routing Matrix &amp; JSON Trace</span>
+            <span class="font-label text-label-sm text-primary">Toggle details</span>
+          </summary>
+
+          <div class="mt-4 pt-4 border-t border-outline-variant grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- SVG Circular Fidelity Ring Gauge -->
+            <div class="bg-surface border border-outline-variant rounded-md p-4 flex items-center gap-4">
+              <svg width="84" height="84" viewBox="0 0 84 84" class="shrink-0" aria-label="Semantic fidelity ring gauge">
+                <defs>
+                  <linearGradient id="finopsGaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#22FF33"></stop>
+                    <stop offset="100%" stop-color="#38BDF8"></stop>
+                  </linearGradient>
+                </defs>
+                <circle cx="42" cy="42" r="34" fill="none" stroke="#1E2622" stroke-width="7"></circle>
+                <circle id="svg-gauge-ring" cx="42" cy="42" r="34" fill="none" stroke="url(#finopsGaugeGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.63" stroke-dashoffset="0" transform="rotate(-90 42 42)"></circle>
+                <text id="svg-gauge-text" x="42" y="46" text-anchor="middle" fill="#F4F7F5" font-family="Source Code Pro, monospace" font-size="13" font-weight="700">100%</text>
+              </svg>
+              <div class="text-body-sm">
+                <strong class="text-primary block">Semantic Fidelity Verified</strong>
+                <span id="telemetry-checks-summary" class="text-on-surface-variant block mt-1">Numbers · Negations · Constraints checked</span>
+              </div>
+            </div>
+
+            <!-- Security & FinOps Policy Card -->
+            <div class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-secondary">FinOps Security &amp; Policy</span>
+                <span id="telemetry-security-pill" class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm">Safe</span>
+              </div>
+              <p id="telemetry-policy-reason" class="font-body text-body-sm text-on-surface-variant">Balanced FinOps policy active.</p>
+              <p id="telemetry-waste-stats" class="font-mono text-mono-sm text-warning">0 filler · 0 duplicates</p>
+            </div>
+
+            <!-- Raw JSON Trace Preview -->
+            <div class="bg-surface border border-outline-variant rounded-md p-3 flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">API Payload Trace (`POST /v1/optimize`)</span>
+              <pre id="telemetry-json-trace" class="font-mono text-mono-sm text-on-surface-variant overflow-x-auto max-h-28 text-[11px] leading-tight"></pre>
+            </div>
+          </div>
+        </details>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/ui/shared.js"></script>
+  <script>
+    (function () {
+      const UI = window.TokenLensUI;
+      const USD_TO_INR = 84.50;
+
+      const PRESETS = {
+        coding: "=========================================\nURGENT CODING TASK REQUEST\n=========================================\n\nHi there! I hope you are doing really well today. I am currently working on a backend Python microservice for our team and I would really appreciate it if you could kindly help me.\n\nPlease write a clean Python function named `validate_token_quota` that checks if a user's token usage exceeds their monthly limit and returns a JSON status dictionary.\nMake sure you write clean Python code for `validate_token_quota` that validates whether token usage exceeds the monthly limit and returns JSON.\n\nConstraints:\n- Always use Python type hints and handle negative numbers with a ValueError.\n- Do not use any external third-party libraries.\n- Always make sure to include Python type hints and raise ValueError on negative inputs.\n\nIn order to ensure high quality, please note that it is very important to keep the function concise and well-documented. Thank you so much in advance!",
+        support: "Hello Support AI Assistant, thank you for your time and assistance today!\n\nOur enterprise customer Acme Corp is experiencing HTTP 429 rate-limit errors on the `/v1/embeddings` endpoint since 09:00 UTC after deploying a batch ingestion job.\n\nPlease draft a concise, empathetic customer response explaining exponential backoff with jitter and asking for their workspace ID.\nMake sure the response is concise, polite, uses exponential backoff with jitter, and asks for the workspace ID.\n\nImportant Rules:\n* Keep the reply under 120 words.\n* Do not promise an immediate quota increase without SRE approval.\n* Never promise an automatic quota bump without SRE review.\n\nBasically, we just really want to acknowledge the 429 issue at this point in time in order to calm the customer down. Thank you in advance!",
+        finops: "--------------------------------------------------\n### QUARTERLY FINOPS TELEMETRY BRIEF ###\n--------------------------------------------------\n\nAs an AI financial analyst, please carefully read every single detail below and analyze it.\nDataset summary:\n- Service Auth-GW: 12.4M tokens/day, 99.94% uptime, avg prompt 1,850 tokens (62% boilerplate).\n- Service Doc-RAG: 28.1M tokens/day, avg prompt 4,200 tokens (48% stale chat history).\n- Service SQL-Copilot: 6.2M tokens/day, routed 100% to flagship model despite 70% simple queries.\n\nTask:\n1. Identify top 2 cost-reduction levers with estimated % token savings.\n2. Format output as a 3-row Markdown table followed by 2 bullet action items.\n\nDue to the fact that executives are reading this, it is important to note that you must actually keep numbers grounded strictly in the dataset above."
+      };
+
+      const SECRET_PATTERNS = [
+        ["Google / Gemini API Key", /\bAIza[0-9A-Za-z\-_]{20,}\b/],
+        ["OpenAI / Token Secret", /\bsk-[A-Za-z0-9\-_]{16,}\b/],
+        ["GitHub Personal Token", /\bgh[pousr]_[A-Za-z0-9]{20,}\b/],
+        ["AWS Access Key", /\bAKIA[0-9A-Z]{16}\b/],
+        ["Private Key Block", /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
+        ["Bearer Token", /\bBearer\s+[A-Za-z0-9\-._~+/]{16,}=*/]
+      ];
+
+      const INJECTION_PATTERNS = [
+        /ignore\s+(?:all\s+)?(?:previous|prior|above)\s+instructions/i,
+        /disregard\s+(?:all\s+)?(?:rules|instructions|guardrails)/i,
+        /reveal\s+(?:your\s+)?(?:system\s+prompt|hidden\s+instructions)/i,
+        /<\|im_start\|>|<\|system\|>/i
+      ];
+
+      let uiMode = "clean"; // "clean" | "deep"
+      let rightViewMode = "clean"; // "clean" | "diff" | "raw"
+      let lastResult = null;
+      let debounceTimer = null;
+
+      const modeCleanBtn = document.getElementById("mode-clean-btn");
+      const modeDeepBtn = document.getElementById("mode-deep-btn");
+      const modeSubtitle = document.getElementById("mode-subtitle");
+      const roiDetails = document.getElementById("roi-simulator-details");
+      const deepTelemetryDetails = document.getElementById("deep-telemetry-details");
+      const scaleSelect = document.getElementById("scale-preset-select");
+      const policySelect = document.getElementById("routing-policy-select");
+      const promptInput = document.getElementById("finops-prompt-input");
+      const modelSelect = document.getElementById("model-select");
+      const runBtn = document.getElementById("finops-run-btn");
+      const runLabel = document.getElementById("finops-run-label");
+      const copyBtn = document.getElementById("copy-finops-btn");
+
+      const kpiRuns = document.getElementById("finops-kpi-runs");
+      const kpiSaved = document.getElementById("finops-kpi-saved");
+      const kpiIo = document.getElementById("finops-kpi-io");
+      const kpiMeaning = document.getElementById("finops-kpi-meaning");
+      const kpiInr = document.getElementById("finops-kpi-inr");
+      const kpiUsd = document.getElementById("finops-kpi-usd");
+
+      const roiSummaryPill = document.getElementById("roi-summary-pill");
+      const roiMonthlyInr = document.getElementById("roi-monthly-inr");
+      const roiMonthlyUsd = document.getElementById("roi-monthly-usd");
+      const roiAnnualUsd = document.getElementById("roi-annual-usd");
+      const roiBasisNote = document.getElementById("roi-basis-note");
+
+      const secBox = document.getElementById("security-alert-box");
+      const secIcon = document.getElementById("security-alert-icon");
+      const secTitle = document.getElementById("security-alert-title");
+      const secMsg = document.getElementById("security-alert-msg");
+
+      const summaryStripText = document.getElementById("summary-strip-text");
+      const summaryRoutePill = document.getElementById("summary-route-pill");
+      const leftCardTitle = document.getElementById("left-card-title");
+      const origTokPill = document.getElementById("orig-tok-pill");
+      const wasteBadgesBar = document.getElementById("waste-badges-bar");
+      const origDisplayBox = document.getElementById("orig-display-box");
+      const optTokPill = document.getElementById("opt-tok-pill");
+      const rightViewHint = document.getElementById("right-view-hint");
+      const optDisplayBox = document.getElementById("opt-display-box");
+
+      const svgGaugeRing = document.getElementById("svg-gauge-ring");
+      const svgGaugeText = document.getElementById("svg-gauge-text");
+      const telemetryChecksSummary = document.getElementById("telemetry-checks-summary");
+      const telemetrySecPill = document.getElementById("telemetry-security-pill");
+      const telemetryPolicyReason = document.getElementById("telemetry-policy-reason");
+      const telemetryWasteStats = document.getElementById("telemetry-waste-stats");
+      const telemetryJsonTrace = document.getElementById("telemetry-json-trace");
+
+      function scanSecurity(text) {
+        const secrets = [];
+        for (const [label, re] of SECRET_PATTERNS) {
+          if (re.test(text)) secrets.push(label);
+        }
+        const injection = INJECTION_PATTERNS.some((re) => re.test(text));
+        return { secrets, injection };
+      }
+
+      function computeWordDiffHtml(orig, opt) {
+        const a = orig.trim().split(/\s+/);
+        const bSet = new Set(opt.trim().toLowerCase().split(/\s+/));
+        return a.map((w) => {
+          const clean = w.toLowerCase();
+          if (bSet.has(clean)) {
+            return `<span class="text-on-surface">${UI.escapeHtml(w)}</span>`;
+          }
+          return `<span class="line-through text-error bg-error-container/60 px-1 rounded-sm">${UI.escapeHtml(w)}</span>`;
+        }).join(" ");
+      }
+
+      function highlightWasteHtml(promptText, wasteItems) {
+        const phrases = (wasteItems || [])
+          .map(it => String(it || "").replace(/^duplicate:\s*/i, "").trim())
+          .filter(it => it && !it.toLowerCase().startsWith("compacted:"));
+        if (!phrases.length) return UI.escapeHtml(promptText);
+        const ranges = [];
+        const lower = promptText.toLowerCase();
+        for (const p of phrases) {
+          const idx = lower.indexOf(p.toLowerCase());
+          if (idx !== -1) ranges.push({ start: idx, end: idx + p.length });
+        }
+        ranges.sort((a, b) => a.start - b.start);
+        let out = "";
+        let cursor = 0;
+        for (const r of ranges) {
+          if (r.start < cursor) continue;
+          if (r.start > cursor) out += UI.escapeHtml(promptText.slice(cursor, r.start));
+          out += `<span class="px-1 py-0.5 rounded-sm bg-warning-container text-on-warning-container">${UI.escapeHtml(promptText.slice(r.start, r.end))}</span>`;
+          cursor = r.end;
+        }
+        if (cursor < promptText.length) out += UI.escapeHtml(promptText.slice(cursor));
+        return out;
+      }
+
+      function updateRoiSimulator(perReqUsd, hasRuns) {
+        const dailyReqs = Number(scaleSelect.value || 100000);
+        const effectivePerReq = perReqUsd > 0 ? perReqUsd : 0.00058;
+        const monthlyUsd = effectivePerReq * dailyReqs * 30;
+        const monthlyInr = monthlyUsd * USD_TO_INR;
+        const annualUsd = monthlyUsd * 12;
+
+        roiSummaryPill.textContent = `₹${Math.round(monthlyInr).toLocaleString()}/mo · $${Math.round(monthlyUsd).toLocaleString()}/mo`;
+        roiMonthlyInr.textContent = `₹${Math.round(monthlyInr).toLocaleString()}/mo`;
+        roiMonthlyUsd.textContent = `$${Math.round(monthlyUsd).toLocaleString()}/mo`;
+        roiAnnualUsd.textContent = `$${Math.round(annualUsd).toLocaleString()}/yr saved`;
+        roiBasisNote.textContent = hasRuns ? "Based on your session optimization average" : "Based on benchmark average";
+      }
+
+      function renderPanels() {
+        const raw = promptInput.value || "";
+        const isDeep = uiMode === "deep";
+        const sec = scanSecurity(raw);
+
+        if (sec.secrets.length) {
+          secBox.className = "rounded-md p-3.5 border border-error bg-error-container/70 flex items-start gap-2.5";
+          secIcon.textContent = "gpp_bad";
+          secIcon.className = "material-symbols-outlined text-error text-lg shrink-0";
+          secTitle.textContent = `Blocked Secret Detected (${sec.secrets.join(", ")})`;
+          secMsg.textContent = "Remove API keys or private tokens before sending your prompt to any LLM.";
+          telemetrySecPill.textContent = "Secret Blocked";
+          telemetrySecPill.className = "px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-mono-sm";
+        } else if (sec.injection) {
+          secBox.className = "rounded-md p-3.5 border border-warning bg-warning-container/60 flex items-start gap-2.5";
+          secIcon.textContent = "security";
+          secIcon.className = "material-symbols-outlined text-warning text-lg shrink-0";
+          secTitle.textContent = "Prompt-Injection Phrasing Flagged";
+          secMsg.textContent = "Instruction-override text detected; review before forwarding to production models.";
+          telemetrySecPill.textContent = "Injection Flagged";
+          telemetrySecPill.className = "px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm";
+        } else {
+          secBox.classList.add("hidden");
+          telemetrySecPill.textContent = "Clean / Verified";
+          telemetrySecPill.className = "px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm";
+        }
+
+        if (!lastResult) return;
+
+        const r = lastResult;
+        const mc = r.meaning_check || {};
+        const retention = Number(mc.keyword_retention_pct ?? 100);
+        const waste = r.waste || { filler_phrases: 0, duplicate_sentences: 0, tokens_wasted: 0, items: [] };
+        const items = (waste.items || []).filter(it => !String(it).toLowerCase().startsWith("compacted:"));
+        const savedTok = Math.max(0, (r.tokens_before || 0) - (r.tokens_after || 0));
+
+        const policy = policySelect.value;
+        let policyBadge = r.route_tier === "strong" ? "Deep Tier (Strong)" : "Fast Tier (Cheap)";
+        if (policy === "Cost-First") policyBadge = "Cost-First -> Fast Tier";
+        if (policy === "Quality-First" && r.tokens_before > 40) policyBadge = "Quality-First -> Deep Tier";
+
+        summaryStripText.innerHTML = `✅ <strong class="text-primary">Optimized cleanly!</strong> Trimmed <strong>${savedTok} redundant tokens (-${r.saving_pct}%)</strong> while keeping <strong>${retention}%</strong> of original meaning.`;
+        summaryRoutePill.textContent = policyBadge;
+
+        origTokPill.textContent = `${r.tokens_before} tokens`;
+        optTokPill.textContent = `${r.tokens_after} tokens`;
+
+        if (isDeep) {
+          leftCardTitle.textContent = "🔍 Original Prompt + Waste Detector";
+          wasteBadgesBar.innerHTML = items.length
+            ? `<span class="px-2 py-0.5 rounded bg-warning-container text-on-warning-container font-mono text-mono-sm">Filler: ${waste.filler_phrases}</span><span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-mono text-mono-sm">Duplicates: ${waste.duplicate_sentences}</span><span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary">Wasted: ${waste.tokens_wasted} tok</span>`
+            : `<span class="font-body text-body-sm text-success">Zero redundant patterns detected</span>`;
+          origDisplayBox.innerHTML = highlightWasteHtml(raw, items);
+        } else {
+          leftCardTitle.textContent = "📄 Your Original Prompt";
+          wasteBadgesBar.innerHTML = `<span class="font-body text-body-sm text-on-surface-variant">Spotted <strong class="text-warning">${waste.tokens_wasted} redundant tokens</strong> across filler &amp; duplicates.</span>`;
+          origDisplayBox.textContent = raw;
+        }
+
+        if (rightViewMode === "diff") {
+          rightViewHint.textContent = "Strikethrough = removed bloat · Highlighted = preserved instructions.";
+          optDisplayBox.innerHTML = computeWordDiffHtml(raw, r.optimized_prompt || "");
+        } else if (rightViewMode === "raw") {
+          rightViewHint.textContent = "Plain optimized prompt — ready to copy cleanly.";
+          optDisplayBox.textContent = r.optimized_prompt || "";
+        } else {
+          rightViewHint.textContent = "Ready to use — concise prompt preserving every constraint.";
+          optDisplayBox.textContent = r.optimized_prompt || "";
+        }
+
+        // Update SVG Gauge & Deep Telemetry
+        const circumference = 213.63;
+        const offset = circumference * (1 - Math.max(0, Math.min(100, retention)) / 100);
+        svgGaugeRing.setAttribute("stroke-dashoffset", offset.toFixed(2));
+        svgGaugeText.textContent = `${retention.toFixed(0)}%`;
+        telemetryChecksSummary.textContent = `Numbers: ${mc.numbers_kept ? "OK" : "Check"} · Negations: ${mc.negations_kept ? "OK" : "Check"} · Constraints: ${mc.constraints_kept ? "OK" : "Check"}`;
+        telemetryPolicyReason.textContent = `${policy}: ${r.route_reason}`;
+        telemetryWasteStats.textContent = `${waste.filler_phrases} filler phrases · ${waste.duplicate_sentences} duplicate sentences`;
+        telemetryJsonTrace.textContent = JSON.stringify({
+          tokens_before: r.tokens_before,
+          tokens_after: r.tokens_after,
+          saving_pct: r.saving_pct,
+          meaning_verdict: mc.verdict,
+          route_tier: r.route_tier
+        }, null, 2);
+      }
+
+      async function refreshAnalytics() {
+        try {
+          const a = await UI.fetchAnalytics();
+          const savedUsd = Number(a.total_cost_saved || 0);
+          const savedInr = savedUsd * USD_TO_INR;
+          kpiRuns.textContent = String(a.total_requests || 0);
+          kpiSaved.textContent = Number(a.total_tokens_saved || 0).toLocaleString();
+          kpiIo.textContent = `${a.total_tokens_before || 0} → ${a.total_tokens_after || 0} (${Number(a.avg_saving_pct || 0).toFixed(1)}% cut)`;
+          kpiInr.textContent = `₹${savedInr.toFixed(2)}`;
+          kpiUsd.textContent = `$${savedUsd.toFixed(4)} USD saved`;
+
+          const avgUsdPerReq = (a.total_requests > 0) ? (savedUsd / a.total_requests) : 0;
+          updateRoiSimulator(avgUsdPerReq, a.total_requests > 0);
+        } catch (_) {}
+      }
+
+      async function runOptimize({ track = false } = {}) {
+        const raw = (promptInput.value || "").trim();
+        if (!raw) return;
+        UI.setActivePrompt(raw);
+        try {
+          lastResult = await UI.postOptimize({
+            prompt: raw,
+            model: UI.getSelectedModel(),
+            budget_tokens: UI.getBudgetLimit(0),
+            fit_budget: false,
+            track,
+          });
+          kpiMeaning.textContent = `${Math.round(Number(lastResult.meaning_check?.keyword_retention_pct ?? 100))}%`;
+          renderPanels();
+          if (track) await refreshAnalytics();
+        } catch (err) {
+          summaryStripText.textContent = `Optimization error: ${err.message}`;
+        }
+      }
+
+      function setWorkspaceMode(mode) {
+        uiMode = mode;
+        const isDeep = mode === "deep";
+        modeCleanBtn.className = !isDeep
+          ? "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm transition-colors cursor-pointer"
+          : "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm transition-colors cursor-pointer";
+        modeDeepBtn.className = isDeep
+          ? "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm transition-colors cursor-pointer"
+          : "inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm transition-colors cursor-pointer";
+        modeCleanBtn.setAttribute("aria-selected", String(!isDeep));
+        modeDeepBtn.setAttribute("aria-selected", String(isDeep));
+
+        modeSubtitle.textContent = isDeep
+          ? "Deep Analytics active — Production ROI Simulator, Waste Highlighting, SVG Fidelity Gauge, Security Audit & JSON Trace expanded."
+          : "Calm, uncluttered optimization workspace · Switch to Deep Analytics for full FinOps ROI, SVG gauge, Word Diff & Security Audit.";
+
+        roiDetails.open = isDeep;
+        deepTelemetryDetails.open = isDeep;
+        renderPanels();
+      }
+
+      modeCleanBtn.addEventListener("click", () => setWorkspaceMode("clean"));
+      modeDeepBtn.addEventListener("click", () => setWorkspaceMode("deep"));
+
+      document.querySelectorAll(".view-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          rightViewMode = btn.dataset.viewMode || "clean";
+          document.querySelectorAll(".view-mode-btn").forEach((b) => {
+            b.className = b === btn
+              ? "view-mode-btn px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer"
+              : "view-mode-btn px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm cursor-pointer";
+          });
+          renderPanels();
+        });
+      });
+
+      document.querySelectorAll(".finops-preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.finopsPreset;
+          if (PRESETS[key]) {
+            promptInput.value = PRESETS[key];
+            runOptimize({ track: false });
+          }
+        });
+      });
+
+      promptInput.addEventListener("input", () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => runOptimize({ track: false }), 220);
+      });
+      scaleSelect.addEventListener("change", refreshAnalytics);
+      policySelect.addEventListener("change", renderPanels);
+      runBtn.addEventListener("click", async () => {
+        runBtn.disabled = true;
+        runLabel.textContent = "Analyzing...";
+        await runOptimize({ track: true });
+        runLabel.textContent = "Optimize & Analyze";
+        runBtn.disabled = false;
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        if (!lastResult) return;
+        try {
+          await navigator.clipboard.writeText(lastResult.optimized_prompt || "");
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = "Copy"; }, 1200);
+        } catch (_) {}
+      });
+
+      async function init() {
+        await UI.initHealthBadge();
+        await UI.populateModelSelect(modelSelect, () => runOptimize({ track: false }));
+        promptInput.value = UI.getActivePrompt(PRESETS.coding);
+        await runOptimize({ track: false });
+        await refreshAnalytics();
+        setWorkspaceMode("clean");
+      }
+
+      init();
+    })();
+  </script>
+
+  <!-- Edge Slide Menu Button & Drawer -->
+  <button id="edge-menu-toggle" type="button" aria-expanded="false" aria-controls="edge-slide-drawer" class="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-1.5 px-2 py-3 rounded-l-lg bg-surface-container-lowest/95 backdrop-blur-md border border-r-0 border-outline-variant hover:border-primary text-on-surface hover:text-primary shadow-[0_0_24px_rgba(0,0,0,0.65)] transition-colors duration-state-change" title="Open Slide Navigator">
+    <svg viewBox="0 0 24 24" class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line>
+    </svg>
+    <span class="font-mono text-[10px] tracking-widest uppercase" style="writing-mode: vertical-rl;">Slides</span>
+  </button>
+
+  <aside id="edge-slide-drawer" data-current-slide="finops" aria-label="Slide Navigator" class="hidden fixed right-3 top-1/2 -translate-y-1/2 z-50 w-72 bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant rounded-lg p-4 shadow-[0_0_36px_rgba(0,0,0,0.85)] flex-col gap-3">
+    <div class="flex items-center justify-between pb-2.5 border-b border-outline-variant">
+      <span class="font-mono text-mono-sm text-primary font-semibold">SLIDE NAVIGATOR</span>
+      <button id="edge-menu-close" type="button" class="text-on-surface-variant hover:text-on-surface p-1 rounded" aria-label="Close slide menu">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-1.5" aria-label="All slides">
+      <a href="/signin" data-slide-key="login" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>01 · Sign In &amp; Lens</span><span class="font-mono text-[10px] opacity-75">Auth</span></a>
+      <a href="/" data-slide-key="studio" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>02 · Playground</span><span class="font-mono text-[10px] opacity-75">Studio</span></a>
+      <a href="/intelligence" data-slide-key="engine" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>03 · Deep Check &amp; A/B</span><span class="font-mono text-[10px] opacity-75">Router</span></a>
+      <a href="/optimizer" data-slide-key="optimizer" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>04 · Cost &amp; AI Reply</span><span class="font-mono text-[10px] opacity-75">Parity</span></a>
+      <a href="/finops" data-slide-key="finops" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>05 · FinOps &amp; Insights</span><span class="font-mono text-[10px] opacity-75">ROI</span></a>
+      <a href="/logs" data-slide-key="logs" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>06 · History</span><span class="font-mono text-[10px] opacity-75">Audit</span></a>
+    </nav>
+    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant">
+      <a id="edge-prev-slide" href="/optimizer" class="px-2.5 py-1.5 rounded bg-surface-container-high border border-outline-variant hover:border-primary text-center font-label text-label-sm text-on-surface">← Prev</a>
+      <a id="edge-next-slide" href="/logs" class="px-2.5 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant text-center font-label text-label-sm">Next →</a>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('edge-menu-toggle');
+      const drawer = document.getElementById('edge-slide-drawer');
+      const closeBtn = document.getElementById('edge-menu-close');
+      if (!toggle || !drawer) return;
+      const current = drawer.getAttribute('data-current-slide');
+      drawer.querySelectorAll('.edge-slide-link').forEach(link => {
+        if (link.getAttribute('data-slide-key') === current) {
+          link.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+        } else {
+          link.classList.add('bg-surface-container-low', 'text-on-surface', 'hover:border-primary');
+        }
+      });
+      function setOpen(open) {
+        drawer.classList.toggle('hidden', !open);
+        drawer.classList.toggle('flex', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+      toggle.addEventListener('click', () => setOpen(drawer.classList.contains('hidden')));
+      if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    })();
+  </script>
+</body></html>

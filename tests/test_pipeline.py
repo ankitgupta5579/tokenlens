@@ -59,7 +59,7 @@ def test_optimize_endpoint_returns_full_contract() -> None:
     assert ui_resp.status_code == 200
     assert "TokenLens" in ui_resp.text
 
-    for route in ("/intelligence", "/optimizer", "/logs", "/signin", "/ui/shared.js"):
+    for route in ("/intelligence", "/optimizer", "/finops", "/logs", "/signin", "/ui/shared.js"):
         assert client.get(route).status_code == 200
 
     resp = client.post(

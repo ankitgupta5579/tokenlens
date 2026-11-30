@@ -70,6 +70,12 @@ def serve_optimizer() -> FileResponse:
     return FileResponse(_UI_DIR / "optimizer.html")
 
 
+@app.get("/finops", include_in_schema=False)
+def serve_finops() -> FileResponse:
+    """Serve the Clean View & Deep FinOps Analytics UI."""
+    return FileResponse(_UI_DIR / "finops.html")
+
+
 @app.get("/logs", include_in_schema=False)
 def serve_logs() -> FileResponse:
     """Serve the Activity Logs UI."""
