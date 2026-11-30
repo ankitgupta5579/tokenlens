@@ -173,7 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Shared Top Shell -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3 shrink-0">
+        <a href="/" title="Refresh TokenLens" onclick="event.preventDefault(); window.location.reload();" class="flex items-center gap-3 shrink-0 cursor-pointer hover:opacity-90 transition-opacity">
           <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 12px rgba(34, 255, 51, 0.45));">
             <svg viewBox="0 0 40 44" class="w-8 h-8" fill="none" aria-hidden="true">
               <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#22FF33" stroke-width="2.6" stroke-linejoin="round"></path>
@@ -185,7 +185,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-headline text-headline-md text-on-surface whitespace-nowrap" data-design-text-token="headline-md">TokenLens</span>
             <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container border border-outline-variant font-mono text-mono-sm text-on-secondary-container font-semibold shrink-0" data-design-text-token="mono-sm">v2.4</span>
           </div>
-        </div>
+        </a>
 
         <nav aria-label="Primary navigation" class="flex flex-nowrap items-center gap-1 overflow-x-auto bg-surface-container border border-outline-variant rounded-md p-1 max-w-full">
           <a href="/" aria-current="page" class="px-2.5 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">

@@ -201,7 +201,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Minimalist Top Command Bar -->
     <header class="relative z-10 w-full border-b border-outline-variant bg-surface-container-lowest/90 backdrop-blur-md">
       <div class="w-full max-w-[1440px] mx-auto px-6 py-4 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
+        <a href="/signin" title="Refresh TokenLens" onclick="event.preventDefault(); window.location.reload();" class="flex items-center gap-3 cursor-pointer hover:opacity-90 transition-opacity">
           <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 12px rgba(34, 255, 51, 0.35));">
             <svg viewBox="0 0 40 44" class="w-8 h-8" fill="none" aria-hidden="true">
               <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#22FF33" stroke-width="2.6" stroke-linejoin="round"></path>
@@ -213,7 +213,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">TokenLens</span>
             <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container border border-outline-variant font-semibold" data-design-text-token="mono-sm">v2.4</span>
           </div>
-        </div>
+        </a>
 
         <div class="flex items-center gap-3">
           <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant" role="status">
