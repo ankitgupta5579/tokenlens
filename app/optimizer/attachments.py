@@ -108,7 +108,7 @@ def _estimate_vision_tokens(width: int, height: int) -> int:
 
 
 def _compress_text_file(text: str, ext: str) -> tuple[str, str]:
-    """Compress text, JSON, or code/log files cleanly without dropping logic."""
+    """Compress text, JSON, markup, CSV, or code/log files cleanly without dropping logic."""
     if ext == ".json":
         try:
             parsed = json.loads(text)
@@ -121,15 +121,36 @@ def _compress_text_file(text: str, ext: str) -> tuple[str, str]:
         res = compress(text)
         return res.compressed_text, "Removed filler phrases, duplicate sentences, and extra spaces"
 
+    if ext in {".html", ".htm", ".xml"}:
+        stripped = re.sub(r"<!--[\s\S]*?-->", "", text)
+        stripped = re.sub(r">\s+<", "><", stripped)
+        stripped = re.sub(r"[ \t]+", " ", stripped).strip()
+        return stripped, "Stripped HTML/XML comments and collapsed inter-tag whitespace"
+
+    if ext == ".csv":
+        csv_lines = [
+            re.sub(r"[ \t]*,[ \t]*", ",", line.strip())
+            for line in text.splitlines()
+            if line.strip()
+        ]
+        return "\n".join(csv_lines), "Trimmed CSV column padding and blank rows"
+
     lines = [line.rstrip() for line in text.splitlines()]
     deduped: list[str] = []
     blank_run = 0
     prev_line: str | None = None
+    hash_comment_exts = {".py", ".yaml", ".yml", ".toml", ".ini", ".env"}
+    slash_comment_exts = {".js", ".ts", ".tsx", ".jsx", ".css"}
     for line in lines:
-        if not line.strip():
+        s = line.strip()
+        if not s:
             blank_run += 1
             if blank_run <= 1:
                 deduped.append("")
+            continue
+        if ext in hash_comment_exts and s.startswith("#") and not s.startswith("#!"):
+            continue
+        if ext in slash_comment_exts and s.startswith("//"):
             continue
         blank_run = 0
         if ext == ".log" and line == prev_line:
@@ -138,7 +159,7 @@ def _compress_text_file(text: str, ext: str) -> tuple[str, str]:
         deduped.append(line)
 
     compressed = "\n".join(deduped).strip()
-    return compressed, "Trimmed trailing spaces, extra blank lines, and repeated log lines"
+    return compressed, "Removed standalone comments, trailing spaces, extra blank lines, and log duplicates"
 
 
 def _saving_pct(before: int, after: int) -> float:

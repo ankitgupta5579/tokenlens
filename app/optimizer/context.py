@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from app.optimizer.compressor import compress
+from app.optimizer.compressor import _dedupe_clauses, compress
 from app.optimizer.tokens import count_tokens
 
 _WORD_RE = re.compile(r"[a-z0-9]+")
@@ -56,13 +56,14 @@ def trim_context(
 
     tokens_before = _message_tokens(messages, encoding_name)
 
-    compressed_msgs = [
-        ContextMessageItem(
-            role=msg.role,
-            content=compress(msg.content).compressed_text or msg.content.strip(),
-        )
-        for msg in messages
-    ]
+    compressed_msgs = []
+    for idx, msg in enumerate(messages):
+        text_out = compress(msg.content).compressed_text or msg.content.strip()
+        if max_tokens > 0 and msg.role != "system" and idx < len(messages) - 1:
+            deduped_text, _ = _dedupe_clauses(text_out)
+            if deduped_text:
+                text_out = deduped_text
+        compressed_msgs.append(ContextMessageItem(role=msg.role, content=text_out))
 
     if max_tokens <= 0:
         tokens_after = _message_tokens(compressed_msgs, encoding_name)

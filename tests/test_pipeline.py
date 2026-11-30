@@ -307,3 +307,17 @@ def test_optimize_cache_respects_track_flag() -> None:
     r2 = local_pipeline.optimize(req_tracked)
     assert r1.optimized_prompt == r2.optimized_prompt
     assert local_pipeline.get_analytics().total_requests == 1
+
+
+def test_attachment_compression_strips_comments_and_csv_padding() -> None:
+    from app.optimizer.attachments import analyze_attachment
+
+    py_src = b"# full line comment explaining config\nx = 1\n\n\n# another comment\ny = 2\n"
+    py_res = analyze_attachment("script.py", py_src)
+    assert py_res.tokens_after < py_res.tokens_before
+    assert "# full line comment" not in (py_res.optimized_preview or "")
+
+    csv_src = b"name ,  score ,  tier \n\nAlice ,  95 ,  pro \n"
+    csv_res = analyze_attachment("scores.csv", csv_src)
+    assert csv_res.tokens_after < csv_res.tokens_before
+    assert "Alice,95,pro" in (csv_res.optimized_preview or "")

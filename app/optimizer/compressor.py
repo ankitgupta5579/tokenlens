@@ -59,6 +59,19 @@ _LOSSLESS_CONNECTOR_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\ba\s+large\s+number\s+of\b", re.IGNORECASE), "many"),
     (re.compile(r"\bprior\s+to\b", re.IGNORECASE), "before"),
     (re.compile(r"\bsubsequent\s+to\b", re.IGNORECASE), "after"),
+    (re.compile(r"\bin\s+the\s+near\s+future\b", re.IGNORECASE), "soon"),
+    (re.compile(r"\bfor\s+the\s+most\s+part\b", re.IGNORECASE), "mostly"),
+    (re.compile(r"\bin\s+spite\s+of\s+the\s+fact\s+that\b", re.IGNORECASE), "although"),
+    (re.compile(r"\bwith\s+the\s+exception\s+of\b", re.IGNORECASE), "except"),
+    (re.compile(r"\bas\s+a\s+matter\s+of\s+fact\b[\s,]*", re.IGNORECASE), ""),
+    (re.compile(r"\b(?:has|have)\s+the\s+ability\s+to\b", re.IGNORECASE), "can"),
+    (re.compile(r"\b(?:is|are)\s+able\s+to\b", re.IGNORECASE), "can"),
+    (re.compile(r"\ba\s+great\s+deal\s+of\b", re.IGNORECASE), "much"),
+    (re.compile(r"\ba\s+lot\s+of\b", re.IGNORECASE), "many"),
+    (re.compile(r"\bgive\s+(?:me\s+)?a\s+(?:brief\s+)?overview\s+of\b", re.IGNORECASE), "summarize"),
+    (re.compile(r"\bprovide\s+(?:me\s+)?(?:a\s+)?(?:detailed\s+)?summary\s+of\b", re.IGNORECASE), "summarize"),
+    (re.compile(r"\bprovide\s+(?:me\s+)?(?:a\s+)?(?:detailed\s+)?list\s+of\b", re.IGNORECASE), "list"),
+    (re.compile(r"\bin\s+a\s+concise(?:\s+and\s+clear)?\s+manner\b", re.IGNORECASE), "concisely"),
     (re.compile(r"\bin\s+JSON\s+format\b", re.IGNORECASE), "JSON"),
     (re.compile(r"\bin\s+(?:a\s+)?markdown\s+table\b", re.IGNORECASE), "markdown table"),
 )
@@ -126,6 +139,9 @@ def compress(text: str) -> CompressionResult:
             return " "
 
         protected = pattern.sub(_collect_and_strip, protected)
+
+    # Strip decorative ASCII divider lines (===, ---, ___, ***, ~~~) that waste tokens.
+    protected = re.sub(r"(?:^|\n)[=\-*_~]{3,}[ \t]*(?=\n|$)", "\n", protected)
 
     # Apply lossless connector shorthands on quoted-protected text for extra token savings.
     for pattern, replacement in _LOSSLESS_CONNECTOR_RULES:
@@ -280,10 +296,19 @@ def condense_to_budget(
         removed.append("stripped filler articles")
         return candidate, removed
 
-    # Final hard-cap word trim from the end to strictly respect budget_tokens.
+    # Binary search tail trim in O(log N) to strictly respect budget_tokens.
     words = candidate.split()
-    while words and count_tokens(" ".join(words), encoding_name=encoding_name) > budget_tokens:
-        words.pop()
-    trimmed = " ".join(words).rstrip(",;:")
+    low, high, best = 0, len(words), 0
+    while low <= high:
+        mid = (low + high) // 2
+        if mid == 0:
+            low = 1
+            continue
+        if count_tokens(" ".join(words[:mid]), encoding_name=encoding_name) <= budget_tokens:
+            best = mid
+            low = mid + 1
+        else:
+            high = mid - 1
+    trimmed = " ".join(words[:best]).rstrip(",;:")
     removed.append("trimmed tail to budget")
     return trimmed, removed

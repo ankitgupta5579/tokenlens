@@ -234,10 +234,21 @@ def _get_encoding(encoding_name: str):
     return tiktoken.get_encoding(encoding_name)
 
 
+@lru_cache(maxsize=1024)
+def _count_tokens_cached(text: str, encoding_name: str) -> int:
+    try:
+        encoding = _get_encoding(encoding_name)
+        return len(encoding.encode(text))
+    except Exception:  # noqa: BLE001 - intentional fallback when tiktoken encoding is unavailable
+        return max(1, len(text) // 4)
+
+
 def count_tokens(text: str, encoding_name: str = "cl100k_base") -> int:
-    """Count tokens via tiktoken with a len(text)//4 fallback on error."""
+    """Count tokens via tiktoken with an LRU cache and len(text)//4 fallback."""
     if not text:
         return 0
+    if len(text) <= 8192:
+        return _count_tokens_cached(text, encoding_name)
     try:
         encoding = _get_encoding(encoding_name)
         return len(encoding.encode(text))

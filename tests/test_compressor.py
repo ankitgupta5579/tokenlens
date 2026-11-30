@@ -76,3 +76,37 @@ def test_compressor_strips_email_greetings_and_near_duplicate_instructions() -> 
     assert "24 hours" in lowered
     assert "60 words" in lowered
     assert result.duplicate_sentences >= 1
+
+
+def test_compressor_compacts_lossless_connectors_and_preserves_meaning() -> None:
+    original = (
+        "In order to reduce latency due to the fact that queries are slow, "
+        "return 3 fixes in JSON format prior to deployment."
+    )
+    result = compress(original)
+    lowered = result.compressed_text.lower()
+
+    assert "in order to" not in lowered
+    assert "due to the fact that" not in lowered
+    assert "in json format" not in lowered
+    assert "prior to" not in lowered
+    assert "because" in lowered
+    assert "json" in lowered
+    assert "3" in lowered
+
+
+def test_compressor_strips_ascii_dividers_and_shorthands() -> None:
+    original = (
+        "====================\n"
+        "Give me a brief overview of how Redis is able to scale in the near future "
+        "in a concise manner.\n"
+        "--------------------"
+    )
+    result = compress(original)
+    lowered = result.compressed_text.lower()
+
+    assert "====" not in result.compressed_text
+    assert "----" not in result.compressed_text
+    assert "summarize" in lowered
+    assert "can scale soon" in lowered
+    assert "concisely" in lowered

@@ -336,7 +336,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="flex items-center gap-2">
                   <span id="optimized-token-pill" class="font-mono text-mono-sm text-secondary tabular-nums">0 tokens</span>
-                  <button id="copy-masked-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-secondary-container font-label text-label-sm">
+                  <button id="toggle-diff-btn" type="button" class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:border-secondary hover:text-secondary font-label text-label-sm cursor-pointer">Word Diff</button>
+                  <button id="copy-masked-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-secondary-container font-label text-label-sm cursor-pointer">
                     <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
                     <span>Copy</span>
                   </button>
@@ -482,9 +483,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       let attachedFiles = [];
       let lastOptimizedText = "";
+      let lastRawText = "";
+      let showWordDiff = false;
       let lastAttachmentsPayload = [];
       let lastTableArgs = null;
       let debounceTimer = null;
+
+      const toggleDiffBtn = document.getElementById("toggle-diff-btn");
+
+      function renderWordDiffHtml(orig, opt) {
+        const a = orig.trim().split(/\s+/);
+        const optWords = new Set(opt.trim().toLowerCase().split(/\s+/));
+        return a.map((w) => {
+          const norm = w.toLowerCase();
+          if (optWords.has(norm)) {
+            return `<span class="text-on-surface">${UI.escapeHtml(w)}</span>`;
+          }
+          return `<span class="line-through text-error bg-error-container/60 px-1 rounded-sm">${UI.escapeHtml(w)}</span>`;
+        }).join(" ");
+      }
+
+      function updateOutputView() {
+        if (showWordDiff && lastRawText.trim()) {
+          maskedView.innerHTML = renderWordDiffHtml(lastRawText, lastOptimizedText);
+        } else {
+          maskedView.textContent = lastOptimizedText || "(Attachment-only optimization)";
+        }
+      }
 
       function renderModelSavingsTable(tokensBefore, tokensAfter, selectedModelId, routeTier) {
         const models = UI.getCachedModels();
@@ -616,6 +641,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           attachmentsSection.classList.add("hidden");
           modelCompSection.classList.add("hidden");
           lastAttachmentsPayload = [];
+          lastRawText = "";
+          lastOptimizedText = "";
           return null;
         }
 
@@ -662,8 +689,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
 
           lastAttachmentsPayload = attachments;
+          lastRawText = raw;
           lastOptimizedText = d.optimized_prompt;
-          maskedView.textContent = d.optimized_prompt || "(Attachment-only optimization)";
+          updateOutputView();
 
           origTokenPill.textContent = `${totalBefore} tokens`;
           optTokenPill.textContent = `${totalAfter} tokens`;
@@ -771,6 +799,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         rawInput.focus();
         runLiveOptimize({ track: false });
       });
+
+      if (toggleDiffBtn) {
+        toggleDiffBtn.addEventListener("click", () => {
+          showWordDiff = !showWordDiff;
+          toggleDiffBtn.className = showWordDiff
+            ? "px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container border border-secondary font-label text-label-sm cursor-pointer"
+            : "px-2.5 py-1 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:border-secondary hover:text-secondary font-label text-label-sm cursor-pointer";
+          updateOutputView();
+        });
+      }
 
       copyBtn.addEventListener("click", () => {
         if (navigator.clipboard && lastOptimizedText) {
