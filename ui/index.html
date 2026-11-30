@@ -285,9 +285,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <option value="hr">Sample 3: SQL Refactor</option>
             </select>
             <button id="clear-prompt-btn" type="button" class="px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm">Clear</button>
-            <button id="run-pipeline-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant shadow-[0_0_24px_rgba(34,255,51,0.24)] hover:bg-primary transition-all font-label text-label-lg">
+            <button id="run-pipeline-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant shadow-[0_0_24px_rgba(34,255,51,0.24)] hover:bg-primary transition-all font-label text-label-lg cursor-pointer">
               <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
-              <span id="run-btn-label">Optimize &amp; Send</span>
+              <span id="run-btn-label">Optimize Prompt</span>
             </button>
           </div>
         </div>
@@ -363,24 +363,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- Live AI Answer (shown on Optimize & Send) -->
-      <section id="live-ai-section" class="hidden bg-surface-container-lowest border border-primary/50 rounded-lg p-5 flex flex-col gap-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary text-xl" aria-hidden="true">smart_toy</span>
-            <h2 class="font-headline text-headline-md text-on-surface">AI Answer</h2>
-          </div>
-          <div class="flex items-center gap-2">
-            <span id="live-ai-meta" class="font-mono text-mono-sm text-secondary"></span>
-            <button id="copy-ai-reply-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-secondary-container font-label text-label-sm">
-              <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
-              <span>Copy</span>
-            </button>
-          </div>
-        </div>
-        <div id="live-ai-reply" class="bg-surface border border-outline-variant rounded-md p-4 font-body text-body-md text-on-surface whitespace-pre-wrap leading-relaxed"></div>
       </section>
 
       <!-- Attached Files & Media Breakdown -->
@@ -487,11 +469,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const attachmentsBody = document.getElementById("attachments-table-body");
       const attachmentsSummaryPill = document.getElementById("attachments-summary-pill");
       const attachmentPreviews = document.getElementById("attachment-previews");
-
-      const liveAiSection = document.getElementById("live-ai-section");
-      const liveAiMeta = document.getElementById("live-ai-meta");
-      const liveAiReply = document.getElementById("live-ai-reply");
-      const copyAiReplyBtn = document.getElementById("copy-ai-reply-btn");
 
       const modelCompSection = document.getElementById("model-comparison-section");
       const modelCompLabel = document.getElementById("model-comparison-label");
@@ -788,23 +765,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         sampleSelect.value = "";
         rawInput.value = "";
         rawInput.focus();
-        liveAiSection.classList.add("hidden");
         runLiveOptimize({ track: false });
       });
 
       copyBtn.addEventListener("click", () => {
-        if (navigator.clipboard && lastOptimizedText) navigator.clipboard.writeText(lastOptimizedText).catch(() => {});
-        const label = copyBtn.querySelector("span:last-child");
-        if (label) {
-          label.textContent = "Copied!";
-          setTimeout(() => { label.textContent = "Copy"; }, 1200);
+        if (navigator.clipboard && lastOptimizedText) {
+          navigator.clipboard.writeText(lastOptimizedText).catch(() => {});
+          UI.showToast("Optimized prompt copied.", "success");
         }
-      });
-
-      copyAiReplyBtn.addEventListener("click", () => {
-        const text = liveAiReply.innerText || "";
-        if (navigator.clipboard && text) navigator.clipboard.writeText(text).catch(() => {});
-        const label = copyAiReplyBtn.querySelector("span:last-child");
+        const label = copyBtn.querySelector("span:last-child");
         if (label) {
           label.textContent = "Copied!";
           setTimeout(() => { label.textContent = "Copy"; }, 1200);
@@ -818,37 +787,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return;
         }
         runBtn.disabled = true;
-        runBtnLabel.textContent = "Sending...";
+        runBtnLabel.textContent = "Optimizing...";
         try {
-          const optRes = await runLiveOptimize({ track: true });
-          const textToSend = lastOptimizedText || rawInput.value.trim();
-          const attContext = lastAttachmentsPayload
-            .filter((a) => a.optimized_preview)
-            .map((a) => `\n[File: ${a.filename}]\n${a.optimized_preview}`)
-            .join("\n");
-          const fullDispatch = `${textToSend}${attContext}`.trim();
-          if (fullDispatch) {
-            liveAiSection.classList.remove("hidden");
-            liveAiReply.textContent = "Waiting for AI reply...";
-            const t0 = performance.now();
-            const gen = await UI.postGenerate({
-              prompt: fullDispatch,
-              tier: optRes ? optRes.route_tier : null,
-            });
-            const ms = Math.max(1, Math.round(performance.now() - t0));
-            liveAiMeta.textContent = `${gen.provider.toUpperCase()} · ${gen.route_tier.toUpperCase()} · ${ms}ms`;
-            liveAiReply.textContent = gen.reply;
-            UI.showToast("Prompt optimized & AI reply received.", "success");
-          }
+          await runLiveOptimize({ track: true });
+          UI.showToast("Prompt optimized & logged.", "success");
           runBtnLabel.textContent = "Done!";
         } catch (err) {
-          liveAiSection.classList.remove("hidden");
-          liveAiReply.textContent = `Could not reach AI: ${err.message}`;
-          UI.showToast(`AI call error: ${err.message}`, "error");
+          maskedView.textContent = `Optimization error: ${err.message}`;
+          UI.showToast(`Optimization error: ${err.message}`, "error");
           runBtnLabel.textContent = "Error";
         } finally {
           runBtn.disabled = false;
-          setTimeout(() => { runBtnLabel.textContent = "Optimize & Send"; }, 1200);
+          setTimeout(() => { runBtnLabel.textContent = "Optimize Prompt"; }, 1200);
         }
       });
 

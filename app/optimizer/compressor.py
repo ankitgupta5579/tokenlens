@@ -16,6 +16,9 @@ _FILLER_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\b(i\s+would\s+really\s+appreciate\s+it\s+if\s+you\s+could)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(i\s+would\s+appreciate\s+it\s+if\s+you\s+could)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(i\s+was\s+wondering\s+if\s+you\s+could)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(i\s+just\s+wanted\s+to\s+ask\s+if\s+you\s+could(?:\s+possibly)?)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(just\s+wanted\s+to\s+ask\s+if\s+you\s+could(?:\s+possibly)?)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(i\s+hope\s+this\s+(?:message|email)\s+finds\s+you\s+well)\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(i\s+hope\s+you\s+are\s+doing\s+well(?:\s+today)?)\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(i\s+really\s+appreciate\s+your\s+help)\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(thank\s+you\s+so\s+much\s+in\s+advance)\b[\s,!.]*", re.IGNORECASE),
@@ -23,7 +26,7 @@ _FILLER_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\b(thanks\s+in\s+advance)\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(thanks\s+(?:so\s+much|a\s+lot))\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(as\s+i\s+mentioned\s+earlier)\b[\s,]*", re.IGNORECASE),
-    re.compile(r"\b(hello\s+(?:there|assistant|ai\s+assistant)|hi\s+there)\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b((?:hello|hi|dear)\s+(?:there|team|everyone|assistant|ai\s+assistant))\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(if\s+you\s+don't\s+mind|would\s+you\s+mind)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(it\s+is\s+important\s+to\s+note\s+that)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(due\s+to\s+the\s+fact\s+that)\b[\s,]*", re.IGNORECASE),
@@ -111,19 +114,31 @@ def compress(text: str) -> CompressionResult:
 
     sentences = _SENTENCE_SPLIT_RE.split(restored) if restored else []
     seen: set[str] = set()
+    kept_word_sets: list[set[str]] = []
     kept: list[str] = []
     duplicate_count = 0
+    stopwords = {"a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in", "is", "it", "of", "on", "or", "our", "that", "the", "this", "to", "with", "your"}
 
     for sentence in sentences:
         cleaned = sentence.strip()
         if not cleaned:
             continue
         normalized = re.sub(r"\s+", " ", cleaned).lower()
-        if normalized in seen:
+        content_words = {
+            w for w in re.findall(r"[a-z0-9]+", normalized) if w not in stopwords
+        }
+        has_num_or_neg = bool(re.search(r"\d|\b(?:not|no|never)\b|n't\b", normalized))
+        is_subset_dup = (
+            len(content_words) >= 4
+            and not has_num_or_neg
+            and any(content_words <= prev for prev in kept_word_sets)
+        )
+        if normalized in seen or is_subset_dup:
             duplicate_count += 1
             removed_items.append(cleaned)
             continue
         seen.add(normalized)
+        kept_word_sets.append(content_words)
         kept.append(cleaned)
 
     compressed_text = re.sub(r"\s+", " ", " ".join(kept)).strip()
