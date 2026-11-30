@@ -35,14 +35,32 @@ _FILLER_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\b(if\s+you\s+don't\s+mind|would\s+you\s+mind)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(as\s+a\s+reminder|for\s+your\s+information)\b[\s,:]*", re.IGNORECASE),
     re.compile(r"\b(it\s+is\s+important\s+to\s+note\s+that)\b[\s,]*", re.IGNORECASE),
-    re.compile(r"\b(due\s+to\s+the\s+fact\s+that)\b[\s,]*", re.IGNORECASE),
-    re.compile(r"\b(at\s+this\s+point\s+in\s+time)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(please\s+make\s+sure\s+(?:you|to))\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(make\s+sure\s+you)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(kindly)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(please)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(basically|actually)\b[\s,]*", re.IGNORECASE),
     re.compile(r"(?:\s|^)\b(thank\s+you)\b[\s,!.]*$", re.IGNORECASE),
+)
+
+# Lossless connector/phrase compactions applied by default (preserve all numbers, negations, constraints).
+_LOSSLESS_CONNECTOR_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bin\s+order\s+to\b", re.IGNORECASE), "to"),
+    (re.compile(r"\bdue\s+to\s+the\s+fact\s+that\b", re.IGNORECASE), "because"),
+    (re.compile(r"\bat\s+this\s+point\s+in\s+time\b", re.IGNORECASE), "now"),
+    (re.compile(r"\bfor\s+the\s+purpose\s+of\b", re.IGNORECASE), "for"),
+    (re.compile(r"\bin\s+the\s+event\s+that\b", re.IGNORECASE), "if"),
+    (re.compile(r"\bwith\s+regard\s+to\b", re.IGNORECASE), "regarding"),
+    (re.compile(r"\bwith\s+respect\s+to\b", re.IGNORECASE), "on"),
+    (re.compile(r"\bin\s+addition\s+to\b", re.IGNORECASE), "besides"),
+    (re.compile(r"\bwhether\s+or\s+not\b", re.IGNORECASE), "whether"),
+    (re.compile(r"\beach\s+and\s+every\b", re.IGNORECASE), "every"),
+    (re.compile(r"\bfirst\s+and\s+foremost\b", re.IGNORECASE), "first"),
+    (re.compile(r"\ba\s+large\s+number\s+of\b", re.IGNORECASE), "many"),
+    (re.compile(r"\bprior\s+to\b", re.IGNORECASE), "before"),
+    (re.compile(r"\bsubsequent\s+to\b", re.IGNORECASE), "after"),
+    (re.compile(r"\bin\s+JSON\s+format\b", re.IGNORECASE), "JSON"),
+    (re.compile(r"\bin\s+(?:a\s+)?markdown\s+table\b", re.IGNORECASE), "markdown table"),
 )
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
@@ -109,6 +127,10 @@ def compress(text: str) -> CompressionResult:
 
         protected = pattern.sub(_collect_and_strip, protected)
 
+    # Apply lossless connector shorthands on quoted-protected text for extra token savings.
+    for pattern, replacement in _LOSSLESS_CONNECTOR_RULES:
+        protected = pattern.sub(replacement, protected)
+
     # Clean up spacing and punctuation artifacts caused by stripping filler clauses.
     protected = re.sub(r"\s+([,.!?;:])", r"\1", protected)
     protected = re.sub(r",\s*([.!?])", r"\1", protected)
@@ -157,6 +179,12 @@ def compress(text: str) -> CompressionResult:
         kept.append(cleaned)
 
     compressed_text = re.sub(r"\s+", " ", " ".join(kept)).strip()
+    if (
+        compressed_text
+        and compressed_text[0].islower()
+        and not re.match(r"^[a-z0-9]+[A-Z_./-]", compressed_text)
+    ):
+        compressed_text = compressed_text[0].upper() + compressed_text[1:]
     return CompressionResult(
         compressed_text=compressed_text,
         removed_items=removed_items,
