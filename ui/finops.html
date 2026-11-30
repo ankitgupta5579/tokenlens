@@ -126,61 +126,54 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Header Shell -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="flex items-center justify-between gap-3 min-w-0">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 12px rgba(34, 255, 51, 0.45));">
-              <svg viewBox="0 0 40 44" class="w-8 h-8" fill="none" aria-hidden="true">
-                <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#22FF33" stroke-width="2.6" stroke-linejoin="round"></path>
-                <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#22FF33"></path>
-                <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#030504" stroke-width="1.6" stroke-linecap="round"></path>
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">TokenLens</span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container border border-outline-variant font-mono text-mono-sm text-on-secondary-container font-semibold shrink-0" data-design-text-token="mono-sm">v2.4</span>
-              </div>
-              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
-                Clean View &amp; Deep FinOps Analytics — USD/INR ROI, Security Guard, and Word-Level Diff.
-              </p>
-            </div>
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 12px rgba(34, 255, 51, 0.45));">
+            <svg viewBox="0 0 40 44" class="w-8 h-8" fill="none" aria-hidden="true">
+              <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#22FF33" stroke-width="2.6" stroke-linejoin="round"></path>
+              <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#22FF33"></path>
+              <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#030504" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-headline text-headline-md text-on-surface whitespace-nowrap" data-design-text-token="headline-md">TokenLens</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container border border-outline-variant font-mono text-mono-sm text-on-secondary-container font-semibold shrink-0" data-design-text-token="mono-sm">v2.4</span>
           </div>
         </div>
 
-        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-1.5 bg-surface-container border border-outline-variant rounded-md p-1">
-          <a href="/" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+        <nav aria-label="Primary navigation" class="flex flex-nowrap items-center gap-1 overflow-x-auto bg-surface-container border border-outline-variant rounded-md p-1 max-w-full">
+          <a href="/" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
             Playground
           </a>
-          <a href="/intelligence" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          <a href="/intelligence" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
             Deep Check &amp; A/B
           </a>
-          <a href="/optimizer" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          <a href="/optimizer" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
             Cost &amp; AI Reply
           </a>
-          <a href="/finops" aria-current="page" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          <a href="/finops" aria-current="page" class="px-2.5 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
             FinOps &amp; Insights
           </a>
-          <a href="/logs" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+          <a href="/logs" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
             History
           </a>
         </nav>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div id="health-badge" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant" data-component-id="badge-success" role="status">
+        <div class="flex flex-nowrap items-center gap-2 shrink-0">
+          <div id="health-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant shrink-0 whitespace-nowrap" data-component-id="badge-success" role="status">
             <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
-            <span class="font-label text-label-sm" data-design-text-token="label-sm">Gateway Online</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Online</span>
           </div>
 
-          <div class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant rounded px-3 py-1.5">
+          <div class="flex items-center gap-1.5 bg-surface-container-lowest border border-outline-variant rounded px-2.5 py-1 shrink-0">
             <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">hub</span>
             <label for="model-select" class="sr-only">Target LLM</label>
-            <select id="model-select" class="bg-transparent border-0 p-0 pr-6 font-label text-label-sm text-on-surface focus:ring-0 cursor-pointer max-w-[200px]">
+            <select id="model-select" class="bg-transparent border-0 p-0 pr-5 font-label text-label-sm text-on-surface focus:ring-0 cursor-pointer max-w-[155px]">
               <option value="default" class="bg-surface-container text-on-surface">Auto (Best Value)</option>
             </select>
           </div>
 
-          <a href="/signin" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary text-on-surface font-label text-label-sm whitespace-nowrap">
+          <a href="/signin" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary text-on-surface font-label text-label-sm whitespace-nowrap shrink-0">
             <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">login</span>
             <span>Sign In</span>
           </a>
