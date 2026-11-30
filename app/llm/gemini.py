@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import logging
 import os
+from threading import Lock
+from typing import Any
 
 from app.llm.base import LLMProvider
 
@@ -30,6 +32,19 @@ class GeminiProvider(LLMProvider):
             if strong_model is not None
             else os.getenv("GEMINI_STRONG_MODEL", "gemini-3.8-flash")
         ).strip() or "gemini-3.8-flash"
+        self._client: Any = None
+        self._client_lock = Lock()
+
+    def _get_client(self) -> Any:
+        """Lazily create and reuse a single Google GenAI client instance."""
+        if self._client is not None:
+            return self._client
+        with self._client_lock:
+            if self._client is None:
+                from google import genai
+
+                self._client = genai.Client(api_key=self.api_key)
+        return self._client
 
     def generate(self, prompt: str, tier: str) -> str:
         """Generate text for the requested tier, returning a safe message on failure."""
@@ -45,9 +60,7 @@ class GeminiProvider(LLMProvider):
         last_error = "UnknownError"
 
         try:
-            from google import genai
-
-            client = genai.Client(api_key=self.api_key)
+            client = self._get_client()
             for model_name in candidates:
                 try:
                     response = client.models.generate_content(

@@ -292,3 +292,18 @@ def test_generate_and_track_false_preview() -> None:
     gen_data = gen_resp.json()
     assert set(gen_data.keys()) == {"reply", "route_tier", "route_reason", "provider"}
     assert len(gen_data["reply"]) > 0
+
+
+def test_optimize_cache_respects_track_flag() -> None:
+    local_pipeline = TokenLensPipeline(settings=Settings("mock", "", "x", "y", 0.0001, 0.001))
+    from app.schemas import OptimizeRequest
+
+    req_preview = OptimizeRequest(prompt="Please summarize Redis caching.", track=False)
+    req_tracked = OptimizeRequest(prompt="Please summarize Redis caching.", track=True)
+
+    r1 = local_pipeline.optimize(req_preview)
+    assert local_pipeline.get_analytics().total_requests == 0
+
+    r2 = local_pipeline.optimize(req_tracked)
+    assert r1.optimized_prompt == r2.optimized_prompt
+    assert local_pipeline.get_analytics().total_requests == 1

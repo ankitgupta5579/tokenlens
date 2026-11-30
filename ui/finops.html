@@ -280,6 +280,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <option value="Cost-First">Cost-First</option>
               <option value="Quality-First">Quality-First</option>
             </select>
+            <button id="finops-clear-btn" type="button" class="px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm cursor-pointer">Clear</button>
             <button id="finops-run-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant shadow-[0_0_24px_rgba(34,255,51,0.24)] hover:bg-primary font-label text-label-sm cursor-pointer">
               <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
               <span id="finops-run-label">Optimize &amp; Analyze</span>
@@ -648,8 +649,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
           kpiMeaning.textContent = `${Math.round(Number(lastResult.meaning_check?.keyword_retention_pct ?? 100))}%`;
           renderPanels();
-          if (track) await refreshAnalytics();
+          return;
         } catch (err) {
+          if (err && err.name === "AbortError") return;
           summaryStripText.textContent = `Optimization error: ${err.message}`;
         }
       }
@@ -704,12 +706,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(() => runOptimize({ track: false }), 220);
       });
+      promptInput.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          runBtn.click();
+        }
+      });
+      const clearFinopsBtn = document.getElementById("finops-clear-btn");
+      if (clearFinopsBtn) {
+        clearFinopsBtn.addEventListener("click", () => {
+          promptInput.value = "";
+          UI.setActivePrompt("");
+          lastResult = null;
+          origDisplayBox.textContent = "";
+          optDisplayBox.textContent = "";
+          summaryStripText.textContent = "Cleared — paste a prompt or pick a sample above.";
+          promptInput.focus();
+        });
+      }
       scaleSelect.addEventListener("change", refreshAnalytics);
       policySelect.addEventListener("change", renderPanels);
       runBtn.addEventListener("click", async () => {
+        const raw = (promptInput.value || "").trim();
+        if (!raw) {
+          UI.showToast("Enter a prompt or pick a preset first.", "warning");
+          promptInput.focus();
+          return;
+        }
+        const sec = scanSecurity(raw);
+        if (sec.secrets.length) {
+          UI.showToast(`Blocked secret detected (${sec.secrets.join(", ")}). Remove credentials first.`, "error");
+          renderPanels();
+          return;
+        }
         runBtn.disabled = true;
         runLabel.textContent = "Analyzing...";
         await runOptimize({ track: true });
+        UI.showToast("FinOps analysis & savings updated.", "success");
         runLabel.textContent = "Optimize & Analyze";
         runBtn.disabled = false;
       });

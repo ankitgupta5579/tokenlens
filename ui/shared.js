@@ -7,6 +7,31 @@ window.TokenLensUI = (function () {
   const USER_EMAIL_KEY = "tokenlens.userEmail";
 
   let cachedModels = [];
+  let previewAbortController = null;
+
+  function showToast(message, variant = "info") {
+    let container = document.getElementById("tokenlens-toast-container");
+    if (!container) {
+      container = document.createElement("div");
+      container.id = "tokenlens-toast-container";
+      container.className = "fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm";
+      document.body.appendChild(container);
+    }
+    const palette = {
+      success: "bg-success-container text-on-success-container border-primary",
+      warning: "bg-warning-container text-on-warning-container border-warning",
+      error: "bg-error-container text-on-error-container border-error",
+      info: "bg-surface-container-lowest text-on-surface border-outline-variant",
+    };
+    const toast = document.createElement("div");
+    toast.className = `pointer-events-auto px-4 py-2.5 rounded-lg border shadow-lg font-body text-body-sm backdrop-blur-md transition-opacity duration-200 ${palette[variant] || palette.info}`;
+    toast.textContent = String(message || "");
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      setTimeout(() => toast.remove(), 220);
+    }, 2600);
+  }
 
   function getUserEmail() {
     return localStorage.getItem(USER_EMAIL_KEY) || "";
@@ -153,10 +178,17 @@ window.TokenLensUI = (function () {
   }
 
   async function postOptimize({ prompt, model, budget_tokens = 0, fit_budget = false, track = true }) {
+    let signal;
+    if (!track && typeof AbortController !== "undefined") {
+      if (previewAbortController) previewAbortController.abort();
+      previewAbortController = new AbortController();
+      signal = previewAbortController.signal;
+    }
     const res = await fetch("/v1/optimize", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ prompt, model, budget_tokens, fit_budget, track }),
+      signal,
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
@@ -206,6 +238,7 @@ window.TokenLensUI = (function () {
     initHealthBadge,
     getUserEmail,
     setUserEmail,
+    showToast,
     populateModelSelect,
     findModel,
     getCachedModels,

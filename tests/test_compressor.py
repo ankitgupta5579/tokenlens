@@ -40,3 +40,17 @@ def test_compressor_never_modifies_quoted_text() -> None:
 
     assert '"I hope you are doing well, please click here"' in result.compressed_text
     assert result.filler_phrases == 1
+
+
+def test_compressor_strips_extended_filler_phrases() -> None:
+    original = (
+        "Hello there! I would really appreciate it if you could explain Redis caching "
+        "in 40 words. Thank you so much in advance!"
+    )
+    result = compress(original)
+
+    assert "hello there" not in result.compressed_text.lower()
+    assert "thank you so much in advance" not in result.compressed_text.lower()
+    assert "40" in result.compressed_text
+    assert "redis" in result.compressed_text.lower()
+    assert result.filler_phrases >= 3

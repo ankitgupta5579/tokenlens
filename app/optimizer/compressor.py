@@ -13,12 +13,26 @@ _QUOTED_TEXT_RE = re.compile(
 
 # Multi-word fillers ordered longest-first; matches never include numbers or negations.
 _FILLER_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\b(i\s+would\s+really\s+appreciate\s+it\s+if\s+you\s+could)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(i\s+would\s+appreciate\s+it\s+if\s+you\s+could)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(i\s+was\s+wondering\s+if\s+you\s+could)\b[\s,]*", re.IGNORECASE),
-    re.compile(r"\b(i\s+hope\s+you\s+are\s+doing\s+well)\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b(i\s+hope\s+you\s+are\s+doing\s+well(?:\s+today)?)\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b(i\s+really\s+appreciate\s+your\s+help)\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b(thank\s+you\s+so\s+much\s+in\s+advance)\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(thank\s+you\s+in\s+advance)\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b(thanks\s+in\s+advance)\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b(thanks\s+(?:so\s+much|a\s+lot))\b[\s,!.]*", re.IGNORECASE),
     re.compile(r"\b(as\s+i\s+mentioned\s+earlier)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(hello\s+(?:there|assistant|ai\s+assistant)|hi\s+there)\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b(if\s+you\s+don't\s+mind|would\s+you\s+mind)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(it\s+is\s+important\s+to\s+note\s+that)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(due\s+to\s+the\s+fact\s+that)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(at\s+this\s+point\s+in\s+time)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(please\s+make\s+sure\s+(?:you|to))\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(make\s+sure\s+you)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(kindly)\b[\s,]*", re.IGNORECASE),
     re.compile(r"\b(please)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(basically|actually)\b[\s,]*", re.IGNORECASE),
 )
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")

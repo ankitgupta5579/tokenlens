@@ -742,6 +742,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           await refreshKpis(d.meaning_check.keyword_retention_pct);
           return d;
         } catch (err) {
+          if (err && err.name === "AbortError") return null;
           maskedView.textContent = `Optimization error: ${err.message}`;
           return null;
         }
@@ -763,6 +764,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       rawInput.addEventListener("input", () => { sampleSelect.value = ""; schedulePreview(); });
+      rawInput.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          runBtn.click();
+        }
+      });
       budgetInput.addEventListener("change", () => runLiveOptimize({ track: false }));
       fitBudgetCheckbox.addEventListener("change", () => runLiveOptimize({ track: false }));
       refitBudgetBtn.addEventListener("click", () => { fitBudgetCheckbox.checked = true; runLiveOptimize({ forceFit: true, track: true }); });
@@ -805,6 +812,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       runBtn.addEventListener("click", async () => {
+        if (!rawInput.value.trim() && attachedFiles.length === 0) {
+          UI.showToast("Enter a prompt or attach a file before optimizing.", "warning");
+          rawInput.focus();
+          return;
+        }
         runBtn.disabled = true;
         runBtnLabel.textContent = "Sending...";
         try {
@@ -826,11 +838,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const ms = Math.max(1, Math.round(performance.now() - t0));
             liveAiMeta.textContent = `${gen.provider.toUpperCase()} · ${gen.route_tier.toUpperCase()} · ${ms}ms`;
             liveAiReply.textContent = gen.reply;
+            UI.showToast("Prompt optimized & AI reply received.", "success");
           }
           runBtnLabel.textContent = "Done!";
         } catch (err) {
           liveAiSection.classList.remove("hidden");
           liveAiReply.textContent = `Could not reach AI: ${err.message}`;
+          UI.showToast(`AI call error: ${err.message}`, "error");
           runBtnLabel.textContent = "Error";
         } finally {
           runBtn.disabled = false;
@@ -868,8 +882,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <a href="/signin" data-slide-key="login" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>02 · Sign In &amp; Lens</span><span class="font-mono text-[10px] opacity-75">Auth</span></a>
       <a href="/" data-slide-key="studio" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>03 · Playground</span><span class="font-mono text-[10px] opacity-75">Studio</span></a>
       <a href="/intelligence" data-slide-key="engine" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>04 · Intelligence Engine</span><span class="font-mono text-[10px] opacity-75">Router</span></a>
-      <a href="/optimizer" data-slide-key="optimizer" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>05 · Optimizer &amp; AI</span><span class="font-mono text-[10px] opacity-75">Parity</span></a>
-      <a href="/logs" data-slide-key="logs" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>06 · Activity Logs</span><span class="font-mono text-[10px] opacity-75">Audit</span></a>
+      <a href="/optimizer" data-slide-key="optimizer" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>04 · Cost &amp; AI Reply</span><span class="font-mono text-[10px] opacity-75">Parity</span></a>
+      <a href="/finops" data-slide-key="finops" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>05 · FinOps &amp; Insights</span><span class="font-mono text-[10px] opacity-75">ROI</span></a>
+      <a href="/logs" data-slide-key="logs" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>06 · History</span><span class="font-mono text-[10px] opacity-75">Audit</span></a>
     </nav>
     <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant">
       <a id="edge-prev-slide" href="/signin" class="px-2.5 py-1.5 rounded bg-surface-container-high border border-outline-variant hover:border-primary text-center font-label text-label-sm text-on-surface">← Prev</a>

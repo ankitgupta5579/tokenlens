@@ -5,7 +5,8 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
-from collections import deque
+from collections import OrderedDict, deque
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from threading import Lock
 
@@ -64,6 +65,7 @@ class TokenLensPipeline:
         self.settings = settings or get_settings()
         self.provider = provider or get_provider(self.settings)
         self._compare_cache: dict[str, CompareResponse] = {}
+        self._optimize_cache: OrderedDict[tuple[str, str, int, bool], OptimizeResponse] = OrderedDict()
         self._cache_lock = Lock()
         self._stats_lock = Lock()
         self._total_requests = 0
@@ -72,8 +74,44 @@ class TokenLensPipeline:
         self._total_cost_saved = 0.0
         self._recent_events: deque[AnalyticsEvent] = deque(maxlen=50)
 
+    def _record_analytics(self, request: OptimizeRequest, res: OptimizeResponse) -> None:
+        """Record metadata-only analytics for tracked optimization runs."""
+        if not request.track:
+            return
+        tokens_saved = max(0, res.tokens_before - res.tokens_after)
+        cost_saved = round(max(0.0, res.cost_before - res.cost_after), 8)
+        with self._stats_lock:
+            self._total_requests += 1
+            self._total_tokens_before += res.tokens_before
+            self._total_tokens_after += res.tokens_after
+            self._total_cost_saved = round(self._total_cost_saved + cost_saved, 8)
+            self._recent_events.appendleft(
+                AnalyticsEvent(
+                    timestamp=datetime.now(UTC).isoformat(),
+                    model=request.model,
+                    tokens_before=res.tokens_before,
+                    tokens_after=res.tokens_after,
+                    tokens_saved=tokens_saved,
+                    cost_saved=cost_saved,
+                    route_tier=res.route_tier,
+                    verdict=res.meaning_check.verdict,
+                    filler_phrases=res.waste.filler_phrases,
+                    duplicate_sentences=res.waste.duplicate_sentences,
+                    budget_exceeded=res.budget.exceeded,
+                )
+            )
+
     def optimize(self, request: OptimizeRequest) -> OptimizeResponse:
         """Optimize a prompt and return token, cost, waste, meaning, route, and budget metrics."""
+        cache_key = (request.prompt, request.model, request.budget_tokens, request.fit_budget)
+        with self._cache_lock:
+            cached = self._optimize_cache.get(cache_key)
+            if cached is not None:
+                self._optimize_cache.move_to_end(cache_key)
+        if cached is not None:
+            self._record_analytics(request, cached)
+            return cached
+
         original = request.prompt
         compression = compress(original)
         optimized = compression.compressed_text
@@ -131,31 +169,7 @@ class TokenLensPipeline:
             meaning_result.verdict,
         )
 
-        tokens_saved = max(0, tokens_before - tokens_after)
-        cost_saved = round(max(0.0, cost_before - cost_after), 8)
-        if request.track:
-            with self._stats_lock:
-                self._total_requests += 1
-                self._total_tokens_before += tokens_before
-                self._total_tokens_after += tokens_after
-                self._total_cost_saved = round(self._total_cost_saved + cost_saved, 8)
-                self._recent_events.appendleft(
-                    AnalyticsEvent(
-                        timestamp=datetime.now(UTC).isoformat(),
-                        model=request.model,
-                        tokens_before=tokens_before,
-                        tokens_after=tokens_after,
-                        tokens_saved=tokens_saved,
-                        cost_saved=cost_saved,
-                        route_tier=tier,
-                        verdict=meaning_result.verdict,
-                        filler_phrases=waste_summary.filler_phrases,
-                        duplicate_sentences=waste_summary.duplicate_sentences,
-                        budget_exceeded=bool(budget_info["exceeded"]),
-                    )
-                )
-
-        return OptimizeResponse(
+        result = OptimizeResponse(
             optimized_prompt=optimized,
             tokens_before=tokens_before,
             tokens_after=tokens_after,
@@ -182,6 +196,12 @@ class TokenLensPipeline:
                 exceeded=bool(budget_info["exceeded"]),
             ),
         )
+        with self._cache_lock:
+            self._optimize_cache[cache_key] = result
+            if len(self._optimize_cache) > 256:
+                self._optimize_cache.popitem(last=False)
+        self._record_analytics(request, result)
+        return result
 
     def compare(self, request: CompareRequest) -> CompareResponse:
         """Run original and optimized prompts through the LLM and compare output equivalence."""
@@ -199,8 +219,11 @@ class TokenLensPipeline:
         tokens_optimized = count_tokens(optimized)
         tier, _ = choose_route(optimized)
 
-        answer_original = self.provider.generate(request.prompt, tier=tier)
-        answer_optimized = self.provider.generate(optimized, tier=tier)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            orig_future = pool.submit(self.provider.generate, request.prompt, tier)
+            opt_future = pool.submit(self.provider.generate, optimized, tier)
+            answer_original = orig_future.result()
+            answer_optimized = opt_future.result()
 
         similarity_pct = _jaccard_similarity_pct(answer_original, answer_optimized)
         verdict = "equivalent" if similarity_pct >= 70.0 else "differs"
