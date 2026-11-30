@@ -469,13 +469,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function renderMonthlyProjections(tokensSaved, savingPct) {
-        const models = (UI.getCachedModels() || []).slice(0, 3);
+        const allModels = (UI.getCachedModels() || []).filter(m => m.id !== "default");
+        const preferredIds = ["gpt-4.1", "claude-3-7-sonnet", "gemini-3.5-flash-lite"];
+        const chosen = preferredIds
+          .map(id => allModels.find(m => m.id === id))
+          .filter(Boolean);
+        const models = (chosen.length === 3 ? chosen : allModels.slice(0, 3));
         if (!models.length) {
           monthlyGrid.innerHTML = '<div class="col-span-3 text-body-sm text-on-surface-variant">Loading model pricing...</div>';
           return;
         }
         monthlyGrid.innerHTML = models.map((m, idx) => {
-          const monthly = (tokensSaved * (m.input_cost_per_1k / 1000) * 100000);
+          const pricePer1k = Number(m.input_price_per_1k || 0);
+          const monthly = (tokensSaved * (pricePer1k / 1000) * 100000);
           const formatted = monthly >= 10 ? `$${Math.round(monthly).toLocaleString()}` : `$${monthly.toFixed(2)}`;
           const cardCls = idx === 0
             ? 'bg-success-container/60 border border-outline-variant rounded-md p-3'
@@ -505,10 +511,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!prompt) return null;
         UI.setActivePrompt(prompt);
 
+        const selectedModelId = UI.getSelectedModel();
         const t0 = performance.now();
         const opt = await UI.postOptimize({
           prompt,
-          model: UI.getSelectedModel(),
+          model: selectedModelId,
           budget_tokens: UI.getBudgetLimit(0),
           fit_budget: false,
           track,
@@ -520,25 +527,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const savedTok = useCompressed ? Math.max(0, (opt.tokens_before || 0) - (opt.tokens_after || 0)) : 0;
         const pct = useCompressed ? Number(opt.saving_pct || 0) : 0;
         const shownAfter = useCompressed ? (opt.tokens_after || 0) : (opt.tokens_before || 0);
+        const costSaved = useCompressed ? Math.max(0, Number(opt.cost_before || 0) - Number(opt.cost_after || 0)) : 0;
+        const mc = opt.meaning_check || {};
+        const retention = Math.round(Number(mc.keyword_retention_pct ?? 100));
+        const isSafe = mc.verdict === "safe";
+        const wasteItems = ((opt.waste && opt.waste.items) || []).filter(it => !String(it).toLowerCase().startsWith("compacted:"));
 
         optOrigCount.textContent = `${opt.tokens_before || 0} tokens`;
         optNewCount.textContent = `${shownAfter} tokens`;
         optSavedTokens.textContent = `${savedTok}`;
         optLatencyVal.textContent = `${elapsed} ms`;
-        optCostSaved.textContent = `-$${Number(useCompressed ? (opt.cost_saved || 0) : 0).toFixed(5)}`;
+        optCostSaved.textContent = `-$${costSaved.toFixed(5)}`;
         savingsPctBadge.textContent = `-${pct.toFixed(1)}% Tokens`;
         barOpt.style.width = `${opt.tokens_before ? Math.round((shownAfter / opt.tokens_before) * 100) : 100}%`;
+        parityBadge.textContent = isSafe ? `${retention}% Meaning Kept` : "Review Meaning";
 
         aiResponseMasked.textContent = sentPrompt;
-        const spans = opt.waste_spans || [];
-        tokenVaultMap.innerHTML = spans.length
-          ? spans.slice(0, 6).map(sp => `<span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary">${UI.escapeHtml(sp.category)}: "${UI.escapeHtml(sp.text.slice(0, 28))}"</span>`).join("")
+        tokenVaultMap.innerHTML = wasteItems.length
+          ? wasteItems.slice(0, 6).map(item => `<span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary">${UI.escapeHtml(String(item).slice(0, 42))}</span>`).join("")
           : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-success">Zero redundant spans detected</span>';
 
-        vaultStatusText.textContent = opt.guard_passed
-          ? `Meaning guard passed · -${pct.toFixed(1)}% tokens`
-          : `Guard triggered fallback · prompt preserved safely`;
-        responseModelBadge.textContent = `${(opt.model || UI.getSelectedModel()).toUpperCase()} · ${(opt.route_tier || "cheap").toUpperCase()} TIER`;
+        vaultStatusText.textContent = isSafe
+          ? `Meaning guard passed (${retention}% keywords) · -${pct.toFixed(1)}% tokens`
+          : `Guard flagged review (${retention}% keywords)`;
+        const modelMeta = UI.findModel(selectedModelId);
+        const modelLabel = modelMeta ? modelMeta.name : selectedModelId;
+        responseModelBadge.textContent = `${modelLabel} · ${(opt.route_tier || "cheap").toUpperCase()} TIER`;
 
         renderMonthlyProjections(savedTok, pct);
         return { opt, sentPrompt };

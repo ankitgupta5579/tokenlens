@@ -313,7 +313,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span data-design-text-token="label-sm">Route</span>
                   </th>
                   <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">
-                    <span data-design-text-token="label-sm">Prompt Preview</span>
+                    <span data-design-text-token="label-sm">Waste &amp; Meaning</span>
                   </th>
                   <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right">
                     <span data-design-text-token="label-sm">Token Usage</span>
@@ -376,18 +376,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         const reversed = [...entries].reverse();
         logsBody.innerHTML = reversed.map(item => {
-          const pct = Number(item.saving_pct || 0);
+          const before = Number(item.tokens_before || 0);
+          const after = Number(item.tokens_after || 0);
+          const pct = before > 0 ? (((before - after) / before) * 100) : 0;
           const status = pct >= 35 ? "High Savings" : "Optimal";
           const statusCls = status === "High Savings"
             ? "bg-warning-container text-on-warning-container"
             : "bg-success-container text-on-success-container";
           const ts = item.timestamp ? new Date(item.timestamp).toLocaleTimeString() : "just now";
+          const wasteSummary = `${item.filler_phrases || 0} filler · ${item.duplicate_sentences || 0} dup · verdict: ${item.verdict || "safe"}`;
           return `<tr data-status="${status}" class="hover:bg-surface-container-high transition-colors duration-state-change">
             <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">${UI.escapeHtml(ts)}</td>
             <td class="px-4 py-3 font-body text-body-sm text-on-surface">${UI.escapeHtml(item.model || "default")}</td>
             <td class="px-4 py-3 font-mono text-mono-sm text-primary uppercase">${UI.escapeHtml(item.route_tier || "cheap")}</td>
-            <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant max-w-xs truncate">${UI.escapeHtml(item.prompt_preview || "")}</td>
-            <td class="px-4 py-3 font-mono text-mono-sm text-secondary tabular-nums text-right">${item.tokens_before} → ${item.tokens_after} (-${pct.toFixed(1)}%)</td>
+            <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">${UI.escapeHtml(wasteSummary)}</td>
+            <td class="px-4 py-3 font-mono text-mono-sm text-secondary tabular-nums text-right">${before} → ${after} (-${pct.toFixed(1)}%)</td>
             <td class="px-4 py-3 font-mono text-mono-sm text-success tabular-nums text-right">$${Number(item.cost_saved || 0).toFixed(6)}</td>
             <td class="px-4 py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full ${statusCls} font-label text-label-sm">${status}</span></td>
           </tr>`;
@@ -429,7 +432,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       logsSearchInput.addEventListener("input", filterLogs);
       refreshBtn.addEventListener("click", loadAnalytics);
       exportBtn.addEventListener("click", () => {
-        const header = ["timestamp", "model", "route_tier", "tokens_before", "tokens_after", "saving_pct", "cost_saved", "prompt_preview"];
+        const header = ["timestamp", "model", "route_tier", "tokens_before", "tokens_after", "tokens_saved", "cost_saved", "filler_phrases", "duplicate_sentences", "verdict"];
         const lines = [header.join(",")];
         for (const row of cachedEntries) {
           lines.push([
@@ -438,9 +441,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             JSON.stringify(row.route_tier || ""),
             row.tokens_before ?? 0,
             row.tokens_after ?? 0,
-            row.saving_pct ?? 0,
+            row.tokens_saved ?? 0,
             row.cost_saved ?? 0,
-            JSON.stringify(row.prompt_preview || "")
+            row.filler_phrases ?? 0,
+            row.duplicate_sentences ?? 0,
+            JSON.stringify(row.verdict || "safe")
           ].join(","));
         }
         const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });

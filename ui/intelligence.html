@@ -633,22 +633,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (email && el) el.textContent = email.split('@')[0];
       }
 
-      function highlightWasteHtml(promptText, wasteSpans) {
-        if (!wasteSpans || !wasteSpans.length) {
+      function highlightWasteHtml(promptText, wasteItems) {
+        if (!wasteItems || !wasteItems.length) {
           return UI.escapeHtml(promptText);
         }
-        const sorted = [...wasteSpans].sort((a, b) => a.start - b.start);
+        const phrases = wasteItems
+          .map(it => String(it || '').replace(/^duplicate:\s*/i, '').trim())
+          .filter(it => it && !it.toLowerCase().startsWith('compacted:'));
+        if (!phrases.length) {
+          return UI.escapeHtml(promptText);
+        }
+        const ranges = [];
+        const lowerPrompt = promptText.toLowerCase();
+        for (const p of phrases) {
+          const idx = lowerPrompt.indexOf(p.toLowerCase());
+          if (idx !== -1) {
+            ranges.push({ start: idx, end: idx + p.length });
+          }
+        }
+        ranges.sort((a, b) => a.start - b.start);
         let out = '';
         let cursor = 0;
-        for (const sp of sorted) {
-          if (sp.start > cursor) {
-            out += UI.escapeHtml(promptText.slice(cursor, sp.start));
-          }
-          const start = Math.max(cursor, sp.start);
-          if (sp.end > start) {
-            out += `<span class="px-1 py-0.5 rounded-sm bg-warning-container text-on-warning-container" title="${UI.escapeHtml(sp.category || 'waste')}">${UI.escapeHtml(promptText.slice(start, sp.end))}</span>`;
-            cursor = sp.end;
-          }
+        for (const r of ranges) {
+          if (r.start < cursor) continue;
+          if (r.start > cursor) out += UI.escapeHtml(promptText.slice(cursor, r.start));
+          out += `<span class="px-1 py-0.5 rounded-sm bg-warning-container text-on-warning-container" title="Removed filler / duplicate">${UI.escapeHtml(promptText.slice(r.start, r.end))}</span>`;
+          cursor = r.end;
         }
         if (cursor < promptText.length) {
           out += UI.escapeHtml(promptText.slice(cursor));
@@ -682,11 +692,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const cap = Number(budgetSlider.value) || 60;
         UI.setBudgetLimit(cap);
         const fitBudget = fitBudgetToggle.checked;
+        const selectedModelId = UI.getSelectedModel();
 
         try {
           const opt = await UI.postOptimize({
             prompt,
-            model: UI.getSelectedModel(),
+            model: selectedModelId,
             budget_tokens: cap,
             fit_budget: fitBudget,
             track,
@@ -695,20 +706,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const rawTok = opt.tokens_before ?? 0;
           const finalTok = opt.tokens_after ?? 0;
           const wasted = Math.max(0, rawTok - finalTok);
-          const pctSaved = (opt.saving_pct ?? 0).toFixed(1);
-          const guardScore = opt.guard_passed ? 100 : 88;
+          const pctSaved = Number(opt.saving_pct ?? 0).toFixed(1);
+          const mc = opt.meaning_check || {};
+          const retention = Math.round(Number(mc.keyword_retention_pct ?? 100));
+          const isSafe = mc.verdict === 'safe';
+          const waste = opt.waste || { filler_phrases: 0, duplicate_sentences: 0, tokens_wasted: 0, items: [] };
+          const items = (waste.items || []).filter(it => !String(it).toLowerCase().startsWith('compacted:'));
+          const costSaved = Math.max(0, Number(opt.cost_before || 0) - Number(opt.cost_after || 0));
 
           stepRawTok.textContent = `${rawTok} tokens`;
           stepWasteTok.textContent = `${wasted} removed`;
           stepOptTok.textContent = `${finalTok} tokens`;
-          stepScorePct.textContent = opt.guard_passed ? '100% safe' : 'Rolled back';
+          stepScorePct.textContent = isSafe ? `${retention}% safe` : `${retention}% review`;
 
           const pctUsed = Math.min(100, Math.round((finalTok / Math.max(1, cap)) * 100));
           budgetCapLabel.textContent = `${cap} tok`;
           budgetUsageLabel.textContent = `${finalTok} / ${cap} tok`;
           budgetProgressBar.style.width = `${pctUsed}%`;
 
-          if (finalTok > cap || pctUsed >= 85) {
+          if ((opt.budget && opt.budget.exceeded) || finalTok > cap || pctUsed >= 85) {
             budgetStatusPill.textContent = finalTok > cap ? `Over Cap (${pctUsed}%)` : `Near Cap (${pctUsed}%)`;
             budgetStatusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-outline-variant font-mono text-mono-sm tabular-nums';
             budgetProgressBar.className = 'h-full rounded-full bg-warning transition-all duration-surface-enter';
@@ -721,43 +737,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             budgetProgressBar.className = 'h-full rounded-full bg-success transition-all duration-surface-enter';
           }
 
-          const spans = opt.waste_spans || [];
-          const catCounts = {};
-          for (const sp of spans) {
-            const c = sp.category || 'filler';
-            catCounts[c] = (catCounts[c] || 0) + 1;
-          }
-          wasteSpanCount.textContent = `${spans.length} waste span${spans.length === 1 ? '' : 's'}`;
-          wasteCategoryStrip.innerHTML = Object.entries(catCounts).length
-            ? Object.entries(catCounts)
-                .map(([k, v]) => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">${UI.escapeHtml(k)} <span class="font-mono text-warning">${v}</span></span>`)
-                .join('')
+          const chips = [];
+          if (waste.filler_phrases) chips.push(`Filler Phrases <span class="font-mono text-warning">${waste.filler_phrases}</span>`);
+          if (waste.duplicate_sentences) chips.push(`Duplicates <span class="font-mono text-warning">${waste.duplicate_sentences}</span>`);
+          if (waste.tokens_wasted) chips.push(`Tokens Wasted <span class="font-mono text-warning">${waste.tokens_wasted}</span>`);
+          wasteSpanCount.textContent = `${items.length} waste span${items.length === 1 ? '' : 's'}`;
+          wasteCategoryStrip.innerHTML = chips.length
+            ? chips.map(c => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">${c}</span>`).join('')
             : '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-success">Clean prompt · 0 waste spans</span>';
 
-          wasteHighlightedView.innerHTML = highlightWasteHtml(prompt, spans);
+          wasteHighlightedView.innerHTML = highlightWasteHtml(prompt, items);
           engineCompressedView.textContent = opt.optimized_prompt || prompt;
           compressionRatioPill.textContent = `-${pctSaved}% tokens`;
 
-          meaningScoreValue.textContent = `${guardScore}%`;
-          meaningScoreBar.style.width = `${guardScore}%`;
-          setGuardIcon(guardNumbersIcon, opt.guard_passed);
-          setGuardIcon(guardNegationsIcon, opt.guard_passed);
-          setGuardIcon(guardEntitiesIcon, opt.guard_passed);
-          setGuardIcon(guardBudgetIcon, finalTok <= cap);
+          meaningScoreValue.textContent = `${retention}%`;
+          meaningScoreBar.style.width = `${retention}%`;
+          setGuardIcon(guardNumbersIcon, Boolean(mc.numbers_kept));
+          setGuardIcon(guardNegationsIcon, Boolean(mc.negations_kept));
+          setGuardIcon(guardEntitiesIcon, Boolean(mc.constraints_kept));
+          setGuardIcon(guardBudgetIcon, !(opt.budget && opt.budget.exceeded) && finalTok <= cap);
 
-          const modelMeta = UI.findModel(opt.model || UI.getSelectedModel());
+          const modelMeta = UI.findModel(selectedModelId);
           routerTierPill.textContent = (opt.route_tier || 'cheap').toUpperCase() + ' TIER';
-          routerModelName.textContent = modelMeta ? modelMeta.name : (opt.model || UI.getSelectedModel());
+          routerModelName.textContent = modelMeta ? modelMeta.name : selectedModelId;
           routerCostBadge.textContent = `-${pctSaved}% tokens`;
           routerReason.textContent = opt.route_reason || 'Routed by prompt complexity and length.';
-          routerQuality.textContent = opt.guard_passed ? '100% safe' : 'Guarded';
-          routerCost.textContent = `$${Number(opt.cost_saved || 0).toFixed(6)}`;
+          routerQuality.textContent = isSafe ? `${retention}% safe` : `${retention}% review`;
+          routerCost.textContent = `$${costSaved.toFixed(6)}`;
 
           if (adaptiveToggle.checked) {
             const trimRes = await UI.postContextTrim({
               messages: [...SAMPLE_HISTORY, { role: 'user', content: opt.optimized_prompt || prompt }],
               max_tokens: cap,
-              model: UI.getSelectedModel(),
+              model: selectedModelId,
             });
             routerLatency.textContent = `-${Number(trimRes.saving_pct || 0).toFixed(0)}% chat`;
           } else {
