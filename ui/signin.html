@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" class="dark"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TokenLens — Sign In</title>
@@ -10,48 +10,48 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#98CFE2',
-        'on-primary': '#003642',
-        'primary-container': '#6298AB',
-        'on-primary-container': '#002630',
-        'secondary': '#CFEAE0',
-        'on-secondary': '#07201A',
-        'secondary-container': '#364E47',
-        'on-secondary-container': '#CFEAE0',
-        'tertiary': '#AEC9E7',
-        'on-tertiary': '#16324A',
-        'tertiary-container': '#2F4A63',
-        'on-tertiary-container': '#CEE5FF',
-        'error': '#FFB4AB',
-        'on-error': '#690005',
-        'error-container': '#93000A',
-        'on-error-container': '#FFDAD6',
-        'background': '#0B1323',
-        'on-background': '#DBE2F9',
-        'surface': '#0B1323',
-        'surface-dim': '#0B1323',
-        'surface-bright': '#31394A',
-        'surface-container-lowest': '#060E1D',
-        'surface-container-low': '#131B2C',
-        'surface-container': '#182030',
-        'surface-container-high': '#222A3B',
-        'surface-container-highest': '#2D3546',
-        'on-surface': '#DBE2F9',
-        'surface-variant': '#40484B',
-        'on-surface-variant': '#C0C8CB',
-        'outline': '#8A9295',
-        'outline-variant': '#40484B',
-        'inverse-surface': '#DBE2F9',
-        'inverse-on-surface': '#283041',
-        'inverse-primary': '#2D6576',
-        'warning': '#FFB95F',
-        'on-warning': '#472A00',
-        'warning-container': '#653E00',
-        'on-warning-container': '#FFDDB8',
-        'success': '#CFEAE0',
-        'on-success': '#07201A',
-        'success-container': '#1D352E',
-        'on-success-container': '#CFEAE0',
+        'primary': '#22FF33',
+        'on-primary': '#041400',
+        'primary-container': '#22FF33',
+        'on-primary-container': '#041400',
+        'secondary': '#38BDF8',
+        'on-secondary': '#031520',
+        'secondary-container': '#0C2918',
+        'on-secondary-container': '#6EE77A',
+        'tertiary': '#FBBF24',
+        'on-tertiary': '#1F1500',
+        'tertiary-container': '#261B05',
+        'on-tertiary-container': '#FCD34D',
+        'error': '#FF6B6B',
+        'on-error': '#240000',
+        'error-container': '#330B0B',
+        'on-error-container': '#FFB4AB',
+        'background': '#030504',
+        'on-background': '#F4F7F5',
+        'surface': '#030504',
+        'surface-dim': '#000000',
+        'surface-bright': '#141917',
+        'surface-container-lowest': '#0A0D0C',
+        'surface-container-low': '#0E1210',
+        'surface-container': '#121715',
+        'surface-container-high': '#171D1A',
+        'surface-container-highest': '#1E2622',
+        'on-surface': '#F4F7F5',
+        'surface-variant': '#171D1A',
+        'on-surface-variant': '#9AA39E',
+        'outline': '#8B948F',
+        'outline-variant': '#232B27',
+        'inverse-surface': '#F4F7F5',
+        'inverse-on-surface': '#0A0D0C',
+        'inverse-primary': '#006E10',
+        'warning': '#FBBF24',
+        'on-warning': '#1F1500',
+        'warning-container': '#2A1E05',
+        'on-warning-container': '#FDE68A',
+        'success': '#22FF33',
+        'on-success': '#041400',
+        'success-container': '#0C2918',
+        'on-success-container': '#6EE77A',
       },
       borderRadius: {
         'sm': '4px',
@@ -71,24 +71,24 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Bitcount Single"', 'sans-serif'],
-        'headline': ['"Bitcount Single"', 'sans-serif'],
-        'title': ['"Instrument Sans"', 'sans-serif'],
-        'body': ['"Instrument Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', 'sans-serif'],
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
         'mono': ['"Source Code Pro"', 'monospace'],
-        'metric': ['"Bitcount Single"', 'sans-serif'],
+        'metric': ['"Plus Jakarta Sans"', 'sans-serif'],
       },
       fontSize: {
         'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
         'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
         'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
         'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
         'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
         'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
         'mono-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
         'metric-xl': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
@@ -113,7 +113,7 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@400;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -130,9 +130,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     .bg-arch-grid {
       background-image:
-        linear-gradient(to right, rgba(152, 207, 226, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(152, 207, 226, 0.045) 1px, transparent 1px),
-        radial-gradient(circle, rgba(207, 234, 224, 0.14) 1px, transparent 1px);
+        linear-gradient(to right, rgba(34, 255, 51, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 255, 51, 0.04) 1px, transparent 1px),
+        radial-gradient(circle, rgba(35, 43, 39, 0.45) 1px, transparent 1px);
       background-size: 56px 56px, 56px 56px, 28px 28px;
       -webkit-mask-image: radial-gradient(ellipse 90% 80% at 35% 45%, #000 30%, transparent 100%);
       mask-image: radial-gradient(ellipse 90% 80% at 35% 45%, #000 30%, transparent 100%);
@@ -140,9 +140,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     .bg-optical-halo {
       background:
-        radial-gradient(circle 460px at 28% 48%, rgba(152, 207, 226, 0.14) 0%, rgba(47, 74, 99, 0.08) 45%, transparent 75%),
-        radial-gradient(ellipse 55% 40% at 85% 15%, rgba(207, 234, 224, 0.07) 0%, transparent 70%);
+        radial-gradient(circle 520px at 28% 48%, rgba(34, 255, 51, 0.08) 0%, rgba(16, 185, 129, 0.06) 45%, transparent 75%),
+        radial-gradient(ellipse 65% 45% at 85% 92%, rgba(34, 255, 51, 0.05) 0%, transparent 70%);
     }
+
+    @keyframes orbFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(60px, -45px, 0) scale(1.12); }
+    }
+
+    @keyframes orbFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-70px, 50px, 0) scale(1.08); }
+    }
+
+    .orb-float-a { animation: orbFloatA 18s ease-in-out infinite; }
+    .orb-float-b { animation: orbFloatB 24s ease-in-out infinite; }
 
     @keyframes lensSweep {
       0% { transform: translateY(-100%); opacity: 0; }
@@ -170,44 +183,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <div class="min-h-[1024px] w-full relative overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Optical Lens & Architectural Grid Background -->
+    <!-- Moving Dark Mode OLED Orbs, Optical Lens & Architectural Grid Background -->
     <div class="fixed inset-0 pointer-events-none z-0 bg-optical-halo" aria-hidden="true"></div>
+    <div class="fixed -top-24 -left-20 w-[440px] h-[440px] rounded-full pointer-events-none z-0 orb-float-a" style="background: radial-gradient(circle, rgba(34, 255, 51, 0.10) 0%, rgba(16, 185, 129, 0.05) 55%, transparent 75%); filter: blur(44px);" aria-hidden="true"></div>
+    <div class="fixed -bottom-28 -right-16 w-[500px] h-[500px] rounded-full pointer-events-none z-0 orb-float-b" style="background: radial-gradient(circle, rgba(34, 255, 51, 0.08) 0%, rgba(35, 43, 39, 0.14) 55%, transparent 75%); filter: blur(48px);" aria-hidden="true"></div>
     <div class="fixed inset-0 pointer-events-none z-0 bg-arch-grid" aria-hidden="true"></div>
-    <svg class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-40" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-60" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <g class="lens-orbit" style="transform-origin: 360px 410px;">
-        <circle cx="360" cy="410" r="210" fill="none" stroke="#2F4A63" stroke-width="1" stroke-dasharray="6 10"></circle>
-        <circle cx="360" cy="410" r="310" fill="none" stroke="#5B91A3" stroke-width="1" stroke-dasharray="2 14" opacity="0.7"></circle>
+        <circle cx="360" cy="410" r="210" fill="none" stroke="#232B27" stroke-width="1.2" stroke-dasharray="6 10"></circle>
+        <circle cx="360" cy="410" r="310" fill="none" stroke="#1E3A2F" stroke-width="1.2" stroke-dasharray="2 14" opacity="0.85"></circle>
       </g>
-      <circle cx="360" cy="410" r="130" fill="none" stroke="#98CFE2" stroke-width="1" opacity="0.25"></circle>
-      <line x1="0" y1="410" x2="1280" y2="410" stroke="#2F4A63" stroke-width="1" opacity="0.3"></line>
-      <line x1="360" y1="0" x2="360" y2="800" stroke="#2F4A63" stroke-width="1" opacity="0.3"></line>
+      <circle cx="360" cy="410" r="130" fill="none" stroke="#22FF33" stroke-width="1" opacity="0.18"></circle>
+      <line x1="0" y1="410" x2="1280" y2="410" stroke="#232B27" stroke-width="1" opacity="0.45"></line>
+      <line x1="360" y1="0" x2="360" y2="800" stroke="#232B27" stroke-width="1" opacity="0.45"></line>
     </svg>
 
     <!-- Minimalist Top Command Bar -->
-    <header class="relative z-10 w-full max-w-[1440px] mx-auto px-6 pt-6 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));">
-          <svg viewBox="0 0 40 44" class="w-8 h-8" fill="none" aria-hidden="true">
-            <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"></path>
-            <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#FFFFFF"></path>
-            <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#0B1323" stroke-width="1.6" stroke-linecap="round"></path>
-          </svg>
+    <header class="relative z-10 w-full border-b border-outline-variant bg-surface-container-lowest/90 backdrop-blur-md">
+      <div class="w-full max-w-[1440px] mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 12px rgba(34, 255, 51, 0.35));">
+            <svg viewBox="0 0 40 44" class="w-8 h-8" fill="none" aria-hidden="true">
+              <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#22FF33" stroke-width="2.6" stroke-linejoin="round"></path>
+              <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#22FF33"></path>
+              <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#030504" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">TokenLens</span>
+            <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container border border-outline-variant font-semibold" data-design-text-token="mono-sm">v2.4</span>
+          </div>
         </div>
-        <div class="flex items-center gap-2.5">
-          <span class="font-headline text-headline-md text-on-surface tracking-tight" style="color: #FFFFFF; text-shadow: 0 0 14px rgba(255, 255, 255, 0.65), 0 0 28px rgba(255, 255, 255, 0.28);" data-design-text-token="headline-md">TokenLens</span>
-          <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-surface-container-high text-primary border border-outline-variant" data-design-text-token="mono-sm">v2.4</span>
-        </div>
-      </div>
 
-      <div class="flex items-center gap-3">
-        <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant" role="status">
-          <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
-          <span class="font-label text-label-sm" data-design-text-token="label-sm">Zero-Retention Perimeter</span>
-        </span>
-        <a href="/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors duration-state-change font-label text-label-sm" data-design-text-token="label-sm">
-          <span>Playground</span>
-          <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
-        </a>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant" role="status">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Zero-Retention Perimeter</span>
+          </span>
+          <a href="/" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-secondary-container transition-all duration-state-change font-label text-label-sm" data-design-text-token="label-sm">
+            <span>Playground</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
       </div>
     </header>
 
@@ -217,12 +234,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Left 7 Cols: Optical Token Lens Stage -->
       <section aria-label="TokenLens optical inspection preview" class="lg:col-span-7 flex flex-col gap-6">
         <div class="flex flex-col gap-3">
-          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-container border border-outline-variant">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-sm bg-surface-container-high text-primary border border-outline-variant">
             <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">center_focus_strong</span>
-            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">OPTICAL TOKEN &amp; SEMANTIC LENS</span>
+            <span class="font-mono text-mono-sm text-primary font-semibold" data-design-text-token="mono-sm">OPTICAL TOKEN &amp; SEMANTIC LENS</span>
           </div>
-          <h1 class="font-headline text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
-            See every token. Cut every waste.
+          <h1 class="font-headline text-display-lg text-on-surface text-balance leading-tight" data-design-text-token="display-lg">
+            See every <span class="text-primary" style="text-shadow: 0 0 28px rgba(34, 255, 51, 0.35);">token.</span> Cut every waste.
           </h1>
           <p class="font-body text-body-md text-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-md">
             TokenLens inspects every AI prompt through a real-time optical lens—detecting wasted filler, preserving core meaning, and compressing prompts in 14 ms.
@@ -234,20 +251,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Animated Optical Scan Beam -->
           <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-primary/10 to-transparent border-b border-primary/30 lens-scan-beam" aria-hidden="true"></div>
 
+          <!-- macOS Terminal Window Header -->
+          <div class="relative z-10 flex items-center justify-between gap-3 pb-3 border-b border-outline-variant">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-warning"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+              <span class="ml-2 font-mono text-mono-sm text-on-surface-variant">tokenlens-engine.ts</span>
+            </div>
+            <span class="font-mono text-mono-sm text-primary">OLED // 14ms</span>
+          </div>
+
           <!-- Stage Selector Pills -->
           <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant">
             <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Optical lens stages">
-              <button type="button" data-lens-stage="0" class="lens-stage-btn px-3 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+              <button type="button" data-lens-stage="0" class="lens-stage-btn px-3 py-1 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
                 1. Raw Prompt
               </button>
-              <button type="button" data-lens-stage="1" class="lens-stage-btn px-3 py-1 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+              <button type="button" data-lens-stage="1" class="lens-stage-btn px-3 py-1 rounded bg-primary text-on-primary border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">
                 2. Waste Scan
               </button>
-              <button type="button" data-lens-stage="2" class="lens-stage-btn px-3 py-1 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+              <button type="button" data-lens-stage="2" class="lens-stage-btn px-3 py-1 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
                 3. SynthLang Output
               </button>
             </div>
-            <span id="lens-stage-badge" class="font-mono text-mono-sm text-secondary px-2.5 py-0.5 rounded bg-secondary-container border border-outline-variant tabular-nums" data-design-text-token="mono-sm">
+            <span id="lens-stage-badge" class="inline-flex items-center font-mono text-mono-sm text-on-secondary-container px-2.5 py-1 rounded bg-secondary-container border border-outline-variant font-semibold tabular-nums" data-design-text-token="mono-sm">
               142 → 54 TOKENS (-62%)
             </span>
           </div>
@@ -291,23 +319,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- 3-Metric Proof Strip -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
-            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Avg Token Reduction</span>
-            <span class="font-metric text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">-62.0%</span>
+          <div class="bg-secondary-container border border-outline-variant rounded-lg p-4 flex flex-col gap-1.5">
+            <span class="inline-block self-start px-2 py-0.5 rounded-sm bg-on-surface text-surface-container-lowest font-label text-label-sm" data-design-text-token="label-sm">Avg Token Reduction</span>
+            <span class="font-metric text-headline-md text-on-secondary-container tabular-nums" data-design-text-token="headline-md">-62.0%</span>
           </div>
-          <div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
-            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Meaning Preservation</span>
-            <span class="font-metric text-headline-md text-success tabular-nums" data-design-text-token="headline-md">98.4%</span>
+          <div class="bg-success-container border border-outline-variant rounded-lg p-4 flex flex-col gap-1.5">
+            <span class="inline-block self-start px-2 py-0.5 rounded-sm bg-on-surface text-surface-container-lowest font-label text-label-sm" data-design-text-token="label-sm">Meaning Preservation</span>
+            <span class="font-metric text-headline-md text-on-success-container tabular-nums" data-design-text-token="headline-md">98.4%</span>
           </div>
-          <div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
-            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Optical Lens Overhead</span>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-1.5">
+            <span class="inline-block self-start px-2 py-0.5 rounded-sm bg-on-surface text-surface-container-lowest font-label text-label-sm" data-design-text-token="label-sm">Optical Lens Overhead</span>
             <span class="font-metric text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">14 ms</span>
           </div>
         </div>
       </section>
 
       <!-- Right 5 Cols: Elevated Gateway Sign-In Card -->
-      <section aria-labelledby="auth-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-lg p-6 sm:p-8 flex flex-col justify-center gap-6">
+      <section aria-labelledby="auth-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 sm:p-8 flex flex-col justify-center gap-6">
         <div class="flex flex-col gap-1.5">
           <h2 id="auth-heading" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
             Sign in to Gateway
@@ -331,7 +359,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
             <div class="relative flex items-center">
               <span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
-              <input id="email-input" name="email" type="email" autocomplete="email" required value="aarav.sharma@fintechsec.io" placeholder="you@company.com" class="w-full bg-surface-container-lowest border border-outline-variant rounded pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-state-change ease-state-change">
+              <input id="email-input" name="email" type="email" autocomplete="email" required value="aarav.sharma@fintechsec.io" placeholder="you@company.com" class="w-full bg-surface border border-outline-variant rounded pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-state-change ease-state-change">
             </div>
           </div>
 
@@ -347,7 +375,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="relative flex items-center">
               <span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
-              <input id="password-input" name="password" type="password" autocomplete="current-password" required value="••••••••••••" placeholder="Enter your password" class="w-full bg-surface-container-lowest border border-outline-variant rounded pl-10 pr-11 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-state-change ease-state-change">
+              <input id="password-input" name="password" type="password" autocomplete="current-password" required value="••••••••••••" placeholder="Enter your password" class="w-full bg-surface border border-outline-variant rounded pl-10 pr-11 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-state-change ease-state-change">
               <button id="toggle-password-btn" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                 <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
               </button>
@@ -356,14 +384,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Session Checkbox -->
           <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-            <input id="remember-session" type="checkbox" checked class="w-4 h-4 rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary focus:ring-offset-0">
+            <input id="remember-session" type="checkbox" checked class="w-4 h-4 rounded-sm bg-surface-container-lowest border border-outline-variant text-primary-container focus:ring-primary focus:ring-offset-0">
             <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
               Keep encrypted session active for 12 hours
             </span>
           </label>
 
           <!-- Primary Sign-In CTA -->
-          <button id="sign-in-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary mt-1">
+          <button id="sign-in-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container border border-outline-variant shadow-[0_0_24px_rgba(34,255,51,0.24)] hover:bg-primary hover:transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary mt-1">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In to Workspace</span>
           </button>
@@ -371,19 +399,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Divider -->
         <div class="flex items-center gap-3">
-          <div class="h-px flex-1 bg-outline-variant"></div>
+          <div class="h-0.5 flex-1 bg-on-surface"></div>
           <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">or continue with</span>
-          <div class="h-px flex-1 bg-outline-variant"></div>
+          <div class="h-0.5 flex-1 bg-on-surface"></div>
         </div>
 
         <!-- Enterprise SSO Alternatives -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button type="button" data-sso-provider="Google Workspace" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="sso-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <button type="button" data-sso-provider="Google Workspace" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="sso-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-secondary-container hover:transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">passkey</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">Google SSO</span>
           </button>
 
-          <button type="button" data-sso-provider="Okta SAML 2.0" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="sso-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <button type="button" data-sso-provider="Okta SAML 2.0" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="sso-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-secondary-container hover:transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
             <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">domain_verification</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">SAML SSO</span>
           </button>
@@ -393,7 +421,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- Trust & Perimeter Footer -->
-    <footer class="relative z-10 w-full max-w-[1440px] mx-auto px-6 pb-6 flex flex-wrap items-center justify-between gap-4">
+    <footer class="relative z-10 w-full border-t border-outline-variant bg-surface-container-lowest/85 backdrop-blur-md">
+      <div class="w-full max-w-[1440px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <div class="inline-flex items-center gap-1.5">
           <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">compress</span>
@@ -411,6 +440,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
       <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">TokenLens Gateway · SynthLang Engine</span>
+      </div>
     </footer>
 
   </div>
@@ -419,6 +449,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const UI = window.TokenLensUI;
+      if (UI) UI.initHealthBadge();
       const passwordInput = document.getElementById('password-input');
       const togglePasswordBtn = document.getElementById('toggle-password-btn');
       const togglePasswordIcon = document.getElementById('toggle-password-icon');
@@ -453,7 +484,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           showFeedback('Enter both your work email and password to continue.');
           return;
         }
-        UI.setUserEmail(email);
+        if (UI) UI.setUserEmail(email);
         showFeedback('Session verified. Redirecting to Playground...');
         setTimeout(function () {
           window.location.href = '/';
@@ -463,8 +494,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       ssoButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           const provider = btn.getAttribute('data-sso-provider');
-          const email = document.getElementById('email-input').value.trim() || `${provider.toLowerCase().replace(/\s+/g, '')}@tokenlens.local`;
-          UI.setUserEmail(email);
+          const fallbackEmail = provider ? provider.toLowerCase().replace(/[^a-z0-9]/g, '') + '@tokenlens.ai' : 'user@tokenlens.ai';
+          const entered = document.getElementById('email-input').value.trim() || fallbackEmail;
+          if (UI) UI.setUserEmail(entered);
           showFeedback('Authenticated via ' + provider + '. Opening Playground...');
           setTimeout(function () {
             window.location.href = '/';
@@ -536,9 +568,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         stageButtons.forEach(function (btn, i) {
           if (i === idx) {
-            btn.className = 'lens-stage-btn px-3 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change';
+            btn.className = 'lens-stage-btn px-3 py-1 rounded bg-primary text-on-primary border border-outline-variant font-label text-label-sm';
           } else {
-            btn.className = 'lens-stage-btn px-3 py-1 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+            btn.className = 'lens-stage-btn px-3 py-1 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-secondary-container font-label text-label-sm';
           }
         });
       }
@@ -555,9 +587,60 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       applyStage(1);
-      autoTimer = setInterval(function () {
-        applyStage((activeStage + 1) % STAGES.length);
-      }, 3600);
+    })();
+  </script>
+
+  <!-- Edge Slide Menu Button & Drawer -->
+  <button id="edge-menu-toggle" type="button" aria-expanded="false" aria-controls="edge-slide-drawer" class="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-1.5 px-2 py-3 rounded-l-lg bg-surface-container-lowest/95 backdrop-blur-md border border-r-0 border-outline-variant hover:border-primary text-on-surface hover:text-primary shadow-[0_0_24px_rgba(0,0,0,0.65)] transition-colors duration-state-change" title="Open Slide Navigator">
+    <svg viewBox="0 0 24 24" class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line>
+    </svg>
+    <span class="font-mono text-[10px] tracking-widest uppercase" style="writing-mode: vertical-rl;">Slides</span>
+  </button>
+
+  <aside id="edge-slide-drawer" data-current-slide="login" aria-label="Slide Navigator" class="hidden fixed right-3 top-1/2 -translate-y-1/2 z-50 w-72 bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant rounded-lg p-4 shadow-[0_0_36px_rgba(0,0,0,0.85)] flex-col gap-3">
+    <div class="flex items-center justify-between pb-2.5 border-b border-outline-variant">
+      <span class="font-mono text-mono-sm text-primary font-semibold">SLIDE NAVIGATOR</span>
+      <button id="edge-menu-close" type="button" class="text-on-surface-variant hover:text-on-surface p-1 rounded" aria-label="Close slide menu">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-1.5" aria-label="All slides">
+      <a href="/signin" data-slide-key="brand" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>01 · Brand Mark</span><span class="font-mono text-[10px] opacity-75">Splash</span></a>
+      <a href="/signin" data-slide-key="login" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>02 · Sign In &amp; Lens</span><span class="font-mono text-[10px] opacity-75">Auth</span></a>
+      <a href="/" data-slide-key="studio" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>03 · Playground</span><span class="font-mono text-[10px] opacity-75">Studio</span></a>
+      <a href="/intelligence" data-slide-key="engine" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>04 · Intelligence Engine</span><span class="font-mono text-[10px] opacity-75">Router</span></a>
+      <a href="/optimizer" data-slide-key="optimizer" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>05 · Optimizer &amp; AI</span><span class="font-mono text-[10px] opacity-75">Parity</span></a>
+      <a href="/logs" data-slide-key="logs" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>06 · Activity Logs</span><span class="font-mono text-[10px] opacity-75">Audit</span></a>
+    </nav>
+    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant">
+      <a id="edge-prev-slide" href="/signin" class="px-2.5 py-1.5 rounded bg-surface-container-high border border-outline-variant hover:border-primary text-center font-label text-label-sm text-on-surface">← Prev</a>
+      <a id="edge-next-slide" href="/" class="px-2.5 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant text-center font-label text-label-sm">Next →</a>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('edge-menu-toggle');
+      const drawer = document.getElementById('edge-slide-drawer');
+      const closeBtn = document.getElementById('edge-menu-close');
+      if (!toggle || !drawer) return;
+      const current = drawer.getAttribute('data-current-slide');
+      drawer.querySelectorAll('.edge-slide-link').forEach(link => {
+        if (link.getAttribute('data-slide-key') === current) {
+          link.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+        } else {
+          link.classList.add('bg-surface-container-low', 'text-on-surface', 'hover:border-primary');
+        }
+      });
+      function setOpen(open) {
+        drawer.classList.toggle('hidden', !open);
+        drawer.classList.toggle('flex', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+      toggle.addEventListener('click', () => setOpen(drawer.classList.contains('hidden')));
+      if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
 

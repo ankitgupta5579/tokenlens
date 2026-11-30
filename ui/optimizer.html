@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" class="dark"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TokenLens — Token Optimizer &amp; AI Response</title>
@@ -10,48 +10,48 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#98CFE2',
-        'on-primary': '#003642',
-        'primary-container': '#6298AB',
-        'on-primary-container': '#002630',
-        'secondary': '#CFEAE0',
-        'on-secondary': '#07201A',
-        'secondary-container': '#364E47',
-        'on-secondary-container': '#CFEAE0',
-        'tertiary': '#AEC9E7',
-        'on-tertiary': '#16324A',
-        'tertiary-container': '#2F4A63',
-        'on-tertiary-container': '#CEE5FF',
-        'error': '#FFB4AB',
-        'on-error': '#690005',
-        'error-container': '#93000A',
-        'on-error-container': '#FFDAD6',
-        'background': '#0B1323',
-        'on-background': '#DBE2F9',
-        'surface': '#0B1323',
-        'surface-dim': '#0B1323',
-        'surface-bright': '#31394A',
-        'surface-container-lowest': '#060E1D',
-        'surface-container-low': '#131B2C',
-        'surface-container': '#182030',
-        'surface-container-high': '#222A3B',
-        'surface-container-highest': '#2D3546',
-        'on-surface': '#DBE2F9',
-        'surface-variant': '#40484B',
-        'on-surface-variant': '#C0C8CB',
-        'outline': '#8A9295',
-        'outline-variant': '#40484B',
-        'inverse-surface': '#DBE2F9',
-        'inverse-on-surface': '#283041',
-        'inverse-primary': '#2D6576',
-        'warning': '#FFB95F',
-        'on-warning': '#472A00',
-        'warning-container': '#653E00',
-        'on-warning-container': '#FFDDB8',
-        'success': '#CFEAE0',
-        'on-success': '#07201A',
-        'success-container': '#1D352E',
-        'on-success-container': '#CFEAE0',
+        'primary': '#22FF33',
+        'on-primary': '#041400',
+        'primary-container': '#22FF33',
+        'on-primary-container': '#041400',
+        'secondary': '#38BDF8',
+        'on-secondary': '#031520',
+        'secondary-container': '#0C2918',
+        'on-secondary-container': '#6EE77A',
+        'tertiary': '#FBBF24',
+        'on-tertiary': '#1F1500',
+        'tertiary-container': '#261B05',
+        'on-tertiary-container': '#FCD34D',
+        'error': '#FF6B6B',
+        'on-error': '#240000',
+        'error-container': '#330B0B',
+        'on-error-container': '#FFB4AB',
+        'background': '#030504',
+        'on-background': '#F4F7F5',
+        'surface': '#030504',
+        'surface-dim': '#000000',
+        'surface-bright': '#141917',
+        'surface-container-lowest': '#0A0D0C',
+        'surface-container-low': '#0E1210',
+        'surface-container': '#121715',
+        'surface-container-high': '#171D1A',
+        'surface-container-highest': '#1E2622',
+        'on-surface': '#F4F7F5',
+        'surface-variant': '#171D1A',
+        'on-surface-variant': '#9AA39E',
+        'outline': '#8B948F',
+        'outline-variant': '#232B27',
+        'inverse-surface': '#F4F7F5',
+        'inverse-on-surface': '#0A0D0C',
+        'inverse-primary': '#006E10',
+        'warning': '#FBBF24',
+        'on-warning': '#1F1500',
+        'warning-container': '#2A1E05',
+        'on-warning-container': '#FDE68A',
+        'success': '#22FF33',
+        'on-success': '#041400',
+        'success-container': '#0C2918',
+        'on-success-container': '#6EE77A',
       },
       borderRadius: {
         'sm': '4px',
@@ -71,24 +71,24 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Bitcount Single"', 'sans-serif'],
-        'headline': ['"Bitcount Single"', 'sans-serif'],
-        'title': ['"Instrument Sans"', 'sans-serif'],
-        'body': ['"Instrument Sans"', 'sans-serif'],
-        'label': ['"Instrument Sans"', 'sans-serif'],
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
         'mono': ['"Source Code Pro"', 'monospace'],
-        'metric': ['"Bitcount Single"', 'sans-serif'],
+        'metric': ['"Plus Jakarta Sans"', 'sans-serif'],
       },
       fontSize: {
         'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
         'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
         'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
         'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
         'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
         'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
         'mono-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
         'metric-xl': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
@@ -113,7 +113,7 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@400;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -127,33 +127,76 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       direction: ltr;
       vertical-align: middle;
     }
+
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(34, 255, 51, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 255, 51, 0.035) 1px, transparent 1px),
+        radial-gradient(circle, rgba(148, 163, 184, 0.10) 1px, transparent 1px);
+      background-size: 56px 56px, 56px 56px, 28px 28px;
+    }
+
+    @keyframes orbFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(70px, -40px, 0) scale(1.12); }
+    }
+
+    @keyframes orbFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-60px, 45px, 0) scale(1.08); }
+    }
+
+    @keyframes orbitSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .orb-float-a { animation: orbFloatA 18s ease-in-out infinite; }
+    .orb-float-b { animation: orbFloatB 24s ease-in-out infinite; }
+    .lens-orbit { transform-origin: 960px 320px; animation: orbitSlow 44s linear infinite; }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
-  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col bg-surface relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Moving OLED Phosphor Orbs & Reticle Background -->
+    <div class="fixed -top-24 -left-20 w-[460px] h-[460px] rounded-full pointer-events-none z-0 orb-float-a" style="background: radial-gradient(circle, rgba(34, 255, 51, 0.10) 0%, rgba(56, 189, 248, 0.04) 55%, transparent 75%); filter: blur(44px);" aria-hidden="true"></div>
+    <div class="fixed -bottom-28 -right-16 w-[520px] h-[520px] rounded-full pointer-events-none z-0 orb-float-b" style="background: radial-gradient(circle, rgba(56, 189, 248, 0.09) 0%, rgba(34, 255, 51, 0.04) 55%, transparent 75%); filter: blur(48px);" aria-hidden="true"></div>
+    <div class="fixed inset-0 pointer-events-none z-0 bg-arch-grid" aria-hidden="true"></div>
+    <svg class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-45" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="lens-orbit">
+        <circle cx="960" cy="320" r="240" fill="none" stroke="#232B27" stroke-width="1.2" stroke-dasharray="6 12"></circle>
+        <circle cx="960" cy="320" r="340" fill="none" stroke="#1E3A2F" stroke-width="1.2" stroke-dasharray="2 14" opacity="0.9"></circle>
+      </g>
+    </svg>
 
     <!-- Shared Top Shell -->
-    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <header class="sticky top-0 z-30 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex items-center justify-between gap-3 min-w-0">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.65)) drop-shadow(0 0 18px rgba(255, 255, 255, 0.25));">
+            <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 12px rgba(34, 255, 51, 0.45));">
               <svg viewBox="0 0 40 44" class="w-8 h-8" fill="none" aria-hidden="true">
-                <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"></path>
-                <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#FFFFFF"></path>
-                <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#131B2C" stroke-width="1.6" stroke-linecap="round"></path>
+                <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#22FF33" stroke-width="2.6" stroke-linejoin="round"></path>
+                <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#22FF33"></path>
+                <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#030504" stroke-width="1.6" stroke-linecap="round"></path>
               </svg>
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="font-headline text-headline-md text-on-surface" style="color: #FFFFFF; text-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 24px rgba(255, 255, 255, 0.25);" data-design-text-token="headline-md">TokenLens</span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary shrink-0" data-design-text-token="mono-sm">v2.4</span>
+                <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">TokenLens</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container border border-outline-variant font-mono text-mono-sm text-on-secondary-container font-semibold shrink-0" data-design-text-token="mono-sm">v2.4</span>
               </div>
               <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
-                Shrink long prompts, keep the exact meaning, and lower AI costs.
+                Protect Your Data. Optimize Your AI. Reduce Your Costs.
               </p>
             </div>
           </div>
+
+          <span class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant shrink-0 whitespace-nowrap" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Online</span>
+          </span>
         </div>
 
         <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-1.5 bg-surface-container border border-outline-variant rounded-md p-1">
@@ -163,7 +206,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="/intelligence" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
             Deep Check &amp; A/B
           </a>
-          <a href="/optimizer" aria-current="page" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+          <a href="/optimizer" aria-current="page" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
             Cost &amp; AI Reply
           </a>
           <a href="/logs" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
@@ -172,78 +215,75 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </nav>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status">
+          <div id="health-badge" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status">
             <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
             <span class="font-label text-label-sm" data-design-text-token="label-sm">Gateway Online</span>
           </div>
 
-          <div class="flex items-center gap-2 bg-surface-container border border-outline-variant rounded px-3 py-1.5">
+          <div class="flex items-center gap-2 bg-surface-container-lowest border border-outline-variant rounded px-3 py-1.5">
             <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">hub</span>
             <label for="model-select" class="sr-only">Target LLM</label>
-            <select id="model-select" class="bg-transparent border-0 p-0 pr-6 font-label text-label-lg text-on-surface focus:ring-0 cursor-pointer max-w-[230px]">
-              <option value="default" class="bg-surface-container text-on-surface">Target: Auto Router</option>
+            <select id="model-select" class="bg-transparent border-0 p-0 pr-6 font-label text-label-lg text-on-surface focus:ring-0 cursor-pointer">
+              <option value="gpt-4.1" class="bg-surface-container text-on-surface">GPT-4.1 ($0.002/1K)</option>
             </select>
           </div>
 
-          <a href="/signin" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors duration-state-change font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
-            <span class="material-symbols-outlined text-base" aria-hidden="true">login</span>
-            <span>Sign In</span>
+          <a id="header-auth-link" href="/signin" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant hover:border-primary text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">login</span>
+            <span id="header-auth-text">Sign In</span>
           </a>
         </div>
       </div>
     </header>
 
     <!-- Page 2 Content: Token Optimizer + AI Response -->
-    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+    <main class="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
 
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Token Optimizer &amp; AI Response</h1>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Cost &amp; AI Reply</h1>
           <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">
-            Inspect live prompt compression savings alongside output quality parity from the routed model.
+            Check your token reduction, cost savings at 100K/mo scale, and the live AI response in one place.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-sample="kyc" class="sample-btn px-3 py-1.5 rounded bg-surface-container-highest text-primary border border-primary font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Architecture Review</button>
-          <button type="button" data-sample="upi" class="sample-btn px-3 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">API Triage</button>
-          <button type="button" data-sample="hr" class="sample-btn px-3 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">SQL Refactor</button>
+          <button type="button" data-sample="kyc" class="sample-btn px-3 py-1.5 rounded bg-primary text-on-primary border border-outline-variant font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Architecture Review</button>
+          <button type="button" data-sample="upi" class="sample-btn px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-secondary-container font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">API Triage</button>
+          <button type="button" data-sample="hr" class="sample-btn px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-secondary-container font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">SQL Refactor</button>
+          <button id="ask-ai-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant shadow-[0_0_24px_rgba(34,255,51,0.24)] hover:bg-primary font-label text-label-sm transition-colors duration-state-change cursor-pointer" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
+            <span id="ask-ai-label">Optimize &amp; Ask AI</span>
+          </button>
         </div>
       </div>
-
-      <!-- Editable Prompt Bar -->
-      <section class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
-        <div class="flex-1">
-          <label for="opt-prompt-input" class="font-label text-label-sm text-on-surface-variant block mb-1.5" data-design-text-token="label-sm">Prompt Input</label>
-          <textarea id="opt-prompt-input" rows="2" class="w-full rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-sm p-2.5 focus:border-primary focus:ring-1 focus:ring-primary resize-y"></textarea>
-        </div>
-        <button id="opt-run-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-primary transition-colors font-label text-label-lg shrink-0">
-          <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
-          <span>Optimize &amp; Ask AI</span>
-        </button>
-      </section>
 
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" aria-label="Token optimization and AI response">
 
         <!-- Token Optimizer (5 cols) -->
-        <article data-component-id="card-optimizer" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 h-full bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-5">
+        <article data-component-id="card-optimizer" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-5">
           <div class="flex flex-col gap-4">
             <header class="flex items-center justify-between gap-2">
               <div>
                 <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Token Optimizer</h2>
                 <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Live compression &amp; cost impact</p>
               </div>
-              <span id="savings-pct-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg tabular-nums shrink-0 whitespace-nowrap" data-design-text-token="label-lg">
-                -38% Tokens
+              <span id="savings-pct-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant font-label text-label-lg tabular-nums shrink-0 whitespace-nowrap" data-design-text-token="label-lg">
+                0% Tokens
               </span>
             </header>
 
-            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+            <div class="bg-surface border border-outline-variant rounded-md p-3 flex flex-col gap-1.5">
+              <label for="opt-prompt-input" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Prompt to Optimize &amp; Send</label>
+              <textarea id="opt-prompt-input" rows="3" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-on-surface focus:ring-0 resize-y leading-relaxed" placeholder="Paste or edit your prompt..."></textarea>
+            </div>
+
+            <div class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-3">
               <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between">
                   <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Original Prompt</span>
-                  <span id="opt-orig-count" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">68 tokens</span>
+                  <span id="opt-orig-count" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">— tokens</span>
                 </div>
-                <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden">
+                <div class="w-full h-3 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
                   <div class="h-full rounded-full bg-outline" style="width: 100%;"></div>
                 </div>
               </div>
@@ -251,25 +291,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between">
                   <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Optimized Prompt</span>
-                  <span id="opt-new-count" class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">42 tokens</span>
+                  <span id="opt-new-count" class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">— tokens</span>
                 </div>
-                <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden">
-                  <div id="bar-opt" class="h-full rounded-full bg-secondary transition-all duration-surface-enter" style="width: 62%;"></div>
+                <div class="w-full h-3 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+                  <div id="bar-opt" class="h-full rounded-full bg-secondary transition-all duration-surface-enter" style="width: 100%;"></div>
                 </div>
               </div>
 
               <div class="grid grid-cols-3 gap-2 pt-2 border-t border-outline-variant">
                 <div>
                   <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Saved</span>
-                  <span id="opt-saved-tokens" class="font-mono text-mono-md text-secondary font-semibold tabular-nums" data-design-text-token="mono-md">26</span>
+                  <span id="opt-saved-tokens" class="font-mono text-mono-md text-secondary font-semibold tabular-nums" data-design-text-token="mono-md">0</span>
                 </div>
                 <div>
                   <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Latency</span>
-                  <span id="opt-latency" class="font-mono text-mono-md text-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">— ms</span>
+                  <span id="opt-latency-val" class="font-mono text-mono-md text-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">— ms</span>
                 </div>
                 <div>
-                  <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Est. Cost</span>
-                  <span id="opt-cost-saved" class="font-mono text-mono-md text-success font-semibold tabular-nums" data-design-text-token="mono-md">-$0.00013</span>
+                  <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Est. Saved</span>
+                  <span id="opt-cost-saved" class="font-mono text-mono-md text-success font-semibold tabular-nums" data-design-text-token="mono-md">$0.00000</span>
                 </div>
               </div>
             </div>
@@ -277,77 +317,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-2">
             <div class="flex items-center justify-between">
-              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">7-Day Token Reduction Trend</span>
-              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Avg 38.4%</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Session Average Token Savings</span>
+              <span id="opt-avg-session" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Avg 0%</span>
             </div>
-            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
-              <svg viewBox="0 0 320 72" class="w-full h-18 overflow-visible" role="img" aria-label="7-day token reduction trend chart">
-                <line x1="0" y1="60" x2="320" y2="60" stroke="#40484B" stroke-width="1"></line>
-                <rect x="12" y="28" width="24" height="32" rx="3" fill="#2F4A63" opacity="0.85"></rect>
-                <rect x="56" y="22" width="24" height="38" rx="3" fill="#2F4A63"></rect>
-                <rect x="100" y="26" width="24" height="34" rx="3" fill="#2F4A63" opacity="0.9"></rect>
-                <rect x="144" y="16" width="24" height="44" rx="3" fill="#5B91A3" opacity="0.85"></rect>
-                <rect x="188" y="19" width="24" height="41" rx="3" fill="#5B91A3" opacity="0.9"></rect>
-                <rect x="232" y="12" width="24" height="48" rx="3" fill="#5B91A3"></rect>
-                <rect x="276" y="8" width="24" height="52" rx="3" fill="#CFEAE0"></rect>
-                <text x="24" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Mon</text>
-                <text x="68" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Tue</text>
-                <text x="112" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Wed</text>
-                <text x="156" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Thu</text>
-                <text x="200" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Fri</text>
-                <text x="244" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Sat</text>
-                <text x="288" y="71" text-anchor="middle" fill="#CFEAE0" font-size="9" font-family="Source Code Pro">Sun</text>
-              </svg>
+            <div class="bg-surface border border-outline-variant rounded-md p-3 flex items-center justify-between gap-3">
+              <span class="font-body text-body-sm text-on-surface-variant">Total Saved Across Runs</span>
+              <span id="opt-total-saved" class="font-mono text-mono-md text-success font-semibold tabular-nums">0 tok · $0.000000</span>
             </div>
           </div>
         </article>
 
         <!-- AI Response & Semantic Parity (7 cols) -->
-        <article id="ai-response-section" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-7 h-full bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4">
+        <article id="ai-response-section" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-7 h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4">
           <div class="flex flex-col gap-4">
             <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="material-symbols-outlined text-primary text-xl" aria-hidden="true">smart_toy</span>
                   <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AI Response</h2>
-                  <span id="parity-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary shrink-0" data-design-text-token="mono-sm">— Parity</span>
+                  <span id="parity-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container border border-outline-variant font-mono text-mono-sm text-on-secondary-container shrink-0" data-design-text-token="mono-sm">Ready</span>
                 </div>
                 <p class="font-body text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">
-                  Compressed prompt dispatched to target model with identical semantic output quality.
+                  Shortened prompt sent to the selected AI model, with meaning guard verification.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 shrink-0">
-                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant cursor-pointer">
-                  <input id="restore-pii-toggle" type="checkbox" class="rounded-sm bg-surface-container-lowest border-outline text-secondary-container focus:ring-secondary">
-                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Budget Refit Mode</span>
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface border border-outline-variant cursor-pointer">
+                  <input id="compress-toggle" type="checkbox" class="rounded-sm bg-surface-container-lowest border-outline-variant text-secondary focus:ring-secondary" checked>
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Compress Prompt</span>
                 </label>
-                <button id="copy-response-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy AI response" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-bright transition-colors duration-state-change">
+                <button id="copy-response-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy AI response" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-secondary-container transition-colors duration-state-change">
                   <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
                 </button>
               </div>
             </header>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3.5 flex flex-col gap-2">
+              <div class="bg-surface border border-outline-variant rounded-md p-3.5 flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Compressed Prompt Sent</span>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Prompt Sent to AI</span>
                   <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">compress</span>
                 </div>
-                <div id="ai-response-masked" class="font-mono text-mono-sm text-on-surface-variant leading-relaxed"></div>
+                <div id="ai-response-masked" class="font-mono text-mono-sm text-on-surface-variant leading-relaxed whitespace-pre-wrap"></div>
               </div>
 
-              <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3.5 flex flex-col gap-2">
+              <div class="bg-surface border border-outline-variant rounded-md p-3.5 flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Model Output (Verified)</span>
+                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Live AI Reply</span>
                   <span class="material-symbols-outlined text-success text-base" aria-hidden="true">verified</span>
                 </div>
-                <div id="ai-response-body" class="font-body text-body-md text-on-surface leading-relaxed"></div>
+                <div id="ai-response-body" class="font-body text-body-md text-on-surface leading-relaxed whitespace-pre-wrap">Click "Optimize &amp; Ask AI" to generate a live answer from your shortened prompt.</div>
               </div>
             </div>
 
             <div class="flex flex-col gap-1.5">
-              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Optimization Passes Applied</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Waste Spans Removed</span>
               <div id="token-vault-map" class="flex flex-wrap items-center gap-1.5"></div>
             </div>
           </div>
@@ -356,11 +381,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex items-center gap-2">
               <span class="material-symbols-outlined text-success text-base" aria-hidden="true">psychology</span>
               <span id="vault-status-text" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
-                Meaning preservation verified · 98.4% semantic similarity
+                Meaning guard active · all numbers, rules &amp; negations checked
               </span>
             </div>
             <span id="response-model-badge" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">
-              GPT-4o · 142ms
+              Auto-routing ready
             </span>
           </footer>
         </article>
@@ -368,49 +393,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Optimization Breakdown & Monthly Cost Projection -->
       <section aria-label="Optimization breakdown and cost projection" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        <article class="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col gap-3">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-3">
           <header class="flex items-center justify-between gap-2">
-            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Compression Techniques Applied</h2>
-            <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">3 active passes</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">What TokenLens Removes</h2>
+            <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">Meaning-safe pipeline</span>
           </header>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
+            <div class="bg-surface border border-outline-variant rounded-md p-3">
               <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Filler Removal</p>
               <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Trims polite preambles and redundant phrasing</p>
             </div>
-            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
-              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">SynthLang Folding</p>
-              <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Compacts repeated instructions into dense tokens</p>
+            <div class="bg-surface border border-outline-variant rounded-md p-3">
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Dedup &amp; Rules</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Removes repeated sentences while keeping rules</p>
             </div>
-            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
-              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Whitespace Fold</p>
-              <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Normalizes spacing without altering meaning</p>
+            <div class="bg-surface border border-outline-variant rounded-md p-3">
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Guard Check</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Verifies numbers, entities, and negations stay intact</p>
             </div>
           </div>
         </article>
 
-        <article class="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-3">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-3">
           <header class="flex items-center justify-between gap-2">
             <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Projected Monthly Savings by Model</h2>
             <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">At 100K req/mo</span>
           </header>
-          <div id="projected-savings-grid" class="grid grid-cols-3 gap-3">
-            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
-              <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">GPT-5.4 Pro</span>
-              <span id="proj-gpt" class="font-metric text-headline-md text-success tabular-nums" data-design-text-token="headline-md">$0.00</span>
-              <span id="proj-gpt-sub" class="font-body text-body-sm text-on-surface-variant block" data-design-text-token="body-sm">-0% input spend</span>
-            </div>
-            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
-              <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Claude Sonnet 5.5</span>
-              <span id="proj-claude" class="font-metric text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">$0.00</span>
-              <span id="proj-claude-sub" class="font-body text-body-sm text-on-surface-variant block" data-design-text-token="body-sm">-0% input spend</span>
-            </div>
-            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
-              <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Gemini 3.1 Pro</span>
-              <span id="proj-gemini" class="font-metric text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">$0.00</span>
-              <span id="proj-gemini-sub" class="font-body text-body-sm text-on-surface-variant block" data-design-text-token="body-sm">-0% input spend</span>
-            </div>
-          </div>
+          <div id="monthly-savings-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
         </article>
       </section>
 
@@ -421,17 +430,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const UI = window.TokenLensUI;
+
       const SAMPLES = {
-        kyc: "I hope you are doing well! I was wondering if you could please kindly review the Q3 microservice architecture document in 80 words and list 3 actionable recommendations. Do not omit latency metrics. As I mentioned earlier, keep it concise. Thank you in advance!",
-        upi: "Hello assistant! Please kindly investigate the 502 gateway timeout spike on the checkout service. Do not ignore upstream keep-alive settings, and return at least 2 mitigation bullets in JSON format. Thank you in advance!",
-        hr: "I hope you are doing well. Please kindly refactor this PostgreSQL query to eliminate the sequential scan on the orders table and return raw SQL only. Do not alter existing column names. Return raw SQL only. Thank you in advance!"
+        kyc: "Hello! I hope you are doing well! Could you please kindly review the Q3 microservice architecture document in 80 words and list 3 actionable recommendations? Please do not omit latency metrics. As I mentioned earlier, keep it concise. Thank you in advance!",
+        upi: "Hi there! I really appreciate your help. Can you please help me triage the 502 gateway timeout spike on our checkout service, summarize the root cause, and provide a short mitigation checklist? Thanks so much!",
+        hr: "Excuse me, would you mind helping refactor this PostgreSQL query to eliminate the sequential scan on the orders table and output raw SQL only without markdown fences? Thanks!"
       };
 
-      const optPromptInput = document.getElementById("opt-prompt-input");
-      const optRunBtn = document.getElementById("opt-run-btn");
-      let activePrompt = UI.getActivePrompt(SAMPLES.kyc);
-      optPromptInput.value = activePrompt;
-      const restoreToggle = document.getElementById("restore-pii-toggle");
+      let debounceTimer = null;
+      const promptInput = document.getElementById("opt-prompt-input");
+      const compressToggle = document.getElementById("compress-toggle");
       const aiResponseMasked = document.getElementById("ai-response-masked");
       const aiResponseBody = document.getElementById("ai-response-body");
       const tokenVaultMap = document.getElementById("token-vault-map");
@@ -440,109 +448,225 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const modelSelect = document.getElementById("model-select");
       const responseModelBadge = document.getElementById("response-model-badge");
       const parityBadge = document.getElementById("parity-badge");
-      const optLatency = document.getElementById("opt-latency");
+      const askAiBtn = document.getElementById("ask-ai-btn");
+      const askAiLabel = document.getElementById("ask-ai-label");
 
       const optOrigCount = document.getElementById("opt-orig-count");
       const optNewCount = document.getElementById("opt-new-count");
       const optSavedTokens = document.getElementById("opt-saved-tokens");
       const optCostSaved = document.getElementById("opt-cost-saved");
+      const optLatencyVal = document.getElementById("opt-latency-val");
+      const optAvgSession = document.getElementById("opt-avg-session");
+      const optTotalSaved = document.getElementById("opt-total-saved");
       const savingsPctBadge = document.getElementById("savings-pct-badge");
       const barOpt = document.getElementById("bar-opt");
+      const monthlyGrid = document.getElementById("monthly-savings-grid");
 
-      async function renderLive() {
-        const modelId = modelSelect.value || UI.getSelectedModel();
-        const fitBudget = restoreToggle.checked;
-        const t0 = performance.now();
+      function updateHeaderAuth() {
+        const email = UI.getUserEmail();
+        const el = document.getElementById("header-auth-text");
+        if (email && el) el.textContent = email.split("@")[0];
+      }
+
+      function renderMonthlyProjections(tokensSaved, savingPct) {
+        const models = (UI.getCachedModels() || []).slice(0, 3);
+        if (!models.length) {
+          monthlyGrid.innerHTML = '<div class="col-span-3 text-body-sm text-on-surface-variant">Loading model pricing...</div>';
+          return;
+        }
+        monthlyGrid.innerHTML = models.map((m, idx) => {
+          const monthly = (tokensSaved * (m.input_cost_per_1k / 1000) * 100000);
+          const formatted = monthly >= 10 ? `$${Math.round(monthly).toLocaleString()}` : `$${monthly.toFixed(2)}`;
+          const cardCls = idx === 0
+            ? 'bg-success-container/60 border border-outline-variant rounded-md p-3'
+            : idx === 1
+              ? 'bg-secondary-container/60 border border-outline-variant rounded-md p-3'
+              : 'bg-surface border border-outline-variant rounded-md p-3';
+          const textCls = idx === 0 ? 'text-on-success-container' : idx === 1 ? 'text-on-secondary-container' : 'text-on-surface-variant';
+          const valCls = idx === 0 ? 'text-on-success-container' : idx === 1 ? 'text-on-secondary-container' : 'text-primary';
+          return `<div class="${cardCls}">
+            <span class="font-label text-label-sm ${textCls} block">${UI.escapeHtml(m.name)}</span>
+            <span class="font-metric text-headline-md ${valCls} tabular-nums">${formatted}</span>
+            <span class="font-body text-body-sm ${textCls} block">-${Number(savingPct || 0).toFixed(0)}% input spend</span>
+          </div>`;
+        }).join("");
+      }
+
+      async function refreshAnalyticsSummary() {
         try {
-          const [optRes, cmpRes] = await Promise.all([
-            UI.postOptimize({
-              prompt: activePrompt,
-              model: modelId,
-              budget_tokens: fitBudget ? 35 : 0,
-              fit_budget: fitBudget,
-            }),
-            UI.postCompare({ prompt: activePrompt }),
-          ]);
-          const ms = Math.max(1, Math.round(performance.now() - t0));
-          const saved = Math.max(0, optRes.tokens_before - optRes.tokens_after);
-          const costSaved = Math.max(0, optRes.cost_before - optRes.cost_after);
+          const a = await UI.fetchAnalytics();
+          optAvgSession.textContent = `Avg ${Number(a.avg_saving_pct || 0).toFixed(1)}%`;
+          optTotalSaved.textContent = `${a.total_tokens_saved || 0} tok · $${Number(a.total_cost_saved || 0).toFixed(6)}`;
+        } catch (_) {}
+      }
 
-          optOrigCount.textContent = `${optRes.tokens_before} tokens`;
-          optNewCount.textContent = `${optRes.tokens_after} tokens`;
-          optSavedTokens.textContent = `${saved}`;
-          optLatency.textContent = `${ms} ms`;
-          optCostSaved.textContent = `-$${costSaved.toFixed(6)}`;
-          savingsPctBadge.textContent = `-${optRes.saving_pct}% Tokens`;
-          barOpt.style.width = `${optRes.tokens_before > 0 ? Math.round((optRes.tokens_after / optRes.tokens_before) * 100) : 100}%`;
+      async function runPreview({ track = false } = {}) {
+        const prompt = (promptInput.value || "").trim();
+        if (!prompt) return null;
+        UI.setActivePrompt(prompt);
 
-          aiResponseMasked.textContent = optRes.optimized_prompt;
-          aiResponseBody.textContent = cmpRes.answer_optimized;
-          parityBadge.textContent = `${cmpRes.similarity_pct}% Parity (${cmpRes.verdict})`;
+        const t0 = performance.now();
+        const opt = await UI.postOptimize({
+          prompt,
+          model: UI.getSelectedModel(),
+          budget_tokens: UI.getBudgetLimit(0),
+          fit_budget: false,
+          track,
+        });
+        const elapsed = Math.max(1, Math.round(performance.now() - t0));
 
-          const tags = optRes.waste.items.length
-            ? optRes.waste.items.slice(0, 8).map((item) => `<span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary">${UI.escapeHtml(item)}</span>`).join("")
-            : '<span class="font-body text-body-sm text-outline">No waste phrases removed</span>';
-          tokenVaultMap.innerHTML = tags;
+        const useCompressed = compressToggle.checked;
+        const sentPrompt = useCompressed ? (opt.optimized_prompt || prompt) : prompt;
+        const savedTok = useCompressed ? Math.max(0, (opt.tokens_before || 0) - (opt.tokens_after || 0)) : 0;
+        const pct = useCompressed ? Number(opt.saving_pct || 0) : 0;
+        const shownAfter = useCompressed ? (opt.tokens_after || 0) : (opt.tokens_before || 0);
 
-          vaultStatusText.textContent = `Meaning check: ${optRes.meaning_check.verdict.toUpperCase()} · ${optRes.meaning_check.keyword_retention_pct}% retention · ${cmpRes.similarity_pct}% output overlap`;
-          const spec = UI.findModel(modelId);
-          responseModelBadge.textContent = `${spec ? spec.name : optRes.route_tier.toUpperCase()} · ${ms}ms`;
+        optOrigCount.textContent = `${opt.tokens_before || 0} tokens`;
+        optNewCount.textContent = `${shownAfter} tokens`;
+        optSavedTokens.textContent = `${savedTok}`;
+        optLatencyVal.textContent = `${elapsed} ms`;
+        optCostSaved.textContent = `-$${Number(useCompressed ? (opt.cost_saved || 0) : 0).toFixed(5)}`;
+        savingsPctBadge.textContent = `-${pct.toFixed(1)}% Tokens`;
+        barOpt.style.width = `${opt.tokens_before ? Math.round((shownAfter / opt.tokens_before) * 100) : 100}%`;
 
-          // Update 100K req/mo projection cards from live saved token count
-          const monthlySavedGpt = ((saved * 0.0025) / 1000) * 100000;
-          const monthlySavedClaude = ((saved * 0.002) / 1000) * 100000;
-          const monthlySavedGemini = ((saved * 0.002) / 1000) * 100000;
-          document.getElementById("proj-gpt").textContent = `$${Math.round(monthlySavedGpt).toLocaleString("en-US")}`;
-          document.getElementById("proj-gpt-sub").textContent = `-${optRes.saving_pct}% input spend`;
-          document.getElementById("proj-claude").textContent = `$${Math.round(monthlySavedClaude).toLocaleString("en-US")}`;
-          document.getElementById("proj-claude-sub").textContent = `-${optRes.saving_pct}% input spend`;
-          document.getElementById("proj-gemini").textContent = `$${Math.round(monthlySavedGemini).toLocaleString("en-US")}`;
-          document.getElementById("proj-gemini-sub").textContent = `-${optRes.saving_pct}% input spend`;
+        aiResponseMasked.textContent = sentPrompt;
+        const spans = opt.waste_spans || [];
+        tokenVaultMap.innerHTML = spans.length
+          ? spans.slice(0, 6).map(sp => `<span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary">${UI.escapeHtml(sp.category)}: "${UI.escapeHtml(sp.text.slice(0, 28))}"</span>`).join("")
+          : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-success">Zero redundant spans detected</span>';
+
+        vaultStatusText.textContent = opt.guard_passed
+          ? `Meaning guard passed · -${pct.toFixed(1)}% tokens`
+          : `Guard triggered fallback · prompt preserved safely`;
+        responseModelBadge.textContent = `${(opt.model || UI.getSelectedModel()).toUpperCase()} · ${(opt.route_tier || "cheap").toUpperCase()} TIER`;
+
+        renderMonthlyProjections(savedTok, pct);
+        return { opt, sentPrompt };
+      }
+
+      async function runFullOptimizeAndReply() {
+        const prompt = (promptInput.value || "").trim();
+        if (!prompt) return;
+        askAiBtn.disabled = true;
+        askAiLabel.textContent = "Generating...";
+        parityBadge.textContent = "Calling AI...";
+        try {
+          const preview = await runPreview({ track: true });
+          const gen = await UI.postGenerate({
+            prompt: preview ? preview.sentPrompt : prompt,
+            tier: preview && preview.opt ? preview.opt.route_tier : null,
+          });
+          aiResponseBody.textContent = gen.reply || "(empty response)";
+          parityBadge.textContent = `${gen.provider || "AI"} · ${gen.route_tier || "auto"}`;
+          responseModelBadge.textContent = `${gen.provider || "model"} · ${(gen.route_tier || "cheap").toUpperCase()} TIER`;
+          await refreshAnalyticsSummary();
         } catch (err) {
-          aiResponseBody.textContent = `Error running optimizer: ${err.message}`;
+          aiResponseBody.textContent = err.message || "AI call failed.";
+          parityBadge.textContent = "Error";
+        } finally {
+          askAiBtn.disabled = false;
+          askAiLabel.textContent = "Optimize & Ask AI";
         }
       }
 
-      document.querySelectorAll(".sample-btn").forEach((btn) => {
+      document.querySelectorAll(".sample-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          activePrompt = SAMPLES[btn.dataset.sample] || SAMPLES.kyc;
-          optPromptInput.value = activePrompt;
-          UI.setActivePrompt(activePrompt);
-          document.querySelectorAll(".sample-btn").forEach((b) => {
-            b.classList.remove("bg-surface-container-highest", "text-primary", "border-primary");
-            b.classList.add("bg-surface-container-high", "text-on-surface", "border-outline-variant");
+          document.querySelectorAll(".sample-btn").forEach(b => {
+            b.className = "sample-btn px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-secondary-container font-label text-label-sm transition-colors duration-state-change";
           });
-          btn.classList.remove("bg-surface-container-high", "text-on-surface", "border-outline-variant");
-          btn.classList.add("bg-surface-container-highest", "text-primary", "border-primary");
-          renderLive();
+          btn.className = "sample-btn px-3 py-1.5 rounded bg-primary text-on-primary border border-outline-variant font-label text-label-sm transition-colors duration-state-change";
+          promptInput.value = SAMPLES[btn.dataset.sample] || SAMPLES.kyc;
+          runPreview({ track: false });
         });
       });
 
-      optRunBtn.addEventListener("click", () => {
-        activePrompt = optPromptInput.value.trim() || SAMPLES.kyc;
-        optPromptInput.value = activePrompt;
-        UI.setActivePrompt(activePrompt);
-        renderLive();
+      promptInput.addEventListener("input", () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => runPreview({ track: false }), 220);
       });
-
-      restoreToggle.addEventListener("change", renderLive);
+      compressToggle.addEventListener("change", () => runPreview({ track: false }));
+      askAiBtn.addEventListener("click", runFullOptimizeAndReply);
 
       copyResponseBtn.addEventListener("click", () => {
         const text = aiResponseBody.innerText || "";
-        if (navigator.clipboard && text) navigator.clipboard.writeText(text).catch(() => {});
+        if (navigator.clipboard && text) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
         const icon = copyResponseBtn.querySelector(".material-symbols-outlined");
         if (icon) {
           icon.textContent = "check";
           icon.classList.add("text-success");
-          setTimeout(() => { icon.textContent = "content_copy"; icon.classList.remove("text-success"); }, 1400);
+          setTimeout(() => {
+            icon.textContent = "content_copy";
+            icon.classList.remove("text-success");
+          }, 1400);
         }
       });
 
-      (async function init() {
-        await UI.initHealthBadge();
-        await UI.populateModelSelect(modelSelect, () => renderLive());
-        await renderLive();
-      })();
+      async function init() {
+        updateHeaderAuth();
+        UI.initHealthBadge();
+        await UI.populateModelSelect(modelSelect, () => runPreview({ track: false }));
+        promptInput.value = UI.getActivePrompt(SAMPLES.kyc);
+        await runPreview({ track: false });
+        await refreshAnalyticsSummary();
+      }
+
+      init();
+    })();
+  </script>
+
+  <!-- Edge Slide Menu Button & Drawer -->
+  <button id="edge-menu-toggle" type="button" aria-expanded="false" aria-controls="edge-slide-drawer" class="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-1.5 px-2 py-3 rounded-l-lg bg-surface-container-lowest/95 backdrop-blur-md border border-r-0 border-outline-variant hover:border-primary text-on-surface hover:text-primary shadow-[0_0_24px_rgba(0,0,0,0.65)] transition-colors duration-state-change" title="Open Slide Navigator">
+    <svg viewBox="0 0 24 24" class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line>
+    </svg>
+    <span class="font-mono text-[10px] tracking-widest uppercase" style="writing-mode: vertical-rl;">Slides</span>
+  </button>
+
+  <aside id="edge-slide-drawer" data-current-slide="optimizer" aria-label="Slide Navigator" class="hidden fixed right-3 top-1/2 -translate-y-1/2 z-50 w-72 bg-surface-container-lowest/95 backdrop-blur-md border border-outline-variant rounded-lg p-4 shadow-[0_0_36px_rgba(0,0,0,0.85)] flex-col gap-3">
+    <div class="flex items-center justify-between pb-2.5 border-b border-outline-variant">
+      <span class="font-mono text-mono-sm text-primary font-semibold">SLIDE NAVIGATOR</span>
+      <button id="edge-menu-close" type="button" class="text-on-surface-variant hover:text-on-surface p-1 rounded" aria-label="Close slide menu">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-1.5" aria-label="All slides">
+      <a href="/signin" data-slide-key="brand" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>01 · Brand Mark</span><span class="font-mono text-[10px] opacity-75">Splash</span></a>
+      <a href="/signin" data-slide-key="login" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>02 · Sign In &amp; Lens</span><span class="font-mono text-[10px] opacity-75">Auth</span></a>
+      <a href="/" data-slide-key="studio" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>03 · Playground</span><span class="font-mono text-[10px] opacity-75">Studio</span></a>
+      <a href="/intelligence" data-slide-key="engine" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>04 · Intelligence Engine</span><span class="font-mono text-[10px] opacity-75">Router</span></a>
+      <a href="/optimizer" data-slide-key="optimizer" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>05 · Optimizer &amp; AI</span><span class="font-mono text-[10px] opacity-75">Parity</span></a>
+      <a href="/logs" data-slide-key="logs" class="edge-slide-link flex items-center justify-between px-3 py-2 rounded border border-outline-variant font-label text-label-sm transition-colors duration-state-change"><span>06 · Activity Logs</span><span class="font-mono text-[10px] opacity-75">Audit</span></a>
+    </nav>
+    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant">
+      <a id="edge-prev-slide" href="/intelligence" class="px-2.5 py-1.5 rounded bg-surface-container-high border border-outline-variant hover:border-primary text-center font-label text-label-sm text-on-surface">← Prev</a>
+      <a id="edge-next-slide" href="/logs" class="px-2.5 py-1.5 rounded bg-primary-container text-on-primary-container border border-outline-variant text-center font-label text-label-sm">Next →</a>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('edge-menu-toggle');
+      const drawer = document.getElementById('edge-slide-drawer');
+      const closeBtn = document.getElementById('edge-menu-close');
+      if (!toggle || !drawer) return;
+      const current = drawer.getAttribute('data-current-slide');
+      drawer.querySelectorAll('.edge-slide-link').forEach(link => {
+        if (link.getAttribute('data-slide-key') === current) {
+          link.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+        } else {
+          link.classList.add('bg-surface-container-low', 'text-on-surface', 'hover:border-primary');
+        }
+      });
+      function setOpen(open) {
+        drawer.classList.toggle('hidden', !open);
+        drawer.classList.toggle('flex', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+      toggle.addEventListener('click', () => setOpen(drawer.classList.contains('hidden')));
+      if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
 
