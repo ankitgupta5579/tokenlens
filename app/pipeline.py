@@ -29,6 +29,8 @@ from app.schemas import (
     ContextMessage,
     ContextTrimRequest,
     ContextTrimResponse,
+    GenerateRequest,
+    GenerateResponse,
     MeaningCheck,
     OptimizeRequest,
     OptimizeResponse,
@@ -131,23 +133,27 @@ class TokenLensPipeline:
 
         tokens_saved = max(0, tokens_before - tokens_after)
         cost_saved = round(max(0.0, cost_before - cost_after), 8)
-        with self._stats_lock:
-            self._total_requests += 1
-            self._total_tokens_before += tokens_before
-            self._total_tokens_after += tokens_after
-            self._total_cost_saved = round(self._total_cost_saved + cost_saved, 8)
-            self._recent_events.appendleft(
-                AnalyticsEvent(
-                    timestamp=datetime.now(UTC).isoformat(),
-                    model=request.model,
-                    tokens_before=tokens_before,
-                    tokens_after=tokens_after,
-                    tokens_saved=tokens_saved,
-                    cost_saved=cost_saved,
-                    route_tier=tier,
-                    verdict=meaning_result.verdict,
+        if request.track:
+            with self._stats_lock:
+                self._total_requests += 1
+                self._total_tokens_before += tokens_before
+                self._total_tokens_after += tokens_after
+                self._total_cost_saved = round(self._total_cost_saved + cost_saved, 8)
+                self._recent_events.appendleft(
+                    AnalyticsEvent(
+                        timestamp=datetime.now(UTC).isoformat(),
+                        model=request.model,
+                        tokens_before=tokens_before,
+                        tokens_after=tokens_after,
+                        tokens_saved=tokens_saved,
+                        cost_saved=cost_saved,
+                        route_tier=tier,
+                        verdict=meaning_result.verdict,
+                        filler_phrases=waste_summary.filler_phrases,
+                        duplicate_sentences=waste_summary.duplicate_sentences,
+                        budget_exceeded=bool(budget_info["exceeded"]),
+                    )
                 )
-            )
 
         return OptimizeResponse(
             optimized_prompt=optimized,
@@ -219,6 +225,19 @@ class TokenLensPipeline:
             verdict,
         )
         return result
+
+    def generate(self, request: GenerateRequest) -> GenerateResponse:
+        """Send an optimized prompt to the configured LLM provider using auto or explicit tier."""
+        routed_tier, reason = choose_route(request.prompt)
+        tier = request.tier or routed_tier
+        reply = self.provider.generate(request.prompt, tier=tier)
+        logger.info("generate complete: provider=%s tier=%s", self.settings.llm_provider, tier)
+        return GenerateResponse(
+            reply=reply,
+            route_tier=tier,
+            route_reason=reason,
+            provider=self.settings.llm_provider,
+        )
 
     def trim_context_messages(self, request: ContextTrimRequest) -> ContextTrimResponse:
         """Trim conversation history using the adaptive context manager."""

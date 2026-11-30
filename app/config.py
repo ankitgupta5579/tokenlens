@@ -48,8 +48,8 @@ def get_settings() -> Settings:
     return Settings(
         llm_provider=provider,
         gemini_api_key=_env_str("GEMINI_API_KEY", ""),
-        gemini_cheap_model=_env_str("GEMINI_CHEAP_MODEL", "gemini-2.5-flash-lite"),
-        gemini_strong_model=_env_str("GEMINI_STRONG_MODEL", "gemini-2.5-flash"),
+        gemini_cheap_model=_env_str("GEMINI_CHEAP_MODEL", "gemini-3.5-flash-lite"),
+        gemini_strong_model=_env_str("GEMINI_STRONG_MODEL", "gemini-3.8-flash"),
         cheap_price_per_1k=_env_float("CHEAP_PRICE_PER_1K", 0.0001),
         strong_price_per_1k=_env_float("STRONG_PRICE_PER_1K", 0.001),
     )

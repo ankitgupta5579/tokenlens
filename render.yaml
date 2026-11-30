@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: tokenlens
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_CHEAP_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_STRONG_MODEL
+        value: gemini-3.8-flash
+      - key: CHEAP_PRICE_PER_1K
+        value: "0.0001"
+      - key: STRONG_PRICE_PER_1K
+        value: "0.001"

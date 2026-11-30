@@ -1,0 +1,565 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokenLens — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#98CFE2',
+        'on-primary': '#003642',
+        'primary-container': '#6298AB',
+        'on-primary-container': '#002630',
+        'secondary': '#CFEAE0',
+        'on-secondary': '#07201A',
+        'secondary-container': '#364E47',
+        'on-secondary-container': '#CFEAE0',
+        'tertiary': '#AEC9E7',
+        'on-tertiary': '#16324A',
+        'tertiary-container': '#2F4A63',
+        'on-tertiary-container': '#CEE5FF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B1323',
+        'on-background': '#DBE2F9',
+        'surface': '#0B1323',
+        'surface-dim': '#0B1323',
+        'surface-bright': '#31394A',
+        'surface-container-lowest': '#060E1D',
+        'surface-container-low': '#131B2C',
+        'surface-container': '#182030',
+        'surface-container-high': '#222A3B',
+        'surface-container-highest': '#2D3546',
+        'on-surface': '#DBE2F9',
+        'surface-variant': '#40484B',
+        'on-surface-variant': '#C0C8CB',
+        'outline': '#8A9295',
+        'outline-variant': '#40484B',
+        'inverse-surface': '#DBE2F9',
+        'inverse-on-surface': '#283041',
+        'inverse-primary': '#2D6576',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+        'success': '#CFEAE0',
+        'on-success': '#07201A',
+        'success-container': '#1D352E',
+        'on-success-container': '#CFEAE0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitcount Single"', 'sans-serif'],
+        'headline': ['"Bitcount Single"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'metric': ['"Bitcount Single"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-xl': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@400;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(152, 207, 226, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(152, 207, 226, 0.045) 1px, transparent 1px),
+        radial-gradient(circle, rgba(207, 234, 224, 0.14) 1px, transparent 1px);
+      background-size: 56px 56px, 56px 56px, 28px 28px;
+      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 35% 45%, #000 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 90% 80% at 35% 45%, #000 30%, transparent 100%);
+    }
+
+    .bg-optical-halo {
+      background:
+        radial-gradient(circle 460px at 28% 48%, rgba(152, 207, 226, 0.14) 0%, rgba(47, 74, 99, 0.08) 45%, transparent 75%),
+        radial-gradient(ellipse 55% 40% at 85% 15%, rgba(207, 234, 224, 0.07) 0%, transparent 70%);
+    }
+
+    @keyframes lensSweep {
+      0% { transform: translateY(-100%); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(380%); opacity: 0; }
+    }
+
+    .lens-scan-beam {
+      animation: lensSweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes orbitSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .lens-orbit {
+      transform-origin: center;
+      animation: orbitSlow 38s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] w-full relative overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Optical Lens & Architectural Grid Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-optical-halo" aria-hidden="true"></div>
+    <div class="fixed inset-0 pointer-events-none z-0 bg-arch-grid" aria-hidden="true"></div>
+    <svg class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-40" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="lens-orbit" style="transform-origin: 360px 410px;">
+        <circle cx="360" cy="410" r="210" fill="none" stroke="#2F4A63" stroke-width="1" stroke-dasharray="6 10"></circle>
+        <circle cx="360" cy="410" r="310" fill="none" stroke="#5B91A3" stroke-width="1" stroke-dasharray="2 14" opacity="0.7"></circle>
+      </g>
+      <circle cx="360" cy="410" r="130" fill="none" stroke="#98CFE2" stroke-width="1" opacity="0.25"></circle>
+      <line x1="0" y1="410" x2="1280" y2="410" stroke="#2F4A63" stroke-width="1" opacity="0.3"></line>
+      <line x1="360" y1="0" x2="360" y2="800" stroke="#2F4A63" stroke-width="1" opacity="0.3"></line>
+    </svg>
+
+    <!-- Minimalist Top Command Bar -->
+    <header class="relative z-10 w-full max-w-[1440px] mx-auto px-6 pt-6 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));">
+          <svg viewBox="0 0 40 44" class="w-8 h-8" fill="none" aria-hidden="true">
+            <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"></path>
+            <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#FFFFFF"></path>
+            <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#0B1323" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="font-headline text-headline-md text-on-surface tracking-tight" style="color: #FFFFFF; text-shadow: 0 0 14px rgba(255, 255, 255, 0.65), 0 0 28px rgba(255, 255, 255, 0.28);" data-design-text-token="headline-md">TokenLens</span>
+          <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-surface-container-high text-primary border border-outline-variant" data-design-text-token="mono-sm">v2.4</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-success-container text-on-success-container border border-outline-variant" role="status">
+          <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Zero-Retention Perimeter</span>
+        </span>
+        <a href="/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors duration-state-change font-label text-label-sm" data-design-text-token="label-sm">
+          <span>Playground</span>
+          <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Asymmetric Optical Lens + Gateway Grid -->
+    <main class="relative z-10 w-full max-w-[1440px] mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+      <!-- Left 7 Cols: Optical Token Lens Stage -->
+      <section aria-label="TokenLens optical inspection preview" class="lg:col-span-7 flex flex-col gap-6">
+        <div class="flex flex-col gap-3">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-container border border-outline-variant">
+            <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">center_focus_strong</span>
+            <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">OPTICAL TOKEN &amp; SEMANTIC LENS</span>
+          </div>
+          <h1 class="font-headline text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            See every token. Cut every waste.
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant max-w-2xl text-pretty" data-design-text-token="body-md">
+            TokenLens inspects every AI prompt through a real-time optical lens—detecting wasted filler, preserving core meaning, and compressing prompts in 14 ms.
+          </p>
+        </div>
+
+        <!-- Interactive Optical Lens Visualizer -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 relative overflow-hidden flex flex-col gap-4">
+          <!-- Animated Optical Scan Beam -->
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-primary/10 to-transparent border-b border-primary/30 lens-scan-beam" aria-hidden="true"></div>
+
+          <!-- Stage Selector Pills -->
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant">
+            <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Optical lens stages">
+              <button type="button" data-lens-stage="0" class="lens-stage-btn px-3 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+                1. Raw Prompt
+              </button>
+              <button type="button" data-lens-stage="1" class="lens-stage-btn px-3 py-1 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+                2. Waste Scan
+              </button>
+              <button type="button" data-lens-stage="2" class="lens-stage-btn px-3 py-1 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+                3. SynthLang Output
+              </button>
+            </div>
+            <span id="lens-stage-badge" class="font-mono text-mono-sm text-secondary px-2.5 py-0.5 rounded bg-secondary-container border border-outline-variant tabular-nums" data-design-text-token="mono-sm">
+              142 → 54 TOKENS (-62%)
+            </span>
+          </div>
+
+          <!-- Optical Lens Viewport -->
+          <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <!-- Prompt Inspection Pane -->
+            <div class="md:col-span-8 bg-surface border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span id="lens-pane-title" class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">OPTICAL LENS // WASTE &amp; INTENT SCAN</span>
+                <span id="lens-pane-status" class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">PRUNING WASTE</span>
+              </div>
+              <p id="lens-pane-body" class="font-mono text-mono-sm text-on-surface leading-relaxed">
+                <span class="line-through text-outline">Hello assistant, could you please kindly</span> summarize the Q3 architecture review <span class="px-1.5 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-semibold">[Repeated Rule]</span> and return 3 bullet points.
+              </p>
+            </div>
+
+            <!-- Optical Reticle Readout -->
+            <div class="md:col-span-4 bg-surface border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lens Readout</span>
+                <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">filter_tilt_shift</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Waste Cut</span>
+                  <span id="lens-pii-stat" class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">88 tok</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Meaning</span>
+                  <span id="lens-pruned-stat" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">98.4%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Model Route</span>
+                  <span id="lens-risk-stat" class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Haiku</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Metric Proof Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Avg Token Reduction</span>
+            <span class="font-metric text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">-62.0%</span>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Meaning Preservation</span>
+            <span class="font-metric text-headline-md text-success tabular-nums" data-design-text-token="headline-md">98.4%</span>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Optical Lens Overhead</span>
+            <span class="font-metric text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">14 ms</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right 5 Cols: Elevated Gateway Sign-In Card -->
+      <section aria-labelledby="auth-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-lg p-6 sm:p-8 flex flex-col justify-center gap-6">
+        <div class="flex flex-col gap-1.5">
+          <h2 id="auth-heading" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Sign in to Gateway
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Authenticate to manage token compression rules, model routing, and audit logs.
+          </p>
+        </div>
+
+        <!-- Inline Feedback Banner (hidden until triggered) -->
+        <div id="auth-feedback" class="hidden rounded-md bg-secondary-container border border-outline-variant px-3.5 py-2.5 flex items-center gap-2.5" role="status" aria-live="polite">
+          <span class="material-symbols-outlined text-secondary text-[18px] shrink-0" aria-hidden="true">verified_user</span>
+          <span id="auth-feedback-text" class="font-body text-body-sm text-on-secondary-container" data-design-text-token="body-sm"></span>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-4" novalidate>
+          <!-- Work Email -->
+          <div class="flex flex-col gap-1.5">
+            <label for="email-input" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+              Work Email
+            </label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="email-input" name="email" type="email" autocomplete="email" required value="aarav.sharma@fintechsec.io" placeholder="you@company.com" class="w-full bg-surface-container-lowest border border-outline-variant rounded pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-state-change ease-state-change">
+            </div>
+          </div>
+
+          <!-- Password with Reveal -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="password-input" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                Password
+              </label>
+              <button id="forgot-password-btn" type="button" class="font-label text-label-sm text-primary hover:text-secondary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                <span data-design-text-token="label-sm">Forgot password?</span>
+              </button>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="password-input" name="password" type="password" autocomplete="current-password" required value="••••••••••••" placeholder="Enter your password" class="w-full bg-surface-container-lowest border border-outline-variant rounded pl-10 pr-11 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-state-change ease-state-change">
+              <button id="toggle-password-btn" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Session Checkbox -->
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="remember-session" type="checkbox" checked class="w-4 h-4 rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary focus:ring-offset-0">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Keep encrypted session active for 12 hours
+            </span>
+          </label>
+
+          <!-- Primary Sign-In CTA -->
+          <button id="sign-in-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary mt-1">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In to Workspace</span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3">
+          <div class="h-px flex-1 bg-outline-variant"></div>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">or continue with</span>
+          <div class="h-px flex-1 bg-outline-variant"></div>
+        </div>
+
+        <!-- Enterprise SSO Alternatives -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" data-sso-provider="Google Workspace" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="sso-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">passkey</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Google SSO</span>
+          </button>
+
+          <button type="button" data-sso-provider="Okta SAML 2.0" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="sso-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">domain_verification</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">SAML SSO</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Trust & Perimeter Footer -->
+    <footer class="relative z-10 w-full max-w-[1440px] mx-auto px-6 pb-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div class="inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">compress</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Semantic Compression</span>
+        </div>
+        <span class="text-outline" aria-hidden="true">·</span>
+        <div class="inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">hub</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Intelligent Model Router</span>
+        </div>
+        <span class="text-outline" aria-hidden="true">·</span>
+        <div class="inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">verified</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">98.4% Meaning Guard</span>
+        </div>
+      </div>
+      <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">TokenLens Gateway · SynthLang Engine</span>
+    </footer>
+
+  </div>
+
+  <script src="/ui/shared.js"></script>
+  <script>
+    (function () {
+      const UI = window.TokenLensUI;
+      const passwordInput = document.getElementById('password-input');
+      const togglePasswordBtn = document.getElementById('toggle-password-btn');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+      const forgotBtn = document.getElementById('forgot-password-btn');
+      const loginForm = document.getElementById('login-form');
+      const feedbackBox = document.getElementById('auth-feedback');
+      const feedbackText = document.getElementById('auth-feedback-text');
+      const ssoButtons = document.querySelectorAll('.sso-btn');
+
+      function showFeedback(message) {
+        feedbackText.textContent = message;
+        feedbackBox.classList.remove('hidden');
+      }
+
+      togglePasswordBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        togglePasswordBtn.setAttribute('aria-pressed', String(isPassword));
+        togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        togglePasswordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      forgotBtn.addEventListener('click', function () {
+        const email = document.getElementById('email-input').value.trim() || 'your work email';
+        showFeedback('Password reset link queued for ' + email + '.');
+      });
+
+      loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const email = document.getElementById('email-input').value.trim();
+        if (!email || !passwordInput.value) {
+          showFeedback('Enter both your work email and password to continue.');
+          return;
+        }
+        UI.setUserEmail(email);
+        showFeedback('Session verified. Redirecting to Playground...');
+        setTimeout(function () {
+          window.location.href = '/';
+        }, 450);
+      });
+
+      ssoButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const provider = btn.getAttribute('data-sso-provider');
+          const email = document.getElementById('email-input').value.trim() || `${provider.toLowerCase().replace(/\s+/g, '')}@tokenlens.local`;
+          UI.setUserEmail(email);
+          showFeedback('Authenticated via ' + provider + '. Opening Playground...');
+          setTimeout(function () {
+            window.location.href = '/';
+          }, 450);
+        });
+      });
+
+      // Optical Token Lens interactive stage switcher
+      const STAGES = [
+        {
+          title: 'INGRESS PROMPT // UNOPTIMIZED',
+          status: '62% WASTE DETECTED',
+          statusClass: 'font-mono text-mono-sm text-warning',
+          badge: '142 TOKENS RAW',
+          piiStat: '0 tok',
+          prunedStat: '100%',
+          riskStat: 'GPT-4o',
+          riskClass: 'font-mono text-mono-sm text-warning',
+          body: '<span class="px-1 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-semibold">Hello assistant, could you please kindly</span> summarize the Q3 architecture review. <span class="px-1 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-semibold">Make sure to be concise and accurate</span> and return 3 bullet points.'
+        },
+        {
+          title: 'OPTICAL LENS // WASTE & INTENT SCAN',
+          status: 'PRUNING WASTE',
+          statusClass: 'font-mono text-mono-sm text-primary',
+          badge: '142 → 54 TOKENS (-62%)',
+          piiStat: '88 tok',
+          prunedStat: '98.4%',
+          riskStat: 'Haiku',
+          riskClass: 'font-mono text-mono-sm text-primary',
+          body: '<span class="line-through text-outline">Hello assistant, could you please kindly</span> summarize the Q3 architecture review <span class="px-1.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-semibold">[Intent: 3-pt Summary]</span> <span class="line-through text-outline">Make sure to be concise and accurate.</span>'
+        },
+        {
+          title: 'SYNTHLANG DISPATCH // ROUTED TO HAIKU',
+          status: 'MEANING VERIFIED',
+          statusClass: 'font-mono text-mono-sm text-success',
+          badge: '54 TOKENS (-62% COST)',
+          piiStat: '88 tok',
+          prunedStat: '98.9%',
+          riskStat: 'Haiku',
+          riskClass: 'font-mono text-mono-sm text-success',
+          body: '効 SUM:Q3_arch_review → 3pt_bullets [concise,exact] <span class="px-1.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-semibold">Routed: Claude 3.5 Haiku</span>'
+        }
+      ];
+
+      const stageButtons = document.querySelectorAll('.lens-stage-btn');
+      const paneTitle = document.getElementById('lens-pane-title');
+      const paneStatus = document.getElementById('lens-pane-status');
+      const paneBody = document.getElementById('lens-pane-body');
+      const stageBadge = document.getElementById('lens-stage-badge');
+      const piiStat = document.getElementById('lens-pii-stat');
+      const prunedStat = document.getElementById('lens-pruned-stat');
+      const riskStat = document.getElementById('lens-risk-stat');
+
+      let activeStage = 1;
+      let autoTimer = null;
+
+      function applyStage(idx) {
+        activeStage = idx;
+        const s = STAGES[idx];
+        paneTitle.textContent = s.title;
+        paneStatus.textContent = s.status;
+        paneStatus.className = s.statusClass;
+        paneBody.innerHTML = s.body;
+        stageBadge.textContent = s.badge;
+        piiStat.textContent = s.piiStat;
+        prunedStat.textContent = s.prunedStat;
+        riskStat.textContent = s.riskStat;
+        riskStat.className = s.riskClass;
+
+        stageButtons.forEach(function (btn, i) {
+          if (i === idx) {
+            btn.className = 'lens-stage-btn px-3 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change';
+          } else {
+            btn.className = 'lens-stage-btn px-3 py-1 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+          }
+        });
+      }
+
+      stageButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = Number(btn.getAttribute('data-lens-stage') || 0);
+          applyStage(idx);
+          if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+          }
+        });
+      });
+
+      applyStage(1);
+      autoTimer = setInterval(function () {
+        applyStage((activeStage + 1) % STAGES.length);
+      }, 3600);
+    })();
+  </script>
+
+
+</body></html>

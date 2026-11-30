@@ -21,6 +21,10 @@ class OptimizeRequest(BaseModel):
         default=False,
         description="When true and budget_tokens > 0, condense prompt further to fit under budget.",
     )
+    track: bool = Field(
+        default=True,
+        description="Whether to record this optimization run in session analytics.",
+    )
 
 
 class WasteReport(BaseModel):
@@ -82,6 +86,25 @@ class CompareResponse(BaseModel):
     verdict: Literal["equivalent", "differs"]
 
 
+class GenerateRequest(BaseModel):
+    """Request payload for POST /v1/generate."""
+
+    prompt: str = Field(..., description="Optimized prompt to send to the configured LLM.")
+    tier: Literal["cheap", "strong"] | None = Field(
+        default=None,
+        description="Optional tier override; auto-routed when omitted.",
+    )
+
+
+class GenerateResponse(BaseModel):
+    """Response payload for POST /v1/generate."""
+
+    reply: str
+    route_tier: Literal["cheap", "strong"]
+    route_reason: str
+    provider: str
+
+
 class HealthResponse(BaseModel):
     """Response payload for GET /health."""
 
@@ -124,6 +147,9 @@ class AnalyticsEvent(BaseModel):
     cost_saved: float
     route_tier: Literal["cheap", "strong"]
     verdict: Literal["safe", "review"]
+    filler_phrases: int = 0
+    duplicate_sentences: int = 0
+    budget_exceeded: bool = False
 
 
 class AnalyticsResponse(BaseModel):

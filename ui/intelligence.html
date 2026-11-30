@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokenLens — Deep Check &amp; A/B</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#98CFE2',
+        'on-primary': '#003642',
+        'primary-container': '#6298AB',
+        'on-primary-container': '#002630',
+        'secondary': '#CFEAE0',
+        'on-secondary': '#07201A',
+        'secondary-container': '#364E47',
+        'on-secondary-container': '#CFEAE0',
+        'error': '#FFB4AB',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B1323',
+        'surface': '#0B1323',
+        'surface-container-lowest': '#060E1D',
+        'surface-container-low': '#131B2C',
+        'surface-container': '#182030',
+        'surface-container-high': '#222A3B',
+        'on-surface': '#DBE2F9',
+        'on-surface-variant': '#C0C8CB',
+        'outline': '#8A9295',
+        'outline-variant': '#40484B',
+        'warning': '#FFB95F',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+        'success': '#CFEAE0',
+        'success-container': '#1D352E',
+        'on-success-container': '#CFEAE0',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'full': '9999px' },
+      fontFamily: {
+        'headline': ['"Bitcount Single"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'metric': ['"Bitcount Single"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '17px', fontWeight: '500' }],
+        'metric-xl': ['24px', { lineHeight: '28px', fontWeight: '700' }],
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@400;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      overflow: hidden; white-space: nowrap; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Clean Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <svg viewBox="0 0 40 44" class="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+            <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"></path>
+            <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#FFFFFF"></path>
+            <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#131B2C" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-white">TokenLens</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-1 bg-surface-container border border-outline-variant rounded-md p-1">
+          <a href="/" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap">Playground</a>
+          <a href="/intelligence" aria-current="page" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">Deep Check &amp; A/B</a>
+          <a href="/optimizer" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap">Cost &amp; AI Reply</a>
+          <a href="/logs" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap">History</a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container" data-component-id="badge-success" role="status">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Online</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded px-2.5 py-1">
+            <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">hub</span>
+            <label for="model-select" class="sr-only">Choose AI Model</label>
+            <select id="model-select" class="bg-transparent border-0 p-0 pr-6 font-label text-label-sm text-on-surface focus:ring-0 cursor-pointer max-w-[200px]">
+              <option value="default" class="bg-surface-container">Auto (Best Value)</option>
+            </select>
+          </div>
+
+          <a href="/signin" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm whitespace-nowrap">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">login</span>
+            <span>Sign In</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+
+      <!-- Clean Header + Preset + Primary CTA -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Deep Check &amp; A/B Test</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">Check what was removed, confirm meaning is safe, and compare AI answers before vs after optimization.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="engine-preset-select" class="rounded bg-surface-container border border-outline-variant px-3 py-1.5 font-label text-label-sm text-on-surface cursor-pointer">
+            <option value="">Load example...</option>
+            <option value="rag">Example: Verbose Summary</option>
+            <option value="rules">Example: Repeated Rules</option>
+            <option value="coding">Example: Debug Request</option>
+          </select>
+          <button id="run-ab-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-primary-container text-on-primary-container hover:bg-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">play_arrow</span>
+            <span id="run-ab-label">Run A/B Test</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact 4-Metric Bar + Budget Slider -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-3">
+            <span class="font-label text-label-sm text-on-surface-variant block">Before</span>
+            <span id="step-raw-tok" class="font-mono text-title-md text-on-surface tabular-nums">0 tok</span>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-3">
+            <span class="font-label text-label-sm text-on-surface-variant block">Removed</span>
+            <span id="step-waste-tok" class="font-mono text-title-md text-warning tabular-nums">0 tok</span>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-3">
+            <span class="font-label text-label-sm text-on-surface-variant block">After</span>
+            <span id="step-opt-tok" class="font-mono text-title-md text-secondary tabular-nums">0 tok</span>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-3">
+            <span class="font-label text-label-sm text-on-surface-variant block">Meaning</span>
+            <span id="step-score-pct" class="font-mono text-title-md text-success tabular-nums">100%</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-lg px-4 py-3 flex flex-col justify-center gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="budget-slider" class="font-label text-label-sm text-on-surface-variant">Token Limit: <strong id="budget-cap-label" class="text-on-surface font-mono">60 tok</strong></label>
+            <span id="budget-status-pill" class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm tabular-nums">0 / 60</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+            <div id="budget-progress-bar" class="h-full rounded-full bg-success transition-all" style="width: 0%;"></div>
+          </div>
+          <input id="budget-slider" type="range" min="20" max="1000" step="10" value="60" class="w-full accent-primary cursor-pointer h-1.5">
+        </div>
+      </section>
+
+      <!-- Middle Row: Clean 2 Columns -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- Left 7 cols: Single Prompt Editor + Cleaned Result -->
+        <div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-title text-title-md text-on-surface">Prompt &amp; Shortened Result</h2>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="adaptive-context-toggle" type="checkbox" class="rounded-sm bg-surface-container-lowest border-outline text-primary-container focus:ring-primary" checked>
+                <span class="font-label text-label-sm text-on-surface-variant">Prune Old Chat</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="synthlang-toggle" type="checkbox" class="rounded-sm bg-surface-container-lowest border-outline text-secondary-container focus:ring-secondary">
+                <span class="font-label text-label-sm text-secondary">Auto-Fit Budget</span>
+              </label>
+            </div>
+          </div>
+
+          <label for="engine-prompt-input" class="sr-only">Prompt Input</label>
+          <textarea id="engine-prompt-input" rows="4" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-sm p-3 focus:border-primary focus:ring-1 focus:ring-primary resize-y"></textarea>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-secondary">Shortened Prompt</span>
+              <span id="compression-ratio-pill" class="font-mono text-mono-sm text-success">-0%</span>
+            </div>
+            <div id="engine-compressed-view" class="font-mono text-mono-sm text-on-surface leading-relaxed"></div>
+          </div>
+
+          <details class="text-body-sm text-on-surface-variant">
+            <summary class="cursor-pointer font-label text-label-sm text-primary">Highlight removed filler in original text</summary>
+            <div id="waste-highlighted-view" class="mt-2 bg-surface-container-lowest border border-outline-variant rounded-md p-3 font-mono text-mono-sm leading-relaxed"></div>
+          </details>
+        </div>
+
+        <!-- Right 5 cols: Meaning + Smart Router -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Meaning Safety Check</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Verifies numbers, negations &amp; rules stayed intact</p>
+              </div>
+              <span id="meaning-score-value" class="font-metric text-metric-xl text-success tabular-nums">100%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div id="meaning-score-bar" class="h-full rounded-full bg-success transition-all" style="width: 100%;"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded px-2.5 py-1.5 flex items-center gap-1.5">
+                <span id="flag-numbers-icon" class="material-symbols-outlined text-success text-base">check_circle</span>
+                <span class="font-body text-body-sm">Numbers Kept</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded px-2.5 py-1.5 flex items-center gap-1.5">
+                <span id="flag-negations-icon" class="material-symbols-outlined text-success text-base">check_circle</span>
+                <span class="font-body text-body-sm">Negations Kept</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded px-2.5 py-1.5 flex items-center gap-1.5">
+                <span id="flag-constraints-icon" class="material-symbols-outlined text-success text-base">check_circle</span>
+                <span class="font-body text-body-sm">Rules Kept</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded px-2.5 py-1.5 flex items-center gap-1.5">
+                <span id="flag-budget-icon" class="material-symbols-outlined text-secondary text-base">speed</span>
+                <span id="flag-budget-text" class="font-body text-body-sm">Within Budget</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-1 bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-on-surface">Smart Model Router</h2>
+              <span id="router-cost-badge" class="font-mono text-mono-sm text-success">-0%</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-primary/50 rounded-md p-3">
+              <div id="router-model-name" class="font-title text-title-md text-primary">CHEAP TIER</div>
+              <p id="router-reason" class="font-body text-body-sm text-on-surface-variant mt-0.5">Short and simple prompt</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-2">
+                <span class="font-label text-label-sm text-on-surface-variant block">Verdict</span>
+                <span id="router-quality" class="font-mono text-mono-sm text-on-surface">SAFE</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-2">
+                <span class="font-label text-label-sm text-on-surface-variant block">Speed</span>
+                <span id="router-latency" class="font-mono text-mono-sm text-secondary">1 ms</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-2">
+                <span class="font-label text-label-sm text-on-surface-variant block">Est. Cost</span>
+                <span id="router-cost" class="font-mono text-mono-sm text-success">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Side-by-Side A/B Answer Proof -->
+      <section aria-label="A/B Answer Comparison" class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">science</span>
+              A/B Answer Proof (Original vs Shortened Prompt)
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Sends both prompts to the AI so you can compare their answers side by side.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant">Answer from Original Prompt</span>
+              <span id="ab-a-meta" class="font-mono text-mono-sm text-warning">0 tok</span>
+            </div>
+            <p id="ab-a-output" class="font-body text-body-sm text-on-surface-variant leading-relaxed">Click "Run A/B Test" to compare.</p>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-secondary/60 rounded-md p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-secondary">Answer from Shortened Prompt</span>
+              <span id="ab-b-meta" class="font-mono text-mono-sm text-success">0 tok</span>
+            </div>
+            <p id="ab-b-output" class="font-body text-body-sm text-on-surface leading-relaxed">Click "Run A/B Test" to compare.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/ui/shared.js"></script>
+  <script>
+    (function () {
+      const UI = window.TokenLensUI;
+      const PRESETS = {
+        rag: "I hope you are doing well! I was wondering if you could please kindly summarize the 3 main benefits of caching in JSON format in 50 words. Do not include marketing fluff, and keep at least 2 concrete examples. As I mentioned earlier, keep it concise. Keep at least 2 concrete examples. Thank you in advance!",
+        rules: "I hope you are doing well. Please kindly classify API error ERR_GATEWAY_502 and output valid JSON only with exactly 2 keys. Do not include markdown fences. Output valid JSON only. Thank you in advance!",
+        coding: "Please kindly analyze and debug this Python retry loop step by step and compare 2 safer fixes. Never retry on HTTP 400 errors, and make sure there are at most 3 retries. Return bullets only. Return bullets only. Thank you in advance!"
+      };
+
+      const promptInput = document.getElementById('engine-prompt-input');
+      const presetSelect = document.getElementById('engine-preset-select');
+      const modelSelect = document.getElementById('model-select');
+      const adaptiveToggle = document.getElementById('adaptive-context-toggle');
+      const synthToggle = document.getElementById('synthlang-toggle');
+      const budgetSlider = document.getElementById('budget-slider');
+
+      const stepRawTok = document.getElementById('step-raw-tok');
+      const stepWasteTok = document.getElementById('step-waste-tok');
+      const stepOptTok = document.getElementById('step-opt-tok');
+      const stepScorePct = document.getElementById('step-score-pct');
+
+      const budgetStatusPill = document.getElementById('budget-status-pill');
+      const budgetCapLabel = document.getElementById('budget-cap-label');
+      const budgetProgressBar = document.getElementById('budget-progress-bar');
+
+      const wasteHighlightedView = document.getElementById('waste-highlighted-view');
+      const engineCompressedView = document.getElementById('engine-compressed-view');
+      const compressionRatioPill = document.getElementById('compression-ratio-pill');
+
+      const meaningScoreValue = document.getElementById('meaning-score-value');
+      const meaningScoreBar = document.getElementById('meaning-score-bar');
+      const flagNumbersIcon = document.getElementById('flag-numbers-icon');
+      const flagNegationsIcon = document.getElementById('flag-negations-icon');
+      const flagConstraintsIcon = document.getElementById('flag-constraints-icon');
+      const flagBudgetIcon = document.getElementById('flag-budget-icon');
+      const flagBudgetText = document.getElementById('flag-budget-text');
+
+      const routerModelName = document.getElementById('router-model-name');
+      const routerCostBadge = document.getElementById('router-cost-badge');
+      const routerReason = document.getElementById('router-reason');
+      const routerQuality = document.getElementById('router-quality');
+      const routerLatency = document.getElementById('router-latency');
+      const routerCost = document.getElementById('router-cost');
+
+      const abAMeta = document.getElementById('ab-a-meta');
+      const abBMeta = document.getElementById('ab-b-meta');
+      const abAOutput = document.getElementById('ab-a-output');
+      const abBOutput = document.getElementById('ab-b-output');
+      const runAbBtn = document.getElementById('run-ab-btn');
+      const runAbLabel = document.getElementById('run-ab-label');
+
+      function highlightWaste(raw, items) {
+        const phrases = items.filter(it => !it.startsWith('compacted:') && !it.startsWith('stripped ') && !it.startsWith('trimmed '));
+        if (!phrases.length) return UI.escapeHtml(raw);
+        const lower = raw.toLowerCase();
+        const spans = [];
+        phrases.forEach(p => {
+          const needle = p.toLowerCase();
+          let idx = 0;
+          while ((idx = lower.indexOf(needle, idx)) !== -1) {
+            const end = idx + needle.length;
+            if (!spans.some(s => !(end <= s.start || idx >= s.end))) spans.push({ start: idx, end });
+            idx = end;
+          }
+        });
+        spans.sort((a, b) => a.start - b.start);
+        let html = '';
+        let cursor = 0;
+        spans.forEach(s => {
+          html += UI.escapeHtml(raw.slice(cursor, s.start));
+          html += `<span class="px-1 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-semibold">${UI.escapeHtml(raw.slice(s.start, s.end))}</span>`;
+          cursor = s.end;
+        });
+        html += UI.escapeHtml(raw.slice(cursor));
+        return html;
+      }
+
+      function setFlagIcon(el, ok) {
+        el.textContent = ok ? 'check_circle' : 'warning';
+        el.className = `material-symbols-outlined text-base ${ok ? 'text-success' : 'text-warning'}`;
+      }
+
+      async function renderEngine(trackRun = false) {
+        const raw = promptInput.value;
+        UI.setActivePrompt(raw);
+        if (!raw.trim()) return;
+
+        const cap = Number(budgetSlider.value);
+        const modelId = modelSelect.value || UI.getSelectedModel();
+        const fitBudget = synthToggle.checked;
+
+        const t0 = performance.now();
+        try {
+          const d = await UI.postOptimize({
+            prompt: raw,
+            model: modelId,
+            budget_tokens: cap,
+            fit_budget: fitBudget,
+            track: trackRun,
+          });
+          const elapsedMs = Math.max(1, Math.round(performance.now() - t0));
+
+          stepRawTok.textContent = `${d.tokens_before} tok`;
+          stepWasteTok.textContent = `${d.waste.tokens_wasted} tok`;
+          stepOptTok.textContent = `${d.tokens_after} tok`;
+          stepScorePct.textContent = `${d.meaning_check.keyword_retention_pct}%`;
+
+          const pctUsed = Math.min(100, Math.round((d.tokens_after / cap) * 100));
+          budgetCapLabel.textContent = `${cap} tok`;
+          budgetProgressBar.style.width = `${pctUsed}%`;
+
+          if (d.budget.exceeded) {
+            budgetStatusPill.textContent = `Over (${d.tokens_after}/${cap})`;
+            budgetStatusPill.className = 'px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-mono-sm tabular-nums';
+            budgetProgressBar.className = 'h-full rounded-full bg-error transition-all';
+          } else {
+            budgetStatusPill.textContent = `${d.tokens_after} / ${cap} tok`;
+            budgetStatusPill.className = 'px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm tabular-nums';
+            budgetProgressBar.className = 'h-full rounded-full bg-success transition-all';
+          }
+
+          wasteHighlightedView.innerHTML = highlightWaste(raw, d.waste.items);
+
+          if (adaptiveToggle.checked) {
+            const ctxRes = await UI.postContextTrim({
+              messages: [
+                { role: 'system', content: 'Be concise.' },
+                { role: 'user', content: 'Earlier we discussed unrelated CSS margins.' },
+                { role: 'user', content: d.optimized_prompt },
+              ],
+              max_tokens: cap,
+              model: modelId,
+            });
+            engineCompressedView.textContent = d.optimized_prompt + (ctxRes.dropped_count > 0 ? `  [Pruned ${ctxRes.dropped_count} stale chat turn]` : '');
+          } else {
+            engineCompressedView.textContent = d.optimized_prompt;
+          }
+
+          compressionRatioPill.textContent = `-${d.saving_pct}%`;
+
+          meaningScoreValue.textContent = `${d.meaning_check.keyword_retention_pct}%`;
+          meaningScoreValue.className = `font-metric text-metric-xl tabular-nums ${d.meaning_check.verdict === 'safe' ? 'text-success' : 'text-warning'}`;
+          meaningScoreBar.style.width = `${d.meaning_check.keyword_retention_pct}%`;
+          meaningScoreBar.className = `h-full rounded-full transition-all ${d.meaning_check.verdict === 'safe' ? 'bg-success' : 'bg-warning'}`;
+
+          setFlagIcon(flagNumbersIcon, d.meaning_check.numbers_kept);
+          setFlagIcon(flagNegationsIcon, d.meaning_check.negations_kept);
+          setFlagIcon(flagConstraintsIcon, d.meaning_check.constraints_kept);
+          setFlagIcon(flagBudgetIcon, !d.budget.exceeded);
+          flagBudgetText.textContent = d.budget.exceeded ? 'Over Budget' : 'Within Budget';
+
+          const modelSpec = UI.findModel(modelId);
+          routerModelName.textContent = `${d.route_tier === 'strong' ? 'DEEP MODEL' : 'FAST MODEL'}${modelSpec ? ` · ${modelSpec.name}` : ''}`;
+          routerCostBadge.textContent = `-${d.saving_pct}%`;
+          routerReason.textContent = d.route_reason;
+          routerQuality.textContent = d.meaning_check.verdict.toUpperCase();
+          routerLatency.textContent = `${elapsedMs} ms`;
+          routerCost.textContent = `$${d.cost_after.toFixed(6)}`;
+
+          abAMeta.textContent = `${d.tokens_before} tok`;
+          abBMeta.textContent = `${d.tokens_after} tok (-${d.saving_pct}%)`;
+        } catch (err) {
+          engineCompressedView.textContent = `Engine error: ${err.message}`;
+        }
+      }
+
+      async function runAbBenchmark() {
+        const raw = promptInput.value;
+        if (!raw.trim()) return;
+        runAbLabel.textContent = 'Testing...';
+        try {
+          const res = await UI.postCompare({ prompt: raw });
+          abAMeta.textContent = `${res.tokens_original} tok`;
+          abBMeta.textContent = `${res.tokens_optimized} tok · ${res.similarity_pct}% match`;
+          abAOutput.textContent = res.answer_original;
+          abBOutput.textContent = res.answer_optimized;
+          runAbLabel.textContent = `${res.similarity_pct}% Match`;
+        } catch (err) {
+          abBOutput.textContent = `Compare error: ${err.message}`;
+          runAbLabel.textContent = 'Error';
+        }
+        setTimeout(() => { runAbLabel.textContent = 'Run A/B Test'; }, 1800);
+      }
+
+      presetSelect.addEventListener('change', () => {
+        if (presetSelect.value && PRESETS[presetSelect.value]) {
+          promptInput.value = PRESETS[presetSelect.value];
+          renderEngine(false);
+        }
+      });
+
+      let engineDebounce = null;
+      promptInput.addEventListener('input', () => {
+        presetSelect.value = '';
+        clearTimeout(engineDebounce);
+        engineDebounce = setTimeout(() => renderEngine(false), 220);
+      });
+      adaptiveToggle.addEventListener('change', () => renderEngine(false));
+      synthToggle.addEventListener('change', () => renderEngine(false));
+      budgetSlider.addEventListener('input', () => renderEngine(false));
+      runAbBtn.addEventListener('click', async () => {
+        await renderEngine(true);
+        await runAbBenchmark();
+      });
+
+      (async function init() {
+        await UI.initHealthBadge();
+        await UI.populateModelSelect(modelSelect, () => renderEngine(false));
+        promptInput.value = UI.getActivePrompt(PRESETS.rag);
+        await renderEngine(false);
+      })();
+    })();
+  </script>
+</body></html>

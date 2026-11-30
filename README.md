@@ -89,6 +89,16 @@ pytest
 ruff check .
 ```
 
+## Deploy to Render
+
+1. Push this repo to GitHub (`render.yaml` is already included).
+2. In [Render](https://render.com), click **New + → Web Service** (or **Blueprint**) and connect `ankitgupta5579/tokenlens`.
+3. Render automatically uses:
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   - **Health Check:** `/health`
+4. Set `GEMINI_API_KEY` in the Render Environment tab (or set `LLM_PROVIDER=mock` to run without an API key).
+
 ## Honest Limits
 
 - Meaning check is a deterministic rule-based heuristic, not true semantic embedding similarity.

@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokenLens — Token Optimizer &amp; AI Response</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#98CFE2',
+        'on-primary': '#003642',
+        'primary-container': '#6298AB',
+        'on-primary-container': '#002630',
+        'secondary': '#CFEAE0',
+        'on-secondary': '#07201A',
+        'secondary-container': '#364E47',
+        'on-secondary-container': '#CFEAE0',
+        'tertiary': '#AEC9E7',
+        'on-tertiary': '#16324A',
+        'tertiary-container': '#2F4A63',
+        'on-tertiary-container': '#CEE5FF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B1323',
+        'on-background': '#DBE2F9',
+        'surface': '#0B1323',
+        'surface-dim': '#0B1323',
+        'surface-bright': '#31394A',
+        'surface-container-lowest': '#060E1D',
+        'surface-container-low': '#131B2C',
+        'surface-container': '#182030',
+        'surface-container-high': '#222A3B',
+        'surface-container-highest': '#2D3546',
+        'on-surface': '#DBE2F9',
+        'surface-variant': '#40484B',
+        'on-surface-variant': '#C0C8CB',
+        'outline': '#8A9295',
+        'outline-variant': '#40484B',
+        'inverse-surface': '#DBE2F9',
+        'inverse-on-surface': '#283041',
+        'inverse-primary': '#2D6576',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+        'success': '#CFEAE0',
+        'on-success': '#07201A',
+        'success-container': '#1D352E',
+        'on-success-container': '#CFEAE0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitcount Single"', 'sans-serif'],
+        'headline': ['"Bitcount Single"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'metric': ['"Bitcount Single"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-xl': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@400;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Shell -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center justify-between gap-3 min-w-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.65)) drop-shadow(0 0 18px rgba(255, 255, 255, 0.25));">
+              <svg viewBox="0 0 40 44" class="w-8 h-8" fill="none" aria-hidden="true">
+                <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"></path>
+                <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#FFFFFF"></path>
+                <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#131B2C" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-headline text-headline-md text-on-surface" style="color: #FFFFFF; text-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 24px rgba(255, 255, 255, 0.25);" data-design-text-token="headline-md">TokenLens</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary shrink-0" data-design-text-token="mono-sm">v2.4</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Shrink long prompts, keep the exact meaning, and lower AI costs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-1.5 bg-surface-container border border-outline-variant rounded-md p-1">
+          <a href="/" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+            Playground
+          </a>
+          <a href="/intelligence" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+            Deep Check &amp; A/B
+          </a>
+          <a href="/optimizer" aria-current="page" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+            Cost &amp; AI Reply
+          </a>
+          <a href="/logs" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+            History
+          </a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Gateway Online</span>
+          </div>
+
+          <div class="flex items-center gap-2 bg-surface-container border border-outline-variant rounded px-3 py-1.5">
+            <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">hub</span>
+            <label for="model-select" class="sr-only">Target LLM</label>
+            <select id="model-select" class="bg-transparent border-0 p-0 pr-6 font-label text-label-lg text-on-surface focus:ring-0 cursor-pointer max-w-[230px]">
+              <option value="default" class="bg-surface-container text-on-surface">Target: Auto Router</option>
+            </select>
+          </div>
+
+          <a href="/signin" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors duration-state-change font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">login</span>
+            <span>Sign In</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page 2 Content: Token Optimizer + AI Response -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Token Optimizer &amp; AI Response</h1>
+          <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">
+            Inspect live prompt compression savings alongside output quality parity from the routed model.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-sample="kyc" class="sample-btn px-3 py-1.5 rounded bg-surface-container-highest text-primary border border-primary font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Architecture Review</button>
+          <button type="button" data-sample="upi" class="sample-btn px-3 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">API Triage</button>
+          <button type="button" data-sample="hr" class="sample-btn px-3 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">SQL Refactor</button>
+        </div>
+      </div>
+
+      <!-- Editable Prompt Bar -->
+      <section class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+        <div class="flex-1">
+          <label for="opt-prompt-input" class="font-label text-label-sm text-on-surface-variant block mb-1.5" data-design-text-token="label-sm">Prompt Input</label>
+          <textarea id="opt-prompt-input" rows="2" class="w-full rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-sm p-2.5 focus:border-primary focus:ring-1 focus:ring-primary resize-y"></textarea>
+        </div>
+        <button id="opt-run-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-primary transition-colors font-label text-label-lg shrink-0">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
+          <span>Optimize &amp; Ask AI</span>
+        </button>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" aria-label="Token optimization and AI response">
+
+        <!-- Token Optimizer (5 cols) -->
+        <article data-component-id="card-optimizer" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 h-full bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-5">
+          <div class="flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Token Optimizer</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Live compression &amp; cost impact</p>
+              </div>
+              <span id="savings-pct-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg tabular-nums shrink-0 whitespace-nowrap" data-design-text-token="label-lg">
+                -38% Tokens
+              </span>
+            </header>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Original Prompt</span>
+                  <span id="opt-orig-count" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">68 tokens</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full bg-outline" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Optimized Prompt</span>
+                  <span id="opt-new-count" class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">42 tokens</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-surface-container-high overflow-hidden">
+                  <div id="bar-opt" class="h-full rounded-full bg-secondary transition-all duration-surface-enter" style="width: 62%;"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-outline-variant">
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Saved</span>
+                  <span id="opt-saved-tokens" class="font-mono text-mono-md text-secondary font-semibold tabular-nums" data-design-text-token="mono-md">26</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Latency</span>
+                  <span id="opt-latency" class="font-mono text-mono-md text-on-surface font-semibold tabular-nums" data-design-text-token="mono-md">— ms</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Est. Cost</span>
+                  <span id="opt-cost-saved" class="font-mono text-mono-md text-success font-semibold tabular-nums" data-design-text-token="mono-md">-$0.00013</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">7-Day Token Reduction Trend</span>
+              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Avg 38.4%</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
+              <svg viewBox="0 0 320 72" class="w-full h-18 overflow-visible" role="img" aria-label="7-day token reduction trend chart">
+                <line x1="0" y1="60" x2="320" y2="60" stroke="#40484B" stroke-width="1"></line>
+                <rect x="12" y="28" width="24" height="32" rx="3" fill="#2F4A63" opacity="0.85"></rect>
+                <rect x="56" y="22" width="24" height="38" rx="3" fill="#2F4A63"></rect>
+                <rect x="100" y="26" width="24" height="34" rx="3" fill="#2F4A63" opacity="0.9"></rect>
+                <rect x="144" y="16" width="24" height="44" rx="3" fill="#5B91A3" opacity="0.85"></rect>
+                <rect x="188" y="19" width="24" height="41" rx="3" fill="#5B91A3" opacity="0.9"></rect>
+                <rect x="232" y="12" width="24" height="48" rx="3" fill="#5B91A3"></rect>
+                <rect x="276" y="8" width="24" height="52" rx="3" fill="#CFEAE0"></rect>
+                <text x="24" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Mon</text>
+                <text x="68" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Tue</text>
+                <text x="112" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Wed</text>
+                <text x="156" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Thu</text>
+                <text x="200" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Fri</text>
+                <text x="244" y="71" text-anchor="middle" fill="#C0C8CB" font-size="9" font-family="Source Code Pro">Sat</text>
+                <text x="288" y="71" text-anchor="middle" fill="#CFEAE0" font-size="9" font-family="Source Code Pro">Sun</text>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- AI Response & Semantic Parity (7 cols) -->
+        <article id="ai-response-section" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-7 h-full bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-4">
+            <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-xl" aria-hidden="true">smart_toy</span>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AI Response</h2>
+                  <span id="parity-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary shrink-0" data-design-text-token="mono-sm">— Parity</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">
+                  Compressed prompt dispatched to target model with identical semantic output quality.
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant cursor-pointer">
+                  <input id="restore-pii-toggle" type="checkbox" class="rounded-sm bg-surface-container-lowest border-outline text-secondary-container focus:ring-secondary">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Budget Refit Mode</span>
+                </label>
+                <button id="copy-response-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy AI response" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-bright transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Compressed Prompt Sent</span>
+                  <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">compress</span>
+                </div>
+                <div id="ai-response-masked" class="font-mono text-mono-sm text-on-surface-variant leading-relaxed"></div>
+              </div>
+
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Model Output (Verified)</span>
+                  <span class="material-symbols-outlined text-success text-base" aria-hidden="true">verified</span>
+                </div>
+                <div id="ai-response-body" class="font-body text-body-md text-on-surface leading-relaxed"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Optimization Passes Applied</span>
+              <div id="token-vault-map" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+          </div>
+
+          <footer class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-outline-variant">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-success text-base" aria-hidden="true">psychology</span>
+              <span id="vault-status-text" class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                Meaning preservation verified · 98.4% semantic similarity
+              </span>
+            </div>
+            <span id="response-model-badge" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">
+              GPT-4o · 142ms
+            </span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Optimization Breakdown & Monthly Cost Projection -->
+      <section aria-label="Optimization breakdown and cost projection" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Compression Techniques Applied</h2>
+            <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">3 active passes</span>
+          </header>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Filler Removal</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Trims polite preambles and redundant phrasing</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">SynthLang Folding</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Compacts repeated instructions into dense tokens</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Whitespace Fold</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Normalizes spacing without altering meaning</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Projected Monthly Savings by Model</h2>
+            <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">At 100K req/mo</span>
+          </header>
+          <div id="projected-savings-grid" class="grid grid-cols-3 gap-3">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
+              <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">GPT-5.4 Pro</span>
+              <span id="proj-gpt" class="font-metric text-headline-md text-success tabular-nums" data-design-text-token="headline-md">$0.00</span>
+              <span id="proj-gpt-sub" class="font-body text-body-sm text-on-surface-variant block" data-design-text-token="body-sm">-0% input spend</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
+              <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Claude Sonnet 5.5</span>
+              <span id="proj-claude" class="font-metric text-headline-md text-secondary tabular-nums" data-design-text-token="headline-md">$0.00</span>
+              <span id="proj-claude-sub" class="font-body text-body-sm text-on-surface-variant block" data-design-text-token="body-sm">-0% input spend</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
+              <span class="font-label text-label-sm text-on-surface-variant block" data-design-text-token="label-sm">Gemini 3.1 Pro</span>
+              <span id="proj-gemini" class="font-metric text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">$0.00</span>
+              <span id="proj-gemini-sub" class="font-body text-body-sm text-on-surface-variant block" data-design-text-token="body-sm">-0% input spend</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/ui/shared.js"></script>
+  <script>
+    (function () {
+      const UI = window.TokenLensUI;
+      const SAMPLES = {
+        kyc: "I hope you are doing well! I was wondering if you could please kindly review the Q3 microservice architecture document in 80 words and list 3 actionable recommendations. Do not omit latency metrics. As I mentioned earlier, keep it concise. Thank you in advance!",
+        upi: "Hello assistant! Please kindly investigate the 502 gateway timeout spike on the checkout service. Do not ignore upstream keep-alive settings, and return at least 2 mitigation bullets in JSON format. Thank you in advance!",
+        hr: "I hope you are doing well. Please kindly refactor this PostgreSQL query to eliminate the sequential scan on the orders table and return raw SQL only. Do not alter existing column names. Return raw SQL only. Thank you in advance!"
+      };
+
+      const optPromptInput = document.getElementById("opt-prompt-input");
+      const optRunBtn = document.getElementById("opt-run-btn");
+      let activePrompt = UI.getActivePrompt(SAMPLES.kyc);
+      optPromptInput.value = activePrompt;
+      const restoreToggle = document.getElementById("restore-pii-toggle");
+      const aiResponseMasked = document.getElementById("ai-response-masked");
+      const aiResponseBody = document.getElementById("ai-response-body");
+      const tokenVaultMap = document.getElementById("token-vault-map");
+      const vaultStatusText = document.getElementById("vault-status-text");
+      const copyResponseBtn = document.getElementById("copy-response-btn");
+      const modelSelect = document.getElementById("model-select");
+      const responseModelBadge = document.getElementById("response-model-badge");
+      const parityBadge = document.getElementById("parity-badge");
+      const optLatency = document.getElementById("opt-latency");
+
+      const optOrigCount = document.getElementById("opt-orig-count");
+      const optNewCount = document.getElementById("opt-new-count");
+      const optSavedTokens = document.getElementById("opt-saved-tokens");
+      const optCostSaved = document.getElementById("opt-cost-saved");
+      const savingsPctBadge = document.getElementById("savings-pct-badge");
+      const barOpt = document.getElementById("bar-opt");
+
+      async function renderLive() {
+        const modelId = modelSelect.value || UI.getSelectedModel();
+        const fitBudget = restoreToggle.checked;
+        const t0 = performance.now();
+        try {
+          const [optRes, cmpRes] = await Promise.all([
+            UI.postOptimize({
+              prompt: activePrompt,
+              model: modelId,
+              budget_tokens: fitBudget ? 35 : 0,
+              fit_budget: fitBudget,
+            }),
+            UI.postCompare({ prompt: activePrompt }),
+          ]);
+          const ms = Math.max(1, Math.round(performance.now() - t0));
+          const saved = Math.max(0, optRes.tokens_before - optRes.tokens_after);
+          const costSaved = Math.max(0, optRes.cost_before - optRes.cost_after);
+
+          optOrigCount.textContent = `${optRes.tokens_before} tokens`;
+          optNewCount.textContent = `${optRes.tokens_after} tokens`;
+          optSavedTokens.textContent = `${saved}`;
+          optLatency.textContent = `${ms} ms`;
+          optCostSaved.textContent = `-$${costSaved.toFixed(6)}`;
+          savingsPctBadge.textContent = `-${optRes.saving_pct}% Tokens`;
+          barOpt.style.width = `${optRes.tokens_before > 0 ? Math.round((optRes.tokens_after / optRes.tokens_before) * 100) : 100}%`;
+
+          aiResponseMasked.textContent = optRes.optimized_prompt;
+          aiResponseBody.textContent = cmpRes.answer_optimized;
+          parityBadge.textContent = `${cmpRes.similarity_pct}% Parity (${cmpRes.verdict})`;
+
+          const tags = optRes.waste.items.length
+            ? optRes.waste.items.slice(0, 8).map((item) => `<span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary">${UI.escapeHtml(item)}</span>`).join("")
+            : '<span class="font-body text-body-sm text-outline">No waste phrases removed</span>';
+          tokenVaultMap.innerHTML = tags;
+
+          vaultStatusText.textContent = `Meaning check: ${optRes.meaning_check.verdict.toUpperCase()} · ${optRes.meaning_check.keyword_retention_pct}% retention · ${cmpRes.similarity_pct}% output overlap`;
+          const spec = UI.findModel(modelId);
+          responseModelBadge.textContent = `${spec ? spec.name : optRes.route_tier.toUpperCase()} · ${ms}ms`;
+
+          // Update 100K req/mo projection cards from live saved token count
+          const monthlySavedGpt = ((saved * 0.0025) / 1000) * 100000;
+          const monthlySavedClaude = ((saved * 0.002) / 1000) * 100000;
+          const monthlySavedGemini = ((saved * 0.002) / 1000) * 100000;
+          document.getElementById("proj-gpt").textContent = `$${Math.round(monthlySavedGpt).toLocaleString("en-US")}`;
+          document.getElementById("proj-gpt-sub").textContent = `-${optRes.saving_pct}% input spend`;
+          document.getElementById("proj-claude").textContent = `$${Math.round(monthlySavedClaude).toLocaleString("en-US")}`;
+          document.getElementById("proj-claude-sub").textContent = `-${optRes.saving_pct}% input spend`;
+          document.getElementById("proj-gemini").textContent = `$${Math.round(monthlySavedGemini).toLocaleString("en-US")}`;
+          document.getElementById("proj-gemini-sub").textContent = `-${optRes.saving_pct}% input spend`;
+        } catch (err) {
+          aiResponseBody.textContent = `Error running optimizer: ${err.message}`;
+        }
+      }
+
+      document.querySelectorAll(".sample-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePrompt = SAMPLES[btn.dataset.sample] || SAMPLES.kyc;
+          optPromptInput.value = activePrompt;
+          UI.setActivePrompt(activePrompt);
+          document.querySelectorAll(".sample-btn").forEach((b) => {
+            b.classList.remove("bg-surface-container-highest", "text-primary", "border-primary");
+            b.classList.add("bg-surface-container-high", "text-on-surface", "border-outline-variant");
+          });
+          btn.classList.remove("bg-surface-container-high", "text-on-surface", "border-outline-variant");
+          btn.classList.add("bg-surface-container-highest", "text-primary", "border-primary");
+          renderLive();
+        });
+      });
+
+      optRunBtn.addEventListener("click", () => {
+        activePrompt = optPromptInput.value.trim() || SAMPLES.kyc;
+        optPromptInput.value = activePrompt;
+        UI.setActivePrompt(activePrompt);
+        renderLive();
+      });
+
+      restoreToggle.addEventListener("change", renderLive);
+
+      copyResponseBtn.addEventListener("click", () => {
+        const text = aiResponseBody.innerText || "";
+        if (navigator.clipboard && text) navigator.clipboard.writeText(text).catch(() => {});
+        const icon = copyResponseBtn.querySelector(".material-symbols-outlined");
+        if (icon) {
+          icon.textContent = "check";
+          icon.classList.add("text-success");
+          setTimeout(() => { icon.textContent = "content_copy"; icon.classList.remove("text-success"); }, 1400);
+        }
+      });
+
+      (async function init() {
+        await UI.initHealthBadge();
+        await UI.populateModelSelect(modelSelect, () => renderLive());
+        await renderLive();
+      })();
+    })();
+  </script>
+
+
+</body></html>

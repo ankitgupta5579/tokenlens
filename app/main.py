@@ -20,6 +20,8 @@ from app.schemas import (
     CompareResponse,
     ContextTrimRequest,
     ContextTrimResponse,
+    GenerateRequest,
+    GenerateResponse,
     HealthResponse,
     OptimizeRequest,
     OptimizeResponse,
@@ -29,7 +31,8 @@ from app.schemas import (
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
 _BASE_DIR = Path(__file__).resolve().parent.parent
-_UI_INDEX = _BASE_DIR / "ui" / "index.html"
+_UI_DIR = _BASE_DIR / "ui"
+_UI_INDEX = _UI_DIR / "index.html"
 _SAMPLES_FILE = _BASE_DIR / "samples" / "prompts.json"
 
 app = FastAPI(
@@ -51,8 +54,38 @@ pipeline = TokenLensPipeline()
 
 @app.get("/", include_in_schema=False)
 def serve_ui() -> FileResponse:
-    """Serve the built-in TokenLens test frontend."""
+    """Serve the TokenLens Playground UI."""
     return FileResponse(_UI_INDEX)
+
+
+@app.get("/intelligence", include_in_schema=False)
+def serve_intelligence() -> FileResponse:
+    """Serve the Token Intelligence Engine UI."""
+    return FileResponse(_UI_DIR / "intelligence.html")
+
+
+@app.get("/optimizer", include_in_schema=False)
+def serve_optimizer() -> FileResponse:
+    """Serve the Optimizer & AI Response UI."""
+    return FileResponse(_UI_DIR / "optimizer.html")
+
+
+@app.get("/logs", include_in_schema=False)
+def serve_logs() -> FileResponse:
+    """Serve the Activity Logs UI."""
+    return FileResponse(_UI_DIR / "logs.html")
+
+
+@app.get("/signin", include_in_schema=False)
+def serve_signin() -> FileResponse:
+    """Serve the TokenLens Sign In UI."""
+    return FileResponse(_UI_DIR / "signin.html")
+
+
+@app.get("/ui/shared.js", include_in_schema=False)
+def serve_shared_js() -> FileResponse:
+    """Serve shared frontend integration helpers."""
+    return FileResponse(_UI_DIR / "shared.js", media_type="application/javascript")
 
 
 @app.get("/health", response_model=HealthResponse)
@@ -111,6 +144,7 @@ async def optimize_files(
     model: str = Form(default="default"),
     budget_tokens: int = Form(default=0),
     fit_budget: bool = Form(default=False),
+    track: bool = Form(default=True),
     media_meta: str = Form(default="[]"),
     files: list[UploadFile] = File(default=[]),  # noqa: B008
 ) -> OptimizeWithFilesResponse:
@@ -143,6 +177,7 @@ async def optimize_files(
         model=model,
         budget_tokens=max(0, budget_tokens),
         fit_budget=fit_budget,
+        track=track,
     )
     return pipeline.optimize_with_files(req, files_data)
 
@@ -151,6 +186,12 @@ async def optimize_files(
 def compare(request: CompareRequest) -> CompareResponse:
     """Run original and optimized prompts side by side and score output similarity."""
     return pipeline.compare(request)
+
+
+@app.post("/v1/generate", response_model=GenerateResponse)
+def generate(request: GenerateRequest) -> GenerateResponse:
+    """Send an optimized prompt to the configured LLM provider and return the reply."""
+    return pipeline.generate(request)
 
 
 @app.post("/v1/context/trim", response_model=ContextTrimResponse)

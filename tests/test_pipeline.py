@@ -57,7 +57,10 @@ def test_optimize_endpoint_returns_full_contract() -> None:
 
     ui_resp = client.get("/")
     assert ui_resp.status_code == 200
-    assert "TokenLens Studio" in ui_resp.text
+    assert "TokenLens" in ui_resp.text
+
+    for route in ("/intelligence", "/optimizer", "/logs", "/signin", "/ui/shared.js"):
+        assert client.get(route).status_code == 200
 
     resp = client.post(
         "/v1/optimize",
@@ -267,3 +270,25 @@ def test_optimize_files_handles_photo_video_and_json() -> None:
     assert by_name["clip.mp4"]["category"] == "video"
     assert by_name["clip.mp4"]["tokens_before"] > by_name["clip.mp4"]["tokens_after"]
     assert data["total_tokens_after"] < data["total_tokens_before"]
+
+
+def test_generate_and_track_false_preview() -> None:
+    client = TestClient(app)
+
+    before_count = client.get("/v1/analytics").json()["total_requests"]
+    preview_resp = client.post(
+        "/v1/optimize",
+        json={"prompt": "Please summarize caching.", "model": "default", "track": False},
+    )
+    assert preview_resp.status_code == 200
+    after_preview_count = client.get("/v1/analytics").json()["total_requests"]
+    assert after_preview_count == before_count
+
+    gen_resp = client.post(
+        "/v1/generate",
+        json={"prompt": "Reply with one word: OK", "tier": "cheap"},
+    )
+    assert gen_resp.status_code == 200
+    gen_data = gen_resp.json()
+    assert set(gen_data.keys()) == {"reply", "route_tier", "route_reason", "provider"}
+    assert len(gen_data["reply"]) > 0

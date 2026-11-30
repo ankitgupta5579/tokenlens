@@ -1,0 +1,403 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokenLens — Activity Logs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#98CFE2',
+        'on-primary': '#003642',
+        'primary-container': '#6298AB',
+        'on-primary-container': '#002630',
+        'secondary': '#CFEAE0',
+        'on-secondary': '#07201A',
+        'secondary-container': '#364E47',
+        'on-secondary-container': '#CFEAE0',
+        'tertiary': '#AEC9E7',
+        'on-tertiary': '#16324A',
+        'tertiary-container': '#2F4A63',
+        'on-tertiary-container': '#CEE5FF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B1323',
+        'on-background': '#DBE2F9',
+        'surface': '#0B1323',
+        'surface-dim': '#0B1323',
+        'surface-bright': '#31394A',
+        'surface-container-lowest': '#060E1D',
+        'surface-container-low': '#131B2C',
+        'surface-container': '#182030',
+        'surface-container-high': '#222A3B',
+        'surface-container-highest': '#2D3546',
+        'on-surface': '#DBE2F9',
+        'surface-variant': '#40484B',
+        'on-surface-variant': '#C0C8CB',
+        'outline': '#8A9295',
+        'outline-variant': '#40484B',
+        'inverse-surface': '#DBE2F9',
+        'inverse-on-surface': '#283041',
+        'inverse-primary': '#2D6576',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+        'success': '#CFEAE0',
+        'on-success': '#07201A',
+        'success-container': '#1D352E',
+        'on-success-container': '#CFEAE0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitcount Single"', 'sans-serif'],
+        'headline': ['"Bitcount Single"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'metric': ['"Bitcount Single"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
+        'metric-xl': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@400;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Shell -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center justify-between gap-3 min-w-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 flex items-center justify-center shrink-0" style="filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.65)) drop-shadow(0 0 18px rgba(255, 255, 255, 0.25));">
+              <svg viewBox="0 0 40 44" class="w-8 h-8" fill="none" aria-hidden="true">
+                <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"></path>
+                <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#FFFFFF"></path>
+                <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#131B2C" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-headline text-headline-md text-on-surface" style="color: #FFFFFF; text-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 24px rgba(255, 255, 255, 0.25);" data-design-text-token="headline-md">TokenLens</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-secondary shrink-0" data-design-text-token="mono-sm">v2.4</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Shrink long prompts, keep the exact meaning, and lower AI costs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-1.5 bg-surface-container border border-outline-variant rounded-md p-1">
+          <a href="/" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+            Playground
+          </a>
+          <a href="/intelligence" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+            Deep Check &amp; A/B
+          </a>
+          <a href="/optimizer" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+            Cost &amp; AI Reply
+          </a>
+          <a href="/logs" aria-current="page" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+            History
+          </a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Gateway Online</span>
+          </div>
+
+          <div class="flex items-center gap-2 bg-surface-container border border-outline-variant rounded px-3 py-1.5">
+            <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">hub</span>
+            <label for="model-select" class="sr-only">Target LLM</label>
+            <select id="model-select" class="bg-transparent border-0 p-0 pr-6 font-label text-label-lg text-on-surface focus:ring-0 cursor-pointer max-w-[230px]">
+              <option value="default" class="bg-surface-container text-on-surface">Target: Auto Router</option>
+            </select>
+          </div>
+
+          <a href="/signin" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors duration-state-change font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">login</span>
+            <span>Sign In</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page 3 Content: Activity Logs -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+
+      <!-- Audit Summary KPI Row -->
+      <section aria-label="Audit summary">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="h-full bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Session Requests</span>
+            <p id="logs-kpi-requests" class="font-metric text-metric-xl text-on-surface tabular-nums" data-design-text-token="metric-xl">0</p>
+            <span class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">Metadata-only audit trail</span>
+          </article>
+          <article class="h-full bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Tokens Saved</span>
+            <p id="logs-kpi-saved" class="font-metric text-metric-xl text-warning tabular-nums" data-design-text-token="metric-xl">0</p>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Across all models</span>
+          </article>
+          <article class="h-full bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Avg Token Reduction</span>
+            <p id="logs-kpi-avg" class="font-metric text-metric-xl text-secondary tabular-nums" data-design-text-token="metric-xl">0.0%</p>
+            <span class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">Live compression rate</span>
+          </article>
+          <article class="h-full bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Est. Cost Saved</span>
+            <p id="logs-kpi-cost" class="font-metric text-metric-xl text-success tabular-nums" data-design-text-token="metric-xl">$0.000000</p>
+            <span id="logs-kpi-budget-sub" class="font-body text-body-sm text-success" data-design-text-token="body-sm">0 budget overruns</span>
+          </article>
+        </div>
+      </section>
+
+      <section aria-label="Activity Logs" class="bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col gap-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Activity Logs</h1>
+              <span id="logs-count-pill" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 requests</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Real-time audit trail of compressed prompts, detected waste classes, token savings, and routed models.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant text-base absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <label for="logs-search-input" class="sr-only">Search activity logs</label>
+              <input id="logs-search-input" type="search" placeholder="Filter ID, model, or waste..." class="pl-9 pr-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-sm placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary w-56">
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-log-filter="all" class="log-filter-btn px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">All</button>
+              <button type="button" data-log-filter="Optimal" class="log-filter-btn px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Optimal</button>
+              <button type="button" data-log-filter="High Savings" class="log-filter-btn px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">High Savings</button>
+              <button id="refresh-logs-btn" type="button" class="px-3 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm">Refresh</button>
+              <button id="export-csv-btn" type="button" class="px-3 py-1.5 rounded bg-surface-container-high text-secondary border border-outline-variant hover:border-secondary font-label text-label-sm">Export CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-high border-b border-outline-variant">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">
+                    <span data-design-text-token="label-sm">Request ID</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">
+                    <span data-design-text-token="label-sm">Timestamp</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">
+                    <span data-design-text-token="label-sm">Routed Model</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">
+                    <span data-design-text-token="label-sm">Waste Removed</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right">
+                    <span data-design-text-token="label-sm">Token Usage</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right">
+                    <span data-design-text-token="label-sm">Est. Saved</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">
+                    <span data-design-text-token="label-sm">Status</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="activity-logs-body" class="divide-y divide-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/ui/shared.js"></script>
+  <script>
+    (function () {
+      const UI = window.TokenLensUI;
+      const logsBody = document.getElementById("activity-logs-body");
+      const logsSearchInput = document.getElementById("logs-search-input");
+      const logsCountPill = document.getElementById("logs-count-pill");
+      const modelSelect = document.getElementById("model-select");
+      let activeLogFilter = "all";
+      let latestAnalytics = null;
+
+      function filterLogs() {
+        const q = (logsSearchInput.value || "").trim().toLowerCase();
+        let visible = 0;
+        Array.from(logsBody.querySelectorAll("tr[data-status]")).forEach((r) => {
+          const matchesStatus = activeLogFilter === "all" || r.dataset.status === activeLogFilter;
+          const matchesQuery = !q || r.innerText.toLowerCase().includes(q);
+          const show = matchesStatus && matchesQuery;
+          r.classList.toggle("hidden", !show);
+          if (show) visible += 1;
+        });
+        logsCountPill.textContent = `${visible} ${visible === 1 ? "request" : "requests"}`;
+      }
+
+      async function loadLiveLogs() {
+        try {
+          const a = await UI.fetchAnalytics();
+          latestAnalytics = a;
+          document.getElementById("logs-kpi-requests").textContent = a.total_requests.toLocaleString("en-US");
+          document.getElementById("logs-kpi-saved").textContent = a.total_tokens_saved.toLocaleString("en-US");
+          document.getElementById("logs-kpi-avg").textContent = `${a.avg_saving_pct}%`;
+          document.getElementById("logs-kpi-cost").textContent = `$${a.total_cost_saved.toFixed(6)}`;
+
+          const overruns = a.recent.filter((e) => e.budget_exceeded).length;
+          document.getElementById("logs-kpi-budget-sub").textContent = `${overruns} budget overrun(s) in recent runs`;
+
+          if (!a.recent.length) {
+            logsBody.innerHTML = `
+              <tr>
+                <td colspan="7" class="px-4 py-8 text-center font-body text-body-md text-on-surface-variant">
+                  No optimization runs logged yet in this session. Open <a href="/" class="text-primary underline">Playground</a> to optimize a prompt.
+                </td>
+              </tr>`;
+            logsCountPill.textContent = "0 requests";
+            return;
+          }
+
+          logsBody.innerHTML = a.recent.map((ev, idx) => {
+            const pct = ev.tokens_before > 0 ? Math.round((ev.tokens_saved / ev.tokens_before) * 100) : 0;
+            const status = pct >= 35 ? "High Savings" : "Optimal";
+            const timeStr = ev.timestamp.split("T")[1]?.slice(0, 8) || ev.timestamp;
+            const wasteDesc = [
+              ev.filler_phrases ? `Filler ×${ev.filler_phrases}` : "",
+              ev.duplicate_sentences ? `Dupes ×${ev.duplicate_sentences}` : "",
+              ev.verdict === "review" ? "Meaning: Review" : "",
+            ].filter(Boolean).join(", ") || "Whitespace / Compact";
+            const badgeClass = status === "High Savings"
+              ? "bg-warning-container text-on-warning-container"
+              : "bg-success-container text-on-success-container";
+            return `
+              <tr data-status="${status}" class="hover:bg-surface-container-high transition-colors duration-state-change">
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface tabular-nums">req_${String(a.total_requests - idx).padStart(4, "0")}</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">${UI.escapeHtml(timeStr)} UTC</td>
+                <td class="px-4 py-3 font-body text-body-sm text-on-surface">${UI.escapeHtml(ev.model)} (${UI.escapeHtml(ev.route_tier)})</td>
+                <td class="px-4 py-3 font-body text-body-sm text-warning">${UI.escapeHtml(wasteDesc)}</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-secondary tabular-nums text-right">${ev.tokens_before} → ${ev.tokens_after} (-${pct}%)</td>
+                <td class="px-4 py-3 font-mono text-mono-sm text-success tabular-nums text-right">$${Number(ev.cost_saved).toFixed(6)}</td>
+                <td class="px-4 py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full ${badgeClass} font-label text-label-sm">${status}</span></td>
+              </tr>
+            `;
+          }).join("");
+          filterLogs();
+        } catch (err) {
+          logsBody.innerHTML = `<tr><td colspan="7" class="px-4 py-6 text-center text-error">Failed to load logs: ${UI.escapeHtml(err.message)}</td></tr>`;
+        }
+      }
+
+      logsSearchInput.addEventListener("input", filterLogs);
+      document.querySelectorAll(".log-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeLogFilter = btn.dataset.logFilter || "all";
+          document.querySelectorAll(".log-filter-btn").forEach((b) => {
+            b.classList.remove("bg-primary-container", "text-on-primary-container");
+            b.classList.add("bg-surface-container-high", "text-on-surface-variant", "border", "border-outline-variant");
+          });
+          btn.classList.remove("bg-surface-container-high", "text-on-surface-variant", "border", "border-outline-variant");
+          btn.classList.add("bg-primary-container", "text-on-primary-container");
+          filterLogs();
+        });
+      });
+
+      document.getElementById("refresh-logs-btn").addEventListener("click", loadLiveLogs);
+      document.getElementById("export-csv-btn").addEventListener("click", () => {
+        const rows = latestAnalytics?.recent || [];
+        const header = "timestamp,model,route_tier,tokens_before,tokens_after,tokens_saved,cost_saved,verdict\n";
+        const body = rows.map((r) => [r.timestamp, r.model, r.route_tier, r.tokens_before, r.tokens_after, r.tokens_saved, r.cost_saved, r.verdict].join(",")).join("\n");
+        const blob = new Blob([header + body], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "tokenlens-activity-logs.csv";
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+
+      (async function init() {
+        await UI.initHealthBadge();
+        await UI.populateModelSelect(modelSelect);
+        await loadLiveLogs();
+      })();
+    })();
+  </script>
+
+
+</body></html>

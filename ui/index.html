@@ -1,984 +1,753 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TokenLens — Prompt Optimization Studio</title>
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokenLens — Playground</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#98CFE2',
+        'on-primary': '#003642',
+        'primary-container': '#6298AB',
+        'on-primary-container': '#002630',
+        'secondary': '#CFEAE0',
+        'on-secondary': '#07201A',
+        'secondary-container': '#364E47',
+        'on-secondary-container': '#CFEAE0',
+        'tertiary': '#AEC9E7',
+        'error': '#FFB4AB',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B1323',
+        'surface': '#0B1323',
+        'surface-bright': '#31394A',
+        'surface-container-lowest': '#060E1D',
+        'surface-container-low': '#131B2C',
+        'surface-container': '#182030',
+        'surface-container-high': '#222A3B',
+        'surface-container-highest': '#2D3546',
+        'on-surface': '#DBE2F9',
+        'on-surface-variant': '#C0C8CB',
+        'outline': '#8A9295',
+        'outline-variant': '#40484B',
+        'inverse-primary': '#2D6576',
+        'warning': '#FFB95F',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+        'success': '#CFEAE0',
+        'success-container': '#1D352E',
+        'on-success-container': '#CFEAE0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      fontFamily: {
+        'headline': ['"Bitcount Single"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'metric': ['"Bitcount Single"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '17px', fontWeight: '500' }],
+        'metric-xl': ['24px', { lineHeight: '28px', fontWeight: '700' }],
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@400;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    :root {
-      --bg: #0b1020;
-      --surface: #131a2e;
-      --surface-2: #19223b;
-      --border: #273252;
-      --text: #e6ecff;
-      --muted: #93a2c8;
-      --accent: #6c8cff;
-      --accent-hover: #839eff;
-      --green: #2dd4bf;
-      --amber: #fbbf24;
-      --red: #f87171;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 28px 20px 56px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.6rem;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 4px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-    }
-    .dot.ok { background: var(--green); }
-    .dot.err { background: var(--red); }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .samples-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .sample-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .sample-btn:hover { border-color: var(--accent); }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    textarea, input, select {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      margin-top: 8px;
-    }
-    th, td {
-      text-align: left;
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    tr.active-row {
-      background: rgba(108, 140, 255, 0.12);
-    }
-
-    .dropzone {
-      margin-top: 12px;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      background: var(--bg);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .dropzone.dragover {
-      border-color: var(--accent);
-      background: rgba(108, 140, 255, 0.08);
-    }
-    .file-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .file-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.82rem;
-    }
-    .file-chip img {
-      width: 24px;
-      height: 24px;
-      object-fit: cover;
-      border-radius: 4px;
-    }
-    .file-remove {
-      background: none;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 1rem;
-      padding: 0 2px;
-    }
-    .file-remove:hover { color: var(--red); }
-
-    textarea {
-      min-height: 128px;
-      resize: vertical;
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto auto;
-      gap: 12px;
-      align-items: end;
-      margin-top: 14px;
-    }
-
-    @media (max-width: 780px) {
-      .controls { grid-template-columns: 1fr; }
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 11px 18px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #070b18;
-    }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { border-color: var(--accent); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .metric-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .metric-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .metric-value {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-    .metric-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    .badge-safe { background: rgba(45, 212, 191, 0.16); color: var(--green); }
-    .badge-review { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
-    .badge-danger { background: rgba(248, 113, 113, 0.16); color: var(--red); }
-    .badge-info { background: rgba(108, 140, 255, 0.16); color: var(--accent); }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 780px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
-
-    .pre-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      white-space: pre-wrap;
-      font-size: 0.9rem;
-      min-height: 88px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .chip {
-      background: rgba(251, 191, 36, 0.14);
-      color: var(--amber);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 0.8rem;
-    }
-
-    .check-row {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 0.86rem;
-      margin-top: 8px;
-      color: var(--muted);
-    }
-
-    .hidden { display: none; }
-    .error-banner {
-      background: rgba(248, 113, 113, 0.14);
-      border: 1px solid rgba(248, 113, 113, 0.4);
-      color: var(--red);
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-    }
-
-    .limits-note {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 10px;
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      overflow: hidden; white-space: nowrap; vertical-align: middle;
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>TokenLens Studio</h1>
-        <div class="subtitle">Cut LLM token waste, check meaning preservation, route tiers, optimize media/files, and A/B test outputs.</div>
-      </div>
-      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <div class="status-pill">
-          <span id="analytics-text">Session: 0 runs · 0 tokens saved</span>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Clean Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <svg viewBox="0 0 40 44" class="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+            <path d="M20 3L5 9.5V20.5C5 30.2 11.4 38.9 20 42C28.6 38.9 35 30.2 35 20.5V9.5L20 3Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"></path>
+            <path d="M12.5 29.5C13.8 21.8 18.2 15.8 27.5 13C26.2 20.4 21.8 26.2 12.5 29.5Z" fill="#FFFFFF"></path>
+            <path d="M12 30.5C17 24.5 22 19.5 28 13" stroke="#131B2C" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-white" data-design-text-token="headline-md">TokenLens</span>
         </div>
-        <div class="status-pill">
-          <span id="health-dot" class="dot"></span>
-          <span id="health-text">Checking API...</span>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-1 bg-surface-container border border-outline-variant rounded-md p-1">
+          <a href="/" aria-current="page" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">Playground</a>
+          <a href="/intelligence" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap">Deep Check &amp; A/B</a>
+          <a href="/optimizer" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap">Cost &amp; AI Reply</a>
+          <a href="/logs" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-sm whitespace-nowrap">History</a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container" data-component-id="badge-success" role="status">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Online</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-surface-container border border-outline-variant rounded px-2.5 py-1" title="Choose AI model for cost savings">
+            <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">hub</span>
+            <label for="model-select" class="sr-only">Choose AI Model</label>
+            <select id="model-select" class="bg-transparent border-0 p-0 pr-6 font-label text-label-sm text-on-surface focus:ring-0 cursor-pointer max-w-[200px]">
+              <option value="default" class="bg-surface-container">Auto (Best Value)</option>
+            </select>
+          </div>
+
+          <a href="/signin" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm whitespace-nowrap">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">login</span>
+            <span>Sign In</span>
+          </a>
         </div>
       </div>
     </header>
 
-    <div id="error-box" class="error-banner hidden"></div>
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
 
-    <section class="card">
-      <label>Demo Prompts (Click to Load)</label>
-      <div id="samples-bar" class="samples-bar"></div>
-
-      <label for="prompt-input">Original Prompt</label>
-      <textarea id="prompt-input" placeholder="Paste a verbose prompt here..."></textarea>
-
-      <div id="dropzone" class="dropzone">
-        <div>
-          <strong style="font-size:0.88rem;">Attach Photos, Videos, Audio, Code or Docs</strong>
-          <div class="metric-sub" style="margin-top:2px;">Supports PNG/JPG/WebP, MP4/WebM, MP3/WAV, PDF, JSON, PY, TXT, LOG, MD</div>
+      <!-- Compact 4-Card Summary Strip -->
+      <section aria-label="Session stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-surface-container border border-outline-variant rounded-lg px-4 py-3 flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-variant block">Prompts Run</span>
+            <span id="kpi-requests" class="font-metric text-metric-xl text-on-surface tabular-nums">0</span>
+          </div>
+          <span class="material-symbols-outlined text-primary text-2xl opacity-80" aria-hidden="true">query_stats</span>
         </div>
-        <div>
-          <input id="file-input" type="file" multiple class="hidden"
-            accept="image/*,video/*,audio/*,.pdf,.txt,.md,.json,.py,.js,.ts,.csv,.log,.yaml,.yml,.html,.xml,.sql,.docx" />
-          <button id="browse-files-btn" class="btn btn-secondary" type="button" style="padding:8px 14px; font-size:0.84rem;">+ Add Files / Media</button>
+        <div class="bg-surface-container border border-outline-variant rounded-lg px-4 py-3 flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-variant block">Meaning Kept</span>
+            <span id="kpi-pii" class="font-metric text-metric-xl text-success tabular-nums">—</span>
+          </div>
+          <span class="material-symbols-outlined text-success text-2xl opacity-80" aria-hidden="true">psychology</span>
         </div>
-      </div>
-      <div id="file-list" class="file-list"></div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg px-4 py-3 flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-variant block">Tokens Saved</span>
+            <span id="kpi-tokens" class="font-metric text-metric-xl text-secondary tabular-nums">0</span>
+          </div>
+          <span class="material-symbols-outlined text-secondary text-2xl opacity-80" aria-hidden="true">bolt</span>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-lg px-4 py-3 flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-sm text-on-surface-variant block">Money Saved</span>
+            <span id="kpi-cost" class="font-metric text-metric-xl text-success tabular-nums">$0.00</span>
+          </div>
+          <span class="material-symbols-outlined text-success text-2xl opacity-80" aria-hidden="true">savings</span>
+        </div>
+      </section>
 
-      <div class="controls">
-        <div>
-          <label for="model-input">Target Model (Cost Savings Mode)</label>
-          <select id="model-input">
-            <option value="default">Auto Router (Config Tier Pricing)</option>
+      <!-- Main Workspace: Two Clean Panes -->
+      <section aria-label="Prompt Playground" class="bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col gap-4">
+
+        <!-- Simple Action Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <h1 class="font-headline text-headline-lg text-on-surface">Prompt Playground</h1>
+            <span id="live-pii-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">-0% Tok</span>
+            <span id="route-tier-pill" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Auto Route</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="sample-select" class="sr-only">Load Demo Prompt</label>
+            <select id="sample-select" class="rounded bg-surface-container border border-outline-variant px-3 py-1.5 font-label text-label-sm text-on-surface cursor-pointer">
+              <option value="">Try a sample prompt...</option>
+              <option value="kyc">Sample 1: Architecture Review</option>
+              <option value="upi">Sample 2: Bug Triage (JSON)</option>
+              <option value="hr">Sample 3: SQL Refactor</option>
+            </select>
+            <button id="clear-prompt-btn" type="button" class="px-3 py-1.5 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm">Clear</button>
+            <button id="run-pipeline-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-primary-container text-on-primary-container hover:bg-primary font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">bolt</span>
+              <span id="run-btn-label">Optimize &amp; Send</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Original vs Optimized -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+
+          <!-- Left: Input + Files + Budget -->
+          <div id="dropzone" class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3 transition-colors">
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <label for="raw-prompt-input" class="font-title text-title-md text-on-surface flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-warning text-lg" aria-hidden="true">edit_note</span>
+                  Your Prompt
+                </label>
+                <span id="original-token-pill" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0 tokens</span>
+              </div>
+
+              <textarea id="raw-prompt-input" rows="7" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md p-3.5 focus:border-primary focus:ring-1 focus:ring-primary resize-y" placeholder="Type or paste any prompt here — or drop a photo, video, audio, code, or PDF file..."></textarea>
+
+              <!-- Attached Files Chips -->
+              <div id="file-list" class="hidden flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Clean Compact Bottom Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="file-input" type="file" multiple class="hidden" accept="image/*,video/*,audio/*,.pdf,.txt,.md,.json,.py,.js,.ts,.csv,.log,.yaml,.yml,.html,.xml,.sql,.docx" />
+                <button id="browse-files-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant hover:border-primary text-on-surface font-label text-label-sm">
+                  <span class="material-symbols-outlined text-sm text-primary" aria-hidden="true">attach_file</span>
+                  <span>Attach Photo/Video/File</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="budget-input" class="font-label text-label-sm text-on-surface-variant">Max Tokens:</label>
+                <input id="budget-input" type="number" min="0" value="0" title="0 means no limit" class="w-20 rounded bg-surface-container-lowest border border-outline-variant px-2 py-1 font-mono text-mono-sm text-on-surface" />
+                <label class="inline-flex items-center gap-1 cursor-pointer" title="Automatically condense prompt to fit inside Max Tokens">
+                  <input id="fit-budget-checkbox" type="checkbox" class="rounded-sm bg-surface-container-lowest border-outline text-primary-container focus:ring-primary">
+                  <span class="font-label text-label-sm text-on-surface-variant">Auto-fit</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Optimized Output + What Was Removed + Meaning -->
+          <div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-secondary text-lg" aria-hidden="true">compress</span>
+                  <h2 class="font-title text-title-md text-on-surface">Optimized Prompt</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="optimized-token-pill" class="font-mono text-mono-sm text-secondary tabular-nums">0 tokens</span>
+                  <button id="copy-masked-btn" type="button" title="Copy optimized prompt" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="masked-prompt-view" class="bg-surface-container-lowest border border-outline-variant rounded-md p-3.5 font-mono text-mono-md text-on-surface leading-relaxed min-h-[168px] whitespace-pre-wrap"></div>
+
+              <!-- Compact Waste Chips -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-label text-label-sm text-on-surface-variant">Removed:</span>
+                <div id="waste-chips" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+              <div id="budget-warning-wrap" class="hidden flex items-center gap-2">
+                <span id="budget-warning-badge" class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Over Budget</span>
+                <button id="refit-budget-btn" type="button" class="px-2.5 py-0.5 rounded bg-primary-container text-on-primary-container hover:bg-primary font-label text-label-sm">Fit Under Limit</button>
+              </div>
+              <span id="meaning-retained-badge" class="inline-flex items-center gap-1.5 font-label text-label-sm text-success ml-auto">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">verified</span>
+                <span id="meaning-retained-text">100% Meaning Kept · Safe</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live AI Response (only shown after Optimize & Send) -->
+      <section id="live-ai-section" class="hidden bg-surface-container border border-secondary/50 rounded-lg p-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-xl" aria-hidden="true">smart_toy</span>
+            <h2 class="font-headline text-headline-md text-on-surface">AI Answer</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="live-ai-meta" class="font-mono text-mono-sm text-primary"></span>
+            <button id="copy-ai-reply-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <div id="live-ai-reply" class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 font-body text-body-md text-on-surface whitespace-pre-wrap leading-relaxed"></div>
+      </section>
+
+      <!-- Attached Files Breakdown (only shown when files uploaded) -->
+      <section id="attachments-section" class="hidden bg-surface-container border border-outline-variant rounded-lg p-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-headline text-headline-md text-on-surface">Attached Files &amp; Media Savings</h2>
+          <span id="attachments-summary-pill" class="font-mono text-mono-sm text-secondary"></span>
+        </div>
+        <div class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-high border-b border-outline-variant">
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase">File</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase">Type</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase">Details</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase text-right">Before</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase text-right">After</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase text-right">Saved</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase">Tip</th>
+              </tr>
+            </thead>
+            <tbody id="attachments-table-body" class="divide-y divide-outline-variant font-body text-body-sm"></tbody>
+          </table>
+        </div>
+        <div id="attachment-previews" class="flex flex-col gap-2 mt-2"></div>
+      </section>
+
+      <!-- Clean Collapsible Cross-Model Comparison -->
+      <details id="model-comparison-section" class="hidden bg-surface-container border border-outline-variant rounded-lg p-4">
+        <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2 list-none">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">compare_arrows</span>
+            <span class="font-title text-title-md text-on-surface">Compare Savings Across All 24 Models</span>
+            <span id="model-comparison-label" class="font-mono text-mono-sm text-secondary"></span>
+          </div>
+          <span class="font-label text-label-sm text-primary">Click to expand / collapse</span>
+        </summary>
+        <div class="mt-3 flex justify-end">
+          <select id="provider-filter" class="rounded bg-surface-container-lowest border border-outline-variant px-2.5 py-1 font-label text-label-sm text-on-surface">
+            <option value="ALL">All Providers</option>
+            <option value="Google">Google (Gemini)</option>
+            <option value="OpenAI">OpenAI (ChatGPT)</option>
+            <option value="Anthropic">Anthropic (Claude)</option>
+            <option value="xAI">xAI (Grok)</option>
+            <option value="Other">DeepSeek / Mistral / Meta</option>
           </select>
         </div>
-        <div>
-          <label for="budget-input">Budget Limit (tokens, 0 = no limit)</label>
-          <input id="budget-input" type="number" min="0" value="0" />
-        </div>
-        <button id="optimize-btn" class="btn btn-primary" type="button">Optimize Prompt</button>
-        <button id="compare-btn" class="btn btn-secondary" type="button">Run A/B Lab</button>
-      </div>
-      <div style="margin-top:10px; display:flex; align-items:center; gap:8px;">
-        <input id="fit-budget-checkbox" type="checkbox" style="width:auto;" />
-        <label for="fit-budget-checkbox" style="margin:0; cursor:pointer;">Auto-redefine prompt to fit under Budget Limit</label>
-      </div>
-    </section>
-
-    <section id="optimize-section" class="hidden">
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-label">Token Savings</div>
-          <div id="m-tokens" class="metric-value">-</div>
-          <div id="m-saving-pct" class="metric-sub">-</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Estimated Cost</div>
-          <div id="m-cost" class="metric-value">-</div>
-          <div id="m-cost-sub" class="metric-sub">-</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Meaning Check</div>
-          <div id="m-meaning-badge" class="metric-value">-</div>
-          <div id="m-retention" class="metric-sub">-</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Router &amp; Budget</div>
-          <div id="m-route" class="metric-value">-</div>
-          <div id="m-budget" class="metric-sub">-</div>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <div class="card">
-          <label>Optimized Prompt</label>
-          <div id="optimized-output" class="pre-box"></div>
-          <div id="meaning-flags" class="check-row"></div>
-          <div class="limits-note">Heuristic check (numbers, negations, constraints, keyword retention) — not embedding similarity.</div>
-        </div>
-
-        <div class="card">
-          <label>Token Waste Detector</label>
-          <div id="waste-summary" class="metric-sub"></div>
-          <div id="waste-items" class="chips"></div>
-        </div>
-      </div>
-
-      <div id="attachments-card" class="card hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <strong>Attached Files &amp; Media Optimization</strong>
-          <span id="attachments-total-label" class="metric-sub"></span>
-        </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
+        <div class="w-full overflow-x-auto max-h-[300px] overflow-y-auto mt-2">
+          <table class="w-full text-left border-collapse">
+            <thead class="sticky top-0 bg-surface-container-high border-b border-outline-variant">
               <tr>
-                <th>File</th>
-                <th>Type</th>
-                <th>Details</th>
-                <th>Tokens Before</th>
-                <th>Tokens After</th>
-                <th>Saved</th>
-                <th>Optimization Tip</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase">Model</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase">Provider</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase text-right">Rate / 1K</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase text-right">Before</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase text-right">After</th>
+                <th class="px-3 py-2 font-label text-label-sm text-on-surface-variant uppercase text-right">Saved</th>
               </tr>
             </thead>
-            <tbody id="attachments-table-body"></tbody>
+            <tbody id="model-table-body" class="divide-y divide-outline-variant font-body text-body-sm"></tbody>
           </table>
         </div>
-        <div id="attachment-previews" style="margin-top:10px;"></div>
-      </div>
+      </details>
 
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong>Estimated Savings Across Models</strong>
-          <span id="model-active-label" class="metric-sub"></span>
-        </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th>Provider</th>
-                <th>Tokenizer</th>
-                <th>Rate / 1K</th>
-                <th>Cost Before</th>
-                <th>Cost After</th>
-                <th>Saved</th>
-              </tr>
-            </thead>
-            <tbody id="model-table-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="compare-section" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-        <strong>A/B Prompt Testing Lab</strong>
-        <div id="compare-meta"></div>
-      </div>
-      <div class="two-col">
-        <div>
-          <label>Answer (Original Prompt)</label>
-          <div id="answer-original" class="pre-box"></div>
-        </div>
-        <div>
-          <label>Answer (Optimized Prompt)</label>
-          <div id="answer-optimized" class="pre-box"></div>
-        </div>
-      </div>
-      <div class="limits-note">Similarity score uses word-set overlap (Jaccard); cached per prompt hash to save API quota.</div>
-    </section>
-
-    <section class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-        <strong>Adaptive Context Manager (Multi-Turn Trimmer)</strong>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <label for="context-max-tokens" style="margin:0;">Max Tokens</label>
-          <input id="context-max-tokens" type="number" min="0" value="60" style="width:96px; padding:6px 10px;" />
-          <button id="context-trim-btn" class="btn btn-secondary" type="button">Test Trim</button>
-        </div>
-      </div>
-      <div id="context-result" class="metric-sub">Click "Test Trim" to compress and prune a sample 5-turn conversation within the token budget.</div>
-    </section>
+    </main>
   </div>
 
+  <script src="/ui/shared.js"></script>
   <script>
-    const promptInput = document.getElementById("prompt-input");
-    const modelInput = document.getElementById("model-input");
-    const budgetInput = document.getElementById("budget-input");
-    const fitBudgetCheckbox = document.getElementById("fit-budget-checkbox");
-    const optimizeBtn = document.getElementById("optimize-btn");
-    const compareBtn = document.getElementById("compare-btn");
-    const errorBox = document.getElementById("error-box");
-    const fileInput = document.getElementById("file-input");
-    const browseFilesBtn = document.getElementById("browse-files-btn");
-    const dropzone = document.getElementById("dropzone");
-    const fileListEl = document.getElementById("file-list");
-    let attachedFiles = [];
-    let modelCatalog = [];
-    let hasOptimizedOnce = false;
+    (function () {
+      const UI = window.TokenLensUI;
+      const PRESETS = {
+        kyc: "I hope you are doing well! I was wondering if you could please kindly review the Q3 microservice architecture document in 80 words and list 3 actionable recommendations. Do not omit latency metrics. As I mentioned earlier, keep it concise. Thank you in advance!",
+        upi: "Hello assistant! Please kindly investigate the 502 gateway timeout spike on the checkout service. Do not ignore upstream keep-alive settings, and return at least 2 mitigation bullets in JSON format. Thank you in advance!",
+        hr: "I hope you are doing well. Please kindly refactor this PostgreSQL query to eliminate the sequential scan on the orders table and return raw SQL only. Do not alter existing column names. Return raw SQL only. Thank you in advance!"
+      };
 
-    function showError(msg) {
-      errorBox.textContent = msg;
-      errorBox.classList.remove("hidden");
-    }
+      const rawInput = document.getElementById("raw-prompt-input");
+      const maskedView = document.getElementById("masked-prompt-view");
+      const wasteChips = document.getElementById("waste-chips");
+      const livePiiBadge = document.getElementById("live-pii-badge");
+      const origTokenPill = document.getElementById("original-token-pill");
+      const optTokenPill = document.getElementById("optimized-token-pill");
+      const runBtn = document.getElementById("run-pipeline-btn");
+      const runBtnLabel = document.getElementById("run-btn-label");
+      const copyBtn = document.getElementById("copy-masked-btn");
+      const clearBtn = document.getElementById("clear-prompt-btn");
+      const sampleSelect = document.getElementById("sample-select");
+      const modelSelect = document.getElementById("model-select");
+      const budgetInput = document.getElementById("budget-input");
+      const fitBudgetCheckbox = document.getElementById("fit-budget-checkbox");
+      const routeTierPill = document.getElementById("route-tier-pill");
+      const budgetWarningWrap = document.getElementById("budget-warning-wrap");
+      const budgetWarningBadge = document.getElementById("budget-warning-badge");
+      const refitBudgetBtn = document.getElementById("refit-budget-btn");
+      const meaningRetainedBadge = document.getElementById("meaning-retained-badge");
+      const meaningRetainedText = document.getElementById("meaning-retained-text");
 
-    function clearError() {
-      errorBox.classList.add("hidden");
-      errorBox.textContent = "";
-    }
+      const fileInput = document.getElementById("file-input");
+      const browseFilesBtn = document.getElementById("browse-files-btn");
+      const dropzone = document.getElementById("dropzone");
+      const fileListEl = document.getElementById("file-list");
+      const attachmentsSection = document.getElementById("attachments-section");
+      const attachmentsBody = document.getElementById("attachments-table-body");
+      const attachmentsSummaryPill = document.getElementById("attachments-summary-pill");
+      const attachmentPreviews = document.getElementById("attachment-previews");
 
-    async function checkHealth() {
-      const dot = document.getElementById("health-dot");
-      const text = document.getElementById("health-text");
-      try {
-        const res = await fetch("/health");
-        const data = await res.json();
-        if (res.ok && data.status === "ok") {
-          dot.className = "dot ok";
-          text.textContent = "API Online";
-          return;
+      const liveAiSection = document.getElementById("live-ai-section");
+      const liveAiMeta = document.getElementById("live-ai-meta");
+      const liveAiReply = document.getElementById("live-ai-reply");
+      const copyAiReplyBtn = document.getElementById("copy-ai-reply-btn");
+
+      const modelCompSection = document.getElementById("model-comparison-section");
+      const modelCompLabel = document.getElementById("model-comparison-label");
+      const modelTableBody = document.getElementById("model-table-body");
+      const providerFilter = document.getElementById("provider-filter");
+
+      const kpiRequests = document.getElementById("kpi-requests");
+      const kpiPii = document.getElementById("kpi-pii");
+      const kpiTokens = document.getElementById("kpi-tokens");
+      const kpiCost = document.getElementById("kpi-cost");
+
+      let attachedFiles = [];
+      let lastOptimizedText = "";
+      let lastAttachmentsPayload = [];
+      let lastTableArgs = null;
+      let debounceTimer = null;
+
+      function renderModelSavingsTable(tokensBefore, tokensAfter, selectedModelId, routeTier) {
+        const models = UI.getCachedModels();
+        if (!models.length) return;
+        lastTableArgs = { tokensBefore, tokensAfter, selectedModelId, routeTier };
+        modelCompSection.classList.remove("hidden");
+
+        const active = UI.findModel(selectedModelId);
+        if (active) {
+          const r = active.id === "default" ? active.baseline_price_per_1k : active.input_price_per_1k;
+          const ar = active.id === "default" ? (routeTier === "strong" ? active.baseline_price_per_1k : active.input_price_per_1k) : active.input_price_per_1k;
+          const saved = Math.max(0, ((tokensBefore * r) - (tokensAfter * ar)) / 1000);
+          modelCompLabel.textContent = `${active.name}: saves $${saved.toFixed(6)}`;
+        } else {
+          modelCompLabel.textContent = "";
         }
-      } catch (_) {}
-      dot.className = "dot err";
-      text.textContent = "API Unreachable";
-    }
 
-    async function loadSamples() {
-      const bar = document.getElementById("samples-bar");
-      try {
-        const res = await fetch("/v1/samples");
-        if (!res.ok) return;
-        const samples = await res.json();
-        samples.forEach((sample, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "sample-btn";
-          btn.textContent = sample.title;
-          btn.addEventListener("click", () => {
-            promptInput.value = sample.prompt;
-            clearError();
-          });
-          bar.appendChild(btn);
-          if (idx === 0 && !promptInput.value) {
-            promptInput.value = sample.prompt;
+        modelTableBody.innerHTML = "";
+        const filterVal = providerFilter.value;
+        models.filter((m) => {
+          if (filterVal === "ALL") return true;
+          if (filterVal === "Other") return ["DeepSeek", "Mistral", "Meta"].includes(m.provider);
+          return m.provider === filterVal;
+        }).forEach((m) => {
+          const baseRate = m.id === "default" ? m.baseline_price_per_1k : m.input_price_per_1k;
+          const afterRate = m.id === "default" ? (routeTier === "strong" ? m.baseline_price_per_1k : m.input_price_per_1k) : m.input_price_per_1k;
+          const before = (tokensBefore * baseRate) / 1000;
+          const after = (tokensAfter * afterRate) / 1000;
+          const saved = Math.max(0, before - after);
+          const tr = document.createElement("tr");
+          if (m.id === selectedModelId) tr.className = "bg-primary-container/15";
+          tr.innerHTML = `
+            <td class="px-3 py-2 font-semibold text-on-surface">${UI.escapeHtml(m.name)}</td>
+            <td class="px-3 py-2 text-on-surface-variant">${UI.escapeHtml(m.provider)}</td>
+            <td class="px-3 py-2 font-mono text-mono-sm text-right text-on-surface-variant">$${afterRate.toFixed(5)}</td>
+            <td class="px-3 py-2 font-mono text-mono-sm text-right text-on-surface-variant">$${before.toFixed(6)}</td>
+            <td class="px-3 py-2 font-mono text-mono-sm text-right text-on-surface">$${after.toFixed(6)}</td>
+            <td class="px-3 py-2 font-mono text-mono-sm text-right text-success font-semibold">$${saved.toFixed(6)}</td>
+          `;
+          modelTableBody.appendChild(tr);
+        });
+      }
+
+      async function refreshKpis(lastRetention) {
+        try {
+          const a = await UI.fetchAnalytics();
+          kpiRequests.textContent = a.total_requests.toLocaleString("en-US");
+          kpiTokens.textContent = a.total_tokens_saved.toLocaleString("en-US");
+          kpiCost.textContent = `$${a.total_cost_saved.toFixed(6)}`;
+          if (lastRetention !== undefined) kpiPii.textContent = `${lastRetention}%`;
+        } catch (_) {}
+      }
+
+      function inspectMediaFile(file) {
+        return new Promise((resolve) => {
+          const meta = { name: file.name, width: null, height: null, duration_seconds: null, thumbUrl: null };
+          if (file.type.startsWith("image/")) {
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => { meta.width = img.naturalWidth; meta.height = img.naturalHeight; meta.thumbUrl = url; resolve(meta); };
+            img.onerror = () => resolve(meta);
+            img.src = url;
+            return;
           }
+          if (file.type.startsWith("video/") || file.type.startsWith("audio/")) {
+            const url = URL.createObjectURL(file);
+            const el = document.createElement(file.type.startsWith("video/") ? "video" : "audio");
+            el.preload = "metadata";
+            el.onloadedmetadata = () => {
+              meta.duration_seconds = Number.isFinite(el.duration) ? Number(el.duration.toFixed(1)) : null;
+              URL.revokeObjectURL(url);
+              resolve(meta);
+            };
+            el.onerror = () => { URL.revokeObjectURL(url); resolve(meta); };
+            el.src = url;
+            return;
+          }
+          resolve(meta);
         });
-      } catch (_) {}
-    }
+      }
 
-    async function refreshAnalytics() {
-      try {
-        const res = await fetch("/v1/analytics");
-        if (!res.ok) return;
-        const a = await res.json();
-        document.getElementById("analytics-text").textContent =
-          `Session: ${a.total_requests} runs · ${a.total_tokens_saved} tokens saved ($${a.total_cost_saved.toFixed(6)})`;
-      } catch (_) {}
-    }
-
-    async function loadModels() {
-      try {
-        const res = await fetch("/v1/models");
-        if (!res.ok) return;
-        modelCatalog = await res.json();
-        modelInput.innerHTML = "";
-        const groups = new Map();
-        modelCatalog.forEach((m) => {
-          if (!groups.has(m.provider)) groups.set(m.provider, []);
-          groups.get(m.provider).push(m);
-        });
-        groups.forEach((items, provider) => {
-          const groupEl = document.createElement("optgroup");
-          groupEl.label = provider;
-          items.forEach((m) => {
-            const opt = document.createElement("option");
-            opt.value = m.id;
-            opt.textContent = m.id === "default"
-              ? m.name
-              : `${m.name} ($${m.input_price_per_1k}/1K)`;
-            groupEl.appendChild(opt);
-          });
-          modelInput.appendChild(groupEl);
-        });
-      } catch (_) {}
-    }
-
-    function renderModelSavingsTable(tokensBefore, tokensAfter, selectedModelId, routeTier) {
-      const tbody = document.getElementById("model-table-body");
-      tbody.innerHTML = "";
-      const active = modelCatalog.find((m) => m.id === selectedModelId);
-      document.getElementById("model-active-label").textContent = active
-        ? `Selected: ${active.name} (${active.note})`
-        : "";
-
-      modelCatalog.forEach((m) => {
-        const baselineRate = m.id === "default" ? m.baseline_price_per_1k : m.input_price_per_1k;
-        const afterRate = m.id === "default"
-          ? (routeTier === "strong" ? m.baseline_price_per_1k : m.input_price_per_1k)
-          : m.input_price_per_1k;
-        const before = (tokensBefore * baselineRate) / 1000;
-        const after = (tokensAfter * afterRate) / 1000;
-        const saved = Math.max(0, before - after);
-        const tr = document.createElement("tr");
-        if (m.id === selectedModelId) tr.className = "active-row";
-        tr.innerHTML = `
-          <td><strong>${m.name}</strong></td>
-          <td>${m.provider}</td>
-          <td>${m.encoding}</td>
-          <td>$${afterRate.toFixed(5)}</td>
-          <td>$${before.toFixed(6)}</td>
-          <td>$${after.toFixed(6)}</td>
-          <td style="color:var(--green); font-weight:600;">$${saved.toFixed(6)}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function inspectMediaFile(file) {
-      return new Promise((resolve) => {
-        const meta = { name: file.name, width: null, height: null, duration_seconds: null, thumbUrl: null };
-        if (file.type.startsWith("image/")) {
-          const url = URL.createObjectURL(file);
-          const img = new Image();
-          img.onload = () => {
-            meta.width = img.naturalWidth;
-            meta.height = img.naturalHeight;
-            meta.thumbUrl = url;
-            resolve(meta);
-          };
-          img.onerror = () => resolve(meta);
-          img.src = url;
+      function renderFileChips() {
+        if (!attachedFiles.length) {
+          fileListEl.classList.add("hidden");
+          fileListEl.innerHTML = "";
           return;
         }
-        if (file.type.startsWith("video/") || file.type.startsWith("audio/")) {
-          const url = URL.createObjectURL(file);
-          const el = document.createElement(file.type.startsWith("video/") ? "video" : "audio");
-          el.preload = "metadata";
-          el.onloadedmetadata = () => {
-            meta.duration_seconds = Number.isFinite(el.duration) ? Number(el.duration.toFixed(1)) : null;
-            URL.revokeObjectURL(url);
-            resolve(meta);
-          };
-          el.onerror = () => {
-            URL.revokeObjectURL(url);
-            resolve(meta);
-          };
-          el.src = url;
-          return;
+        fileListEl.classList.remove("hidden");
+        fileListEl.innerHTML = "";
+        attachedFiles.forEach((entry, idx) => {
+          const chip = document.createElement("div");
+          chip.className = "inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-body text-body-sm";
+          const kb = Math.max(1, Math.round(entry.file.size / 1024));
+          const extra = entry.meta.width ? `${entry.meta.width}x${entry.meta.height}px` : entry.meta.duration_seconds ? `${entry.meta.duration_seconds}s` : `${kb} KB`;
+          chip.innerHTML = `${entry.meta.thumbUrl ? `<img src="${entry.meta.thumbUrl}" class="w-4 h-4 rounded object-cover" alt="" />` : ""}` +
+            `<span>${UI.escapeHtml(entry.file.name)} <span class="text-on-surface-variant">(${extra})</span></span>` +
+            `<button type="button" class="text-on-surface-variant hover:text-error font-bold px-1">&times;</button>`;
+          chip.querySelector("button").addEventListener("click", () => {
+            if (entry.meta.thumbUrl) URL.revokeObjectURL(entry.meta.thumbUrl);
+            attachedFiles.splice(idx, 1);
+            renderFileChips();
+            runLiveOptimize({ track: false });
+          });
+          fileListEl.appendChild(chip);
+        });
+      }
+
+      async function addFiles(files) {
+        for (const f of Array.from(files)) {
+          const meta = await inspectMediaFile(f);
+          attachedFiles.push({ file: f, meta });
         }
-        resolve(meta);
+        renderFileChips();
+        runLiveOptimize({ track: false });
+      }
+
+      async function runLiveOptimize({ forceFit = null, track = false } = {}) {
+        const raw = rawInput.value;
+        UI.setActivePrompt(raw);
+        const budget = Math.max(0, Number(budgetInput.value || 0));
+        UI.setBudgetLimit(budget);
+
+        if (!raw.trim() && attachedFiles.length === 0) {
+          maskedView.textContent = "Your shorter, cleaner prompt will appear here automatically...";
+          origTokenPill.textContent = "0 tokens";
+          optTokenPill.textContent = "0 tokens";
+          livePiiBadge.textContent = "0% Tok";
+          wasteChips.innerHTML = '<span class="font-body text-body-sm text-outline">None yet</span>';
+          attachmentsSection.classList.add("hidden");
+          modelCompSection.classList.add("hidden");
+          lastAttachmentsPayload = [];
+          return null;
+        }
+
+        const modelId = modelSelect.value || UI.getSelectedModel();
+        const shouldFit = forceFit !== null ? forceFit : fitBudgetCheckbox.checked;
+
+        try {
+          let d;
+          let attachments = [];
+          let totalBefore;
+          let totalAfter;
+          let totalSavingPct;
+          let budgetObj;
+
+          if (attachedFiles.length > 0) {
+            const form = new FormData();
+            form.append("prompt", raw);
+            form.append("model", modelId);
+            form.append("budget_tokens", String(budget));
+            form.append("fit_budget", String(shouldFit));
+            form.append("track", String(track));
+            form.append("media_meta", JSON.stringify(attachedFiles.map((e) => ({
+              name: e.file.name,
+              width: e.meta.width,
+              height: e.meta.height,
+              duration_seconds: e.meta.duration_seconds,
+            }))));
+            attachedFiles.forEach((e) => form.append("files", e.file, e.file.name));
+            const res = await fetch("/v1/optimize/files", { method: "POST", body: form });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const payload = await res.json();
+            d = payload.prompt_result;
+            attachments = payload.attachments;
+            totalBefore = payload.total_tokens_before;
+            totalAfter = payload.total_tokens_after;
+            totalSavingPct = payload.total_saving_pct;
+            budgetObj = payload.budget;
+          } else {
+            d = await UI.postOptimize({ prompt: raw, model: modelId, budget_tokens: budget, fit_budget: shouldFit, track });
+            totalBefore = d.tokens_before;
+            totalAfter = d.tokens_after;
+            totalSavingPct = d.saving_pct;
+            budgetObj = d.budget;
+          }
+
+          lastAttachmentsPayload = attachments;
+          lastOptimizedText = d.optimized_prompt;
+          maskedView.textContent = d.optimized_prompt || "(Attachment-only optimization)";
+
+          origTokenPill.textContent = `${totalBefore} tokens`;
+          optTokenPill.textContent = `${totalAfter} tokens`;
+          livePiiBadge.textContent = `-${totalSavingPct}% Tok`;
+          routeTierPill.textContent = d.route_tier === "strong" ? "Smart Route: Deep Model" : "Smart Route: Fast Model";
+
+          if (budgetObj.exceeded) {
+            budgetWarningWrap.classList.remove("hidden");
+            budgetWarningBadge.textContent = `Over limit (${totalAfter}/${budgetObj.limit})`;
+          } else {
+            budgetWarningWrap.classList.add("hidden");
+          }
+
+          const isSafe = d.meaning_check.verdict === "safe";
+          meaningRetainedBadge.className = `inline-flex items-center gap-1.5 font-label text-label-sm ml-auto ${isSafe ? "text-success" : "text-warning"}`;
+          meaningRetainedText.textContent = isSafe
+            ? `${d.meaning_check.keyword_retention_pct}% Meaning Kept · Safe`
+            : `${d.meaning_check.keyword_retention_pct}% Meaning Kept · Review`;
+
+          const shownItems = d.waste.items.filter((it) => !it.startsWith("compacted:")).slice(0, 6);
+          wasteChips.innerHTML = shownItems.length
+            ? shownItems.map((it) => `<span class="px-2 py-0.5 rounded bg-warning-container/60 text-on-warning-container font-mono text-mono-sm">${UI.escapeHtml(it)}</span>`).join("")
+            : '<span class="font-body text-body-sm text-outline">No extra filler found</span>';
+
+          if (attachments.length > 0) {
+            attachmentsSection.classList.remove("hidden");
+            attachmentsSummaryPill.textContent = `${attachments.length} file(s)`;
+            attachmentsBody.innerHTML = attachments.map((att) => `
+              <tr>
+                <td class="px-3 py-2 font-semibold text-on-surface">${UI.escapeHtml(att.filename)}</td>
+                <td class="px-3 py-2 font-mono text-mono-sm text-primary">${UI.escapeHtml(att.category)}</td>
+                <td class="px-3 py-2 text-on-surface-variant">${UI.escapeHtml(att.detail)}</td>
+                <td class="px-3 py-2 font-mono text-right">${att.tokens_before}</td>
+                <td class="px-3 py-2 font-mono text-right text-secondary">${att.tokens_after}</td>
+                <td class="px-3 py-2 font-mono text-right text-success font-semibold">${att.saving_pct}%</td>
+                <td class="px-3 py-2 text-on-surface-variant">${UI.escapeHtml(att.tip)}</td>
+              </tr>
+            `).join("");
+            attachmentPreviews.innerHTML = attachments
+              .filter((att) => att.optimized_preview)
+              .map((att) => `
+                <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3">
+                  <div class="font-label text-label-sm text-secondary mb-1">Compressed Preview · ${UI.escapeHtml(att.filename)}</div>
+                  <pre class="font-mono text-mono-sm text-on-surface-variant whitespace-pre-wrap overflow-x-auto">${UI.escapeHtml(att.optimized_preview)}</pre>
+                </div>
+              `).join("");
+          } else {
+            attachmentsSection.classList.add("hidden");
+            attachmentPreviews.innerHTML = "";
+          }
+
+          renderModelSavingsTable(totalBefore, totalAfter, modelId, d.route_tier);
+          await refreshKpis(d.meaning_check.keyword_retention_pct);
+          return d;
+        } catch (err) {
+          maskedView.textContent = `Optimization error: ${err.message}`;
+          return null;
+        }
+      }
+
+      function schedulePreview() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => runLiveOptimize({ track: false }), 220);
+      }
+
+      browseFilesBtn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", async (e) => { await addFiles(e.target.files); fileInput.value = ""; });
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("border-primary"); });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("border-primary"));
+      dropzone.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("border-primary");
+        if (e.dataTransfer?.files?.length) await addFiles(e.dataTransfer.files);
       });
-    }
 
-    function renderFileChips() {
-      fileListEl.innerHTML = "";
-      attachedFiles.forEach((entry, idx) => {
-        const chip = document.createElement("div");
-        chip.className = "file-chip";
-        const sizeKb = Math.max(1, Math.round(entry.file.size / 1024));
-        const extra = entry.meta.width
-          ? `${entry.meta.width}x${entry.meta.height}px`
-          : entry.meta.duration_seconds
-            ? `${entry.meta.duration_seconds}s`
-            : `${sizeKb} KB`;
-        chip.innerHTML = `${entry.meta.thumbUrl ? `<img src="${entry.meta.thumbUrl}" alt="" />` : ""}` +
-          `<span>${entry.file.name} <span style="color:var(--muted);">(${extra})</span></span>` +
-          `<button type="button" class="file-remove" aria-label="Remove">&times;</button>`;
-        chip.querySelector(".file-remove").addEventListener("click", () => {
-          if (entry.meta.thumbUrl) URL.revokeObjectURL(entry.meta.thumbUrl);
-          attachedFiles.splice(idx, 1);
-          renderFileChips();
-        });
-        fileListEl.appendChild(chip);
+      rawInput.addEventListener("input", () => { sampleSelect.value = ""; schedulePreview(); });
+      budgetInput.addEventListener("change", () => runLiveOptimize({ track: false }));
+      fitBudgetCheckbox.addEventListener("change", () => runLiveOptimize({ track: false }));
+      refitBudgetBtn.addEventListener("click", () => { fitBudgetCheckbox.checked = true; runLiveOptimize({ forceFit: true, track: true }); });
+      providerFilter.addEventListener("change", () => {
+        if (lastTableArgs) renderModelSavingsTable(lastTableArgs.tokensBefore, lastTableArgs.tokensAfter, lastTableArgs.selectedModelId, lastTableArgs.routeTier);
       });
-    }
 
-    async function addSelectedFiles(fileList) {
-      for (const file of Array.from(fileList)) {
-        const meta = await inspectMediaFile(file);
-        attachedFiles.push({ file, meta });
-      }
-      renderFileChips();
-    }
-
-    browseFilesBtn.addEventListener("click", () => fileInput.click());
-    fileInput.addEventListener("change", async (e) => {
-      await addSelectedFiles(e.target.files);
-      fileInput.value = "";
-    });
-    dropzone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      dropzone.classList.add("dragover");
-    });
-    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
-    dropzone.addEventListener("drop", async (e) => {
-      e.preventDefault();
-      dropzone.classList.remove("dragover");
-      if (e.dataTransfer?.files?.length) {
-        await addSelectedFiles(e.dataTransfer.files);
-      }
-    });
-
-    async function runOptimize(forceFitBudget = null) {
-      clearError();
-      const prompt = promptInput.value;
-      if (!prompt.trim() && attachedFiles.length === 0) {
-        showError("Enter a prompt or attach a photo, video, or file before optimizing.");
-        return;
-      }
-      optimizeBtn.disabled = true;
-      try {
-        const selectedModelId = modelInput.value || "default";
-        const shouldFit = forceFitBudget !== null ? forceFitBudget : fitBudgetCheckbox.checked;
-        const budgetLimit = Math.max(0, Number(budgetInput.value || 0));
-
-        let d;
-        let attachments = [];
-        let displayTokensBefore;
-        let displayTokensAfter;
-        let displaySavingPct;
-        let displayCostBefore;
-        let displayCostAfter;
-        let displayBudget;
-
-        if (attachedFiles.length > 0) {
-          const form = new FormData();
-          form.append("prompt", prompt);
-          form.append("model", selectedModelId);
-          form.append("budget_tokens", String(budgetLimit));
-          form.append("fit_budget", String(shouldFit));
-          form.append("media_meta", JSON.stringify(attachedFiles.map((e) => ({
-            name: e.file.name,
-            width: e.meta.width,
-            height: e.meta.height,
-            duration_seconds: e.meta.duration_seconds,
-          }))));
-          attachedFiles.forEach((e) => form.append("files", e.file, e.file.name));
-
-          const res = await fetch("/v1/optimize/files", { method: "POST", body: form });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const payload = await res.json();
-          d = payload.prompt_result;
-          attachments = payload.attachments;
-          displayTokensBefore = payload.total_tokens_before;
-          displayTokensAfter = payload.total_tokens_after;
-          displaySavingPct = payload.total_saving_pct;
-          displayCostBefore = payload.total_cost_before;
-          displayCostAfter = payload.total_cost_after;
-          displayBudget = payload.budget;
-        } else {
-          const res = await fetch("/v1/optimize", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              prompt,
-              model: selectedModelId,
-              budget_tokens: budgetLimit,
-              fit_budget: shouldFit,
-            }),
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          d = await res.json();
-          displayTokensBefore = d.tokens_before;
-          displayTokensAfter = d.tokens_after;
-          displaySavingPct = d.saving_pct;
-          displayCostBefore = d.cost_before;
-          displayCostAfter = d.cost_after;
-          displayBudget = d.budget;
+      sampleSelect.addEventListener("change", () => {
+        if (sampleSelect.value && PRESETS[sampleSelect.value]) {
+          rawInput.value = PRESETS[sampleSelect.value];
+          runLiveOptimize({ track: false });
         }
-        hasOptimizedOnce = true;
+      });
 
-        const selectedModel = modelCatalog.find((m) => m.id === selectedModelId);
-        const tokensSaved = Math.max(0, displayTokensBefore - displayTokensAfter);
-        const costSaved = Math.max(0, displayCostBefore - displayCostAfter);
+      clearBtn.addEventListener("click", () => {
+        sampleSelect.value = "";
+        rawInput.value = "";
+        rawInput.focus();
+        liveAiSection.classList.add("hidden");
+        runLiveOptimize({ track: false });
+      });
 
-        document.getElementById("optimize-section").classList.remove("hidden");
-        document.getElementById("m-tokens").textContent = `${displayTokensBefore} -> ${displayTokensAfter}`;
-        document.getElementById("m-saving-pct").textContent =
-          `${tokensSaved} tokens saved (${displaySavingPct}%) · ${selectedModel ? selectedModel.encoding : "cl100k_base"}`;
-
-        document.getElementById("m-cost").textContent = `$${displayCostAfter.toFixed(6)}`;
-        document.getElementById("m-cost-sub").textContent =
-          `Saved $${costSaved.toFixed(6)} (from $${displayCostBefore.toFixed(6)} on ${selectedModel ? selectedModel.name : selectedModelId})`;
-
-        const badgeClass = d.meaning_check.verdict === "safe" ? "badge-safe" : "badge-review";
-        document.getElementById("m-meaning-badge").innerHTML =
-          `<span class="badge ${badgeClass}">${d.meaning_check.verdict}</span>`;
-        document.getElementById("m-retention").textContent =
-          `Keyword retention: ${d.meaning_check.keyword_retention_pct}%`;
-
-        const routeClass = d.route_tier === "strong" ? "badge-review" : "badge-info";
-        const budgetText = displayBudget.limit === 0
-          ? "No budget limit"
-          : displayBudget.exceeded
-            ? `Budget EXCEEDED (limit ${displayBudget.limit})`
-            : `Within budget (${displayTokensAfter}/${displayBudget.limit})`;
-        document.getElementById("m-route").innerHTML =
-          `<span class="badge ${routeClass}">${d.route_tier}</span>`;
-        document.getElementById("m-budget").innerHTML =
-          `${d.route_reason} · ${displayBudget.exceeded
-            ? `<span class="badge badge-danger">${budgetText}</span> <button id="refit-btn" type="button" class="sample-btn" style="margin-top:6px; border-color:var(--accent);">Refit Under Budget (&le; ${displayBudget.limit})</button>`
-            : budgetText}`;
-
-        const refitBtn = document.getElementById("refit-btn");
-        if (refitBtn) {
-          refitBtn.addEventListener("click", () => {
-            fitBudgetCheckbox.checked = true;
-            runOptimize(true);
-          });
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard && lastOptimizedText) navigator.clipboard.writeText(lastOptimizedText).catch(() => {});
+        const label = copyBtn.querySelector("span:last-child");
+        if (label) {
+          label.textContent = "Copied!";
+          setTimeout(() => { label.textContent = "Copy"; }, 1200);
         }
+      });
 
-        document.getElementById("optimized-output").textContent = d.optimized_prompt || "(No text prompt — attachment-only analysis)";
-        document.getElementById("meaning-flags").innerHTML = [
-          `Numbers kept: <strong>${d.meaning_check.numbers_kept ? "Yes" : "No"}</strong>`,
-          `Negations kept: <strong>${d.meaning_check.negations_kept ? "Yes" : "No"}</strong>`,
-          `Constraints kept: <strong>${d.meaning_check.constraints_kept ? "Yes" : "No"}</strong>`,
-        ].map(item => `<span>${item}</span>`).join("");
-
-        document.getElementById("waste-summary").textContent =
-          `Filler phrases: ${d.waste.filler_phrases} · Duplicate sentences: ${d.waste.duplicate_sentences} · Tokens wasted: ${d.waste.tokens_wasted}`;
-
-        const itemsEl = document.getElementById("waste-items");
-        itemsEl.innerHTML = "";
-        if (d.waste.items.length === 0) {
-          itemsEl.innerHTML = `<span class="metric-sub">No removable filler or duplicate sentences found.</span>`;
-        } else {
-          d.waste.items.forEach(item => {
-            const chip = document.createElement("span");
-            chip.className = "chip";
-            chip.textContent = item;
-            itemsEl.appendChild(chip);
-          });
+      copyAiReplyBtn.addEventListener("click", () => {
+        const text = liveAiReply.innerText || "";
+        if (navigator.clipboard && text) navigator.clipboard.writeText(text).catch(() => {});
+        const label = copyAiReplyBtn.querySelector("span:last-child");
+        if (label) {
+          label.textContent = "Copied!";
+          setTimeout(() => { label.textContent = "Copy"; }, 1200);
         }
+      });
 
-        const attCard = document.getElementById("attachments-card");
-        const attBody = document.getElementById("attachments-table-body");
-        const attPreviews = document.getElementById("attachment-previews");
-        attBody.innerHTML = "";
-        attPreviews.innerHTML = "";
-        if (attachments.length > 0) {
-          attCard.classList.remove("hidden");
-          const attBeforeSum = attachments.reduce((s, a) => s + a.tokens_before, 0);
-          const attAfterSum = attachments.reduce((s, a) => s + a.tokens_after, 0);
-          document.getElementById("attachments-total-label").textContent =
-            `${attachments.length} file(s): ${attBeforeSum} -> ${attAfterSum} tokens`;
-          attachments.forEach((att) => {
-            const tr = document.createElement("tr");
-            tr.innerHTML = `
-              <td><strong>${att.filename}</strong></td>
-              <td><span class="badge badge-info">${att.category}</span></td>
-              <td>${att.detail}</td>
-              <td>${att.tokens_before}</td>
-              <td>${att.tokens_after}</td>
-              <td style="color:var(--green); font-weight:600;">${att.saving_pct}%</td>
-              <td>${att.tip}</td>
-            `;
-            attBody.appendChild(tr);
-            if (att.optimized_preview) {
-              const box = document.createElement("div");
-              box.style.marginTop = "8px";
-              box.innerHTML = `<label>Compressed Preview: ${att.filename}</label><div class="pre-box"></div>`;
-              box.querySelector(".pre-box").textContent = att.optimized_preview;
-              attPreviews.appendChild(box);
-            }
-          });
-        } else {
-          attCard.classList.add("hidden");
+      runBtn.addEventListener("click", async () => {
+        runBtn.disabled = true;
+        runBtnLabel.textContent = "Sending...";
+        try {
+          const optRes = await runLiveOptimize({ track: true });
+          const textToSend = lastOptimizedText || rawInput.value.trim();
+          const attContext = lastAttachmentsPayload
+            .filter((a) => a.optimized_preview)
+            .map((a) => `\n[File: ${a.filename}]\n${a.optimized_preview}`)
+            .join("\n");
+          const fullDispatch = `${textToSend}${attContext}`.trim();
+          if (fullDispatch) {
+            liveAiSection.classList.remove("hidden");
+            liveAiReply.textContent = "Waiting for AI reply...";
+            const t0 = performance.now();
+            const gen = await UI.postGenerate({
+              prompt: fullDispatch,
+              tier: optRes ? optRes.route_tier : null,
+            });
+            const ms = Math.max(1, Math.round(performance.now() - t0));
+            liveAiMeta.textContent = `${gen.provider.toUpperCase()} · ${gen.route_tier.toUpperCase()} · ${ms}ms`;
+            liveAiReply.textContent = gen.reply;
+          }
+          runBtnLabel.textContent = "Done!";
+        } catch (err) {
+          liveAiSection.classList.remove("hidden");
+          liveAiReply.textContent = `Could not reach AI: ${err.message}`;
+          runBtnLabel.textContent = "Error";
+        } finally {
+          runBtn.disabled = false;
+          setTimeout(() => { runBtnLabel.textContent = "Optimize & Send"; }, 1200);
         }
+      });
 
-        renderModelSavingsTable(displayTokensBefore, displayTokensAfter, selectedModelId, d.route_tier);
-        refreshAnalytics();
-      } catch (err) {
-        showError(`Optimize failed: ${err.message}`);
-      } finally {
-        optimizeBtn.disabled = false;
-      }
-    }
-
-    optimizeBtn.addEventListener("click", () => runOptimize());
-    modelInput.addEventListener("change", () => {
-      if (hasOptimizedOnce) runOptimize();
-    });
-
-    compareBtn.addEventListener("click", async () => {
-      clearError();
-      const prompt = promptInput.value;
-      if (!prompt.trim()) {
-        showError("Enter a prompt before running the A/B lab.");
-        return;
-      }
-      compareBtn.disabled = true;
-      try {
-        const res = await fetch("/v1/compare", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt }),
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const d = await res.json();
-
-        document.getElementById("compare-section").classList.remove("hidden");
-        const verdictClass = d.verdict === "equivalent" ? "badge-safe" : "badge-review";
-        document.getElementById("compare-meta").innerHTML =
-          `<span class="badge ${verdictClass}">${d.verdict}</span> ` +
-          `<span class="metric-sub" style="margin-left:8px;">Similarity: ${d.similarity_pct}% · Tokens: ${d.tokens_original} -> ${d.tokens_optimized}</span>`;
-        document.getElementById("answer-original").textContent = d.answer_original;
-        document.getElementById("answer-optimized").textContent = d.answer_optimized;
-      } catch (err) {
-        showError(`Compare failed: ${err.message}`);
-      } finally {
-        compareBtn.disabled = false;
-      }
-    });
-
-    document.getElementById("context-trim-btn").addEventListener("click", async () => {
-      clearError();
-      const btn = document.getElementById("context-trim-btn");
-      btn.disabled = true;
-      const sampleMessages = [
-        { role: "system", content: "You are a concise backend assistant." },
-        { role: "user", content: "I hope you are doing well! Please tell me about CSS grid layout." },
-        { role: "assistant", content: "CSS grid is a two-dimensional layout system for web pages." },
-        { role: "user", content: "As I mentioned earlier, kindly explain Redis caching strategies and TTL." },
-        { role: "user", content: "Please summarize Redis caching TTL best practices in 3 bullets." }
-      ];
-      try {
-        const res = await fetch("/v1/context/trim", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            messages: sampleMessages,
-            max_tokens: Math.max(0, Number(document.getElementById("context-max-tokens").value || 0)),
-            model: modelInput.value || "default",
-          }),
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const d = await res.json();
-        document.getElementById("context-result").innerHTML =
-          `Kept <strong>${d.trimmed_messages.length}</strong> of ${sampleMessages.length} turns (dropped ${d.dropped_count}) · ` +
-          `Tokens: <strong>${d.tokens_before} -> ${d.tokens_after}</strong> (${d.saving_pct}% saved)` +
-          `<div class="pre-box" style="margin-top:8px;">${d.trimmed_messages.map(m => `[${m.role}] ${m.content}`).join("\n")}</div>`;
-      } catch (err) {
-        showError(`Context trim failed: ${err.message}`);
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    checkHealth();
-    refreshAnalytics();
-    loadModels();
-    loadSamples();
+      (async function init() {
+        await UI.initHealthBadge();
+        await UI.populateModelSelect(modelSelect, () => runLiveOptimize({ track: false }));
+        rawInput.value = UI.getActivePrompt(PRESETS.kyc);
+        budgetInput.value = String(UI.getBudgetLimit(0));
+        await runLiveOptimize({ track: false });
+      })();
+    })();
   </script>
-</body>
-</html>
+</body></html>
