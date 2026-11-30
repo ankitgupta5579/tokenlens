@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokenLens — Prompt Optimization Studio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a2e;
+      --surface-2: #19223b;
+      --border: #273252;
+      --text: #e6ecff;
+      --muted: #93a2c8;
+      --accent: #6c8cff;
+      --accent-hover: #839eff;
+      --green: #2dd4bf;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .dot.ok { background: var(--green); }
+    .dot.err { background: var(--red); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .samples-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sample-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .sample-btn:hover { border-color: var(--accent); }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    textarea, input, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr.active-row {
+      background: rgba(108, 140, 255, 0.12);
+    }
+
+    .dropzone {
+      margin-top: 12px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(108, 140, 255, 0.08);
+    }
+    .file-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
+    .file-chip img {
+      width: 24px;
+      height: 24px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .file-remove {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0 2px;
+    }
+    .file-remove:hover { color: var(--red); }
+
+    textarea {
+      min-height: 128px;
+      resize: vertical;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto auto;
+      gap: 12px;
+      align-items: end;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .controls { grid-template-columns: 1fr; }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #070b18;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .metric-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .metric-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-safe { background: rgba(45, 212, 191, 0.16); color: var(--green); }
+    .badge-review { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+    .badge-danger { background: rgba(248, 113, 113, 0.16); color: var(--red); }
+    .badge-info { background: rgba(108, 140, 255, 0.16); color: var(--accent); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 780px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .pre-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+      min-height: 88px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.8rem;
+    }
+
+    .check-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      margin-top: 8px;
+      color: var(--muted);
+    }
+
+    .hidden { display: none; }
+    .error-banner {
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: var(--red);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .limits-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>TokenLens Studio</h1>
+        <div class="subtitle">Cut LLM token waste, check meaning preservation, route tiers, optimize media/files, and A/B test outputs.</div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <div class="status-pill">
+          <span id="analytics-text">Session: 0 runs · 0 tokens saved</span>
+        </div>
+        <div class="status-pill">
+          <span id="health-dot" class="dot"></span>
+          <span id="health-text">Checking API...</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="error-box" class="error-banner hidden"></div>
+
+    <section class="card">
+      <label>Demo Prompts (Click to Load)</label>
+      <div id="samples-bar" class="samples-bar"></div>
+
+      <label for="prompt-input">Original Prompt</label>
+      <textarea id="prompt-input" placeholder="Paste a verbose prompt here..."></textarea>
+
+      <div id="dropzone" class="dropzone">
+        <div>
+          <strong style="font-size:0.88rem;">Attach Photos, Videos, Audio, Code or Docs</strong>
+          <div class="metric-sub" style="margin-top:2px;">Supports PNG/JPG/WebP, MP4/WebM, MP3/WAV, PDF, JSON, PY, TXT, LOG, MD</div>
+        </div>
+        <div>
+          <input id="file-input" type="file" multiple class="hidden"
+            accept="image/*,video/*,audio/*,.pdf,.txt,.md,.json,.py,.js,.ts,.csv,.log,.yaml,.yml,.html,.xml,.sql,.docx" />
+          <button id="browse-files-btn" class="btn btn-secondary" type="button" style="padding:8px 14px; font-size:0.84rem;">+ Add Files / Media</button>
+        </div>
+      </div>
+      <div id="file-list" class="file-list"></div>
+
+      <div class="controls">
+        <div>
+          <label for="model-input">Target Model (Cost Savings Mode)</label>
+          <select id="model-input">
+            <option value="default">Auto Router (Config Tier Pricing)</option>
+          </select>
+        </div>
+        <div>
+          <label for="budget-input">Budget Limit (tokens, 0 = no limit)</label>
+          <input id="budget-input" type="number" min="0" value="0" />
+        </div>
+        <button id="optimize-btn" class="btn btn-primary" type="button">Optimize Prompt</button>
+        <button id="compare-btn" class="btn btn-secondary" type="button">Run A/B Lab</button>
+      </div>
+      <div style="margin-top:10px; display:flex; align-items:center; gap:8px;">
+        <input id="fit-budget-checkbox" type="checkbox" style="width:auto;" />
+        <label for="fit-budget-checkbox" style="margin:0; cursor:pointer;">Auto-redefine prompt to fit under Budget Limit</label>
+      </div>
+    </section>
+
+    <section id="optimize-section" class="hidden">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Token Savings</div>
+          <div id="m-tokens" class="metric-value">-</div>
+          <div id="m-saving-pct" class="metric-sub">-</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Estimated Cost</div>
+          <div id="m-cost" class="metric-value">-</div>
+          <div id="m-cost-sub" class="metric-sub">-</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Meaning Check</div>
+          <div id="m-meaning-badge" class="metric-value">-</div>
+          <div id="m-retention" class="metric-sub">-</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Router &amp; Budget</div>
+          <div id="m-route" class="metric-value">-</div>
+          <div id="m-budget" class="metric-sub">-</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <label>Optimized Prompt</label>
+          <div id="optimized-output" class="pre-box"></div>
+          <div id="meaning-flags" class="check-row"></div>
+          <div class="limits-note">Heuristic check (numbers, negations, constraints, keyword retention) — not embedding similarity.</div>
+        </div>
+
+        <div class="card">
+          <label>Token Waste Detector</label>
+          <div id="waste-summary" class="metric-sub"></div>
+          <div id="waste-items" class="chips"></div>
+        </div>
+      </div>
+
+      <div id="attachments-card" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong>Attached Files &amp; Media Optimization</strong>
+          <span id="attachments-total-label" class="metric-sub"></span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Type</th>
+                <th>Details</th>
+                <th>Tokens Before</th>
+                <th>Tokens After</th>
+                <th>Saved</th>
+                <th>Optimization Tip</th>
+              </tr>
+            </thead>
+            <tbody id="attachments-table-body"></tbody>
+          </table>
+        </div>
+        <div id="attachment-previews" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>Estimated Savings Across Models</strong>
+          <span id="model-active-label" class="metric-sub"></span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Provider</th>
+                <th>Tokenizer</th>
+                <th>Rate / 1K</th>
+                <th>Cost Before</th>
+                <th>Cost After</th>
+                <th>Saved</th>
+              </tr>
+            </thead>
+            <tbody id="model-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare-section" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <strong>A/B Prompt Testing Lab</strong>
+        <div id="compare-meta"></div>
+      </div>
+      <div class="two-col">
+        <div>
+          <label>Answer (Original Prompt)</label>
+          <div id="answer-original" class="pre-box"></div>
+        </div>
+        <div>
+          <label>Answer (Optimized Prompt)</label>
+          <div id="answer-optimized" class="pre-box"></div>
+        </div>
+      </div>
+      <div class="limits-note">Similarity score uses word-set overlap (Jaccard); cached per prompt hash to save API quota.</div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <strong>Adaptive Context Manager (Multi-Turn Trimmer)</strong>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <label for="context-max-tokens" style="margin:0;">Max Tokens</label>
+          <input id="context-max-tokens" type="number" min="0" value="60" style="width:96px; padding:6px 10px;" />
+          <button id="context-trim-btn" class="btn btn-secondary" type="button">Test Trim</button>
+        </div>
+      </div>
+      <div id="context-result" class="metric-sub">Click "Test Trim" to compress and prune a sample 5-turn conversation within the token budget.</div>
+    </section>
+  </div>
+
+  <script>
+    const promptInput = document.getElementById("prompt-input");
+    const modelInput = document.getElementById("model-input");
+    const budgetInput = document.getElementById("budget-input");
+    const fitBudgetCheckbox = document.getElementById("fit-budget-checkbox");
+    const optimizeBtn = document.getElementById("optimize-btn");
+    const compareBtn = document.getElementById("compare-btn");
+    const errorBox = document.getElementById("error-box");
+    const fileInput = document.getElementById("file-input");
+    const browseFilesBtn = document.getElementById("browse-files-btn");
+    const dropzone = document.getElementById("dropzone");
+    const fileListEl = document.getElementById("file-list");
+    let attachedFiles = [];
+    let modelCatalog = [];
+    let hasOptimizedOnce = false;
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove("hidden");
+    }
+
+    function clearError() {
+      errorBox.classList.add("hidden");
+      errorBox.textContent = "";
+    }
+
+    async function checkHealth() {
+      const dot = document.getElementById("health-dot");
+      const text = document.getElementById("health-text");
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        if (res.ok && data.status === "ok") {
+          dot.className = "dot ok";
+          text.textContent = "API Online";
+          return;
+        }
+      } catch (_) {}
+      dot.className = "dot err";
+      text.textContent = "API Unreachable";
+    }
+
+    async function loadSamples() {
+      const bar = document.getElementById("samples-bar");
+      try {
+        const res = await fetch("/v1/samples");
+        if (!res.ok) return;
+        const samples = await res.json();
+        samples.forEach((sample, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sample-btn";
+          btn.textContent = sample.title;
+          btn.addEventListener("click", () => {
+            promptInput.value = sample.prompt;
+            clearError();
+          });
+          bar.appendChild(btn);
+          if (idx === 0 && !promptInput.value) {
+            promptInput.value = sample.prompt;
+          }
+        });
+      } catch (_) {}
+    }
+
+    async function refreshAnalytics() {
+      try {
+        const res = await fetch("/v1/analytics");
+        if (!res.ok) return;
+        const a = await res.json();
+        document.getElementById("analytics-text").textContent =
+          `Session: ${a.total_requests} runs · ${a.total_tokens_saved} tokens saved ($${a.total_cost_saved.toFixed(6)})`;
+      } catch (_) {}
+    }
+
+    async function loadModels() {
+      try {
+        const res = await fetch("/v1/models");
+        if (!res.ok) return;
+        modelCatalog = await res.json();
+        modelInput.innerHTML = "";
+        const groups = new Map();
+        modelCatalog.forEach((m) => {
+          if (!groups.has(m.provider)) groups.set(m.provider, []);
+          groups.get(m.provider).push(m);
+        });
+        groups.forEach((items, provider) => {
+          const groupEl = document.createElement("optgroup");
+          groupEl.label = provider;
+          items.forEach((m) => {
+            const opt = document.createElement("option");
+            opt.value = m.id;
+            opt.textContent = m.id === "default"
+              ? m.name
+              : `${m.name} ($${m.input_price_per_1k}/1K)`;
+            groupEl.appendChild(opt);
+          });
+          modelInput.appendChild(groupEl);
+        });
+      } catch (_) {}
+    }
+
+    function renderModelSavingsTable(tokensBefore, tokensAfter, selectedModelId, routeTier) {
+      const tbody = document.getElementById("model-table-body");
+      tbody.innerHTML = "";
+      const active = modelCatalog.find((m) => m.id === selectedModelId);
+      document.getElementById("model-active-label").textContent = active
+        ? `Selected: ${active.name} (${active.note})`
+        : "";
+
+      modelCatalog.forEach((m) => {
+        const baselineRate = m.id === "default" ? m.baseline_price_per_1k : m.input_price_per_1k;
+        const afterRate = m.id === "default"
+          ? (routeTier === "strong" ? m.baseline_price_per_1k : m.input_price_per_1k)
+          : m.input_price_per_1k;
+        const before = (tokensBefore * baselineRate) / 1000;
+        const after = (tokensAfter * afterRate) / 1000;
+        const saved = Math.max(0, before - after);
+        const tr = document.createElement("tr");
+        if (m.id === selectedModelId) tr.className = "active-row";
+        tr.innerHTML = `
+          <td><strong>${m.name}</strong></td>
+          <td>${m.provider}</td>
+          <td>${m.encoding}</td>
+          <td>$${afterRate.toFixed(5)}</td>
+          <td>$${before.toFixed(6)}</td>
+          <td>$${after.toFixed(6)}</td>
+          <td style="color:var(--green); font-weight:600;">$${saved.toFixed(6)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function inspectMediaFile(file) {
+      return new Promise((resolve) => {
+        const meta = { name: file.name, width: null, height: null, duration_seconds: null, thumbUrl: null };
+        if (file.type.startsWith("image/")) {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            meta.width = img.naturalWidth;
+            meta.height = img.naturalHeight;
+            meta.thumbUrl = url;
+            resolve(meta);
+          };
+          img.onerror = () => resolve(meta);
+          img.src = url;
+          return;
+        }
+        if (file.type.startsWith("video/") || file.type.startsWith("audio/")) {
+          const url = URL.createObjectURL(file);
+          const el = document.createElement(file.type.startsWith("video/") ? "video" : "audio");
+          el.preload = "metadata";
+          el.onloadedmetadata = () => {
+            meta.duration_seconds = Number.isFinite(el.duration) ? Number(el.duration.toFixed(1)) : null;
+            URL.revokeObjectURL(url);
+            resolve(meta);
+          };
+          el.onerror = () => {
+            URL.revokeObjectURL(url);
+            resolve(meta);
+          };
+          el.src = url;
+          return;
+        }
+        resolve(meta);
+      });
+    }
+
+    function renderFileChips() {
+      fileListEl.innerHTML = "";
+      attachedFiles.forEach((entry, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "file-chip";
+        const sizeKb = Math.max(1, Math.round(entry.file.size / 1024));
+        const extra = entry.meta.width
+          ? `${entry.meta.width}x${entry.meta.height}px`
+          : entry.meta.duration_seconds
+            ? `${entry.meta.duration_seconds}s`
+            : `${sizeKb} KB`;
+        chip.innerHTML = `${entry.meta.thumbUrl ? `<img src="${entry.meta.thumbUrl}" alt="" />` : ""}` +
+          `<span>${entry.file.name} <span style="color:var(--muted);">(${extra})</span></span>` +
+          `<button type="button" class="file-remove" aria-label="Remove">&times;</button>`;
+        chip.querySelector(".file-remove").addEventListener("click", () => {
+          if (entry.meta.thumbUrl) URL.revokeObjectURL(entry.meta.thumbUrl);
+          attachedFiles.splice(idx, 1);
+          renderFileChips();
+        });
+        fileListEl.appendChild(chip);
+      });
+    }
+
+    async function addSelectedFiles(fileList) {
+      for (const file of Array.from(fileList)) {
+        const meta = await inspectMediaFile(file);
+        attachedFiles.push({ file, meta });
+      }
+      renderFileChips();
+    }
+
+    browseFilesBtn.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", async (e) => {
+      await addSelectedFiles(e.target.files);
+      fileInput.value = "";
+    });
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer?.files?.length) {
+        await addSelectedFiles(e.dataTransfer.files);
+      }
+    });
+
+    async function runOptimize(forceFitBudget = null) {
+      clearError();
+      const prompt = promptInput.value;
+      if (!prompt.trim() && attachedFiles.length === 0) {
+        showError("Enter a prompt or attach a photo, video, or file before optimizing.");
+        return;
+      }
+      optimizeBtn.disabled = true;
+      try {
+        const selectedModelId = modelInput.value || "default";
+        const shouldFit = forceFitBudget !== null ? forceFitBudget : fitBudgetCheckbox.checked;
+        const budgetLimit = Math.max(0, Number(budgetInput.value || 0));
+
+        let d;
+        let attachments = [];
+        let displayTokensBefore;
+        let displayTokensAfter;
+        let displaySavingPct;
+        let displayCostBefore;
+        let displayCostAfter;
+        let displayBudget;
+
+        if (attachedFiles.length > 0) {
+          const form = new FormData();
+          form.append("prompt", prompt);
+          form.append("model", selectedModelId);
+          form.append("budget_tokens", String(budgetLimit));
+          form.append("fit_budget", String(shouldFit));
+          form.append("media_meta", JSON.stringify(attachedFiles.map((e) => ({
+            name: e.file.name,
+            width: e.meta.width,
+            height: e.meta.height,
+            duration_seconds: e.meta.duration_seconds,
+          }))));
+          attachedFiles.forEach((e) => form.append("files", e.file, e.file.name));
+
+          const res = await fetch("/v1/optimize/files", { method: "POST", body: form });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const payload = await res.json();
+          d = payload.prompt_result;
+          attachments = payload.attachments;
+          displayTokensBefore = payload.total_tokens_before;
+          displayTokensAfter = payload.total_tokens_after;
+          displaySavingPct = payload.total_saving_pct;
+          displayCostBefore = payload.total_cost_before;
+          displayCostAfter = payload.total_cost_after;
+          displayBudget = payload.budget;
+        } else {
+          const res = await fetch("/v1/optimize", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              prompt,
+              model: selectedModelId,
+              budget_tokens: budgetLimit,
+              fit_budget: shouldFit,
+            }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          d = await res.json();
+          displayTokensBefore = d.tokens_before;
+          displayTokensAfter = d.tokens_after;
+          displaySavingPct = d.saving_pct;
+          displayCostBefore = d.cost_before;
+          displayCostAfter = d.cost_after;
+          displayBudget = d.budget;
+        }
+        hasOptimizedOnce = true;
+
+        const selectedModel = modelCatalog.find((m) => m.id === selectedModelId);
+        const tokensSaved = Math.max(0, displayTokensBefore - displayTokensAfter);
+        const costSaved = Math.max(0, displayCostBefore - displayCostAfter);
+
+        document.getElementById("optimize-section").classList.remove("hidden");
+        document.getElementById("m-tokens").textContent = `${displayTokensBefore} -> ${displayTokensAfter}`;
+        document.getElementById("m-saving-pct").textContent =
+          `${tokensSaved} tokens saved (${displaySavingPct}%) · ${selectedModel ? selectedModel.encoding : "cl100k_base"}`;
+
+        document.getElementById("m-cost").textContent = `$${displayCostAfter.toFixed(6)}`;
+        document.getElementById("m-cost-sub").textContent =
+          `Saved $${costSaved.toFixed(6)} (from $${displayCostBefore.toFixed(6)} on ${selectedModel ? selectedModel.name : selectedModelId})`;
+
+        const badgeClass = d.meaning_check.verdict === "safe" ? "badge-safe" : "badge-review";
+        document.getElementById("m-meaning-badge").innerHTML =
+          `<span class="badge ${badgeClass}">${d.meaning_check.verdict}</span>`;
+        document.getElementById("m-retention").textContent =
+          `Keyword retention: ${d.meaning_check.keyword_retention_pct}%`;
+
+        const routeClass = d.route_tier === "strong" ? "badge-review" : "badge-info";
+        const budgetText = displayBudget.limit === 0
+          ? "No budget limit"
+          : displayBudget.exceeded
+            ? `Budget EXCEEDED (limit ${displayBudget.limit})`
+            : `Within budget (${displayTokensAfter}/${displayBudget.limit})`;
+        document.getElementById("m-route").innerHTML =
+          `<span class="badge ${routeClass}">${d.route_tier}</span>`;
+        document.getElementById("m-budget").innerHTML =
+          `${d.route_reason} · ${displayBudget.exceeded
+            ? `<span class="badge badge-danger">${budgetText}</span> <button id="refit-btn" type="button" class="sample-btn" style="margin-top:6px; border-color:var(--accent);">Refit Under Budget (&le; ${displayBudget.limit})</button>`
+            : budgetText}`;
+
+        const refitBtn = document.getElementById("refit-btn");
+        if (refitBtn) {
+          refitBtn.addEventListener("click", () => {
+            fitBudgetCheckbox.checked = true;
+            runOptimize(true);
+          });
+        }
+
+        document.getElementById("optimized-output").textContent = d.optimized_prompt || "(No text prompt — attachment-only analysis)";
+        document.getElementById("meaning-flags").innerHTML = [
+          `Numbers kept: <strong>${d.meaning_check.numbers_kept ? "Yes" : "No"}</strong>`,
+          `Negations kept: <strong>${d.meaning_check.negations_kept ? "Yes" : "No"}</strong>`,
+          `Constraints kept: <strong>${d.meaning_check.constraints_kept ? "Yes" : "No"}</strong>`,
+        ].map(item => `<span>${item}</span>`).join("");
+
+        document.getElementById("waste-summary").textContent =
+          `Filler phrases: ${d.waste.filler_phrases} · Duplicate sentences: ${d.waste.duplicate_sentences} · Tokens wasted: ${d.waste.tokens_wasted}`;
+
+        const itemsEl = document.getElementById("waste-items");
+        itemsEl.innerHTML = "";
+        if (d.waste.items.length === 0) {
+          itemsEl.innerHTML = `<span class="metric-sub">No removable filler or duplicate sentences found.</span>`;
+        } else {
+          d.waste.items.forEach(item => {
+            const chip = document.createElement("span");
+            chip.className = "chip";
+            chip.textContent = item;
+            itemsEl.appendChild(chip);
+          });
+        }
+
+        const attCard = document.getElementById("attachments-card");
+        const attBody = document.getElementById("attachments-table-body");
+        const attPreviews = document.getElementById("attachment-previews");
+        attBody.innerHTML = "";
+        attPreviews.innerHTML = "";
+        if (attachments.length > 0) {
+          attCard.classList.remove("hidden");
+          const attBeforeSum = attachments.reduce((s, a) => s + a.tokens_before, 0);
+          const attAfterSum = attachments.reduce((s, a) => s + a.tokens_after, 0);
+          document.getElementById("attachments-total-label").textContent =
+            `${attachments.length} file(s): ${attBeforeSum} -> ${attAfterSum} tokens`;
+          attachments.forEach((att) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><strong>${att.filename}</strong></td>
+              <td><span class="badge badge-info">${att.category}</span></td>
+              <td>${att.detail}</td>
+              <td>${att.tokens_before}</td>
+              <td>${att.tokens_after}</td>
+              <td style="color:var(--green); font-weight:600;">${att.saving_pct}%</td>
+              <td>${att.tip}</td>
+            `;
+            attBody.appendChild(tr);
+            if (att.optimized_preview) {
+              const box = document.createElement("div");
+              box.style.marginTop = "8px";
+              box.innerHTML = `<label>Compressed Preview: ${att.filename}</label><div class="pre-box"></div>`;
+              box.querySelector(".pre-box").textContent = att.optimized_preview;
+              attPreviews.appendChild(box);
+            }
+          });
+        } else {
+          attCard.classList.add("hidden");
+        }
+
+        renderModelSavingsTable(displayTokensBefore, displayTokensAfter, selectedModelId, d.route_tier);
+        refreshAnalytics();
+      } catch (err) {
+        showError(`Optimize failed: ${err.message}`);
+      } finally {
+        optimizeBtn.disabled = false;
+      }
+    }
+
+    optimizeBtn.addEventListener("click", () => runOptimize());
+    modelInput.addEventListener("change", () => {
+      if (hasOptimizedOnce) runOptimize();
+    });
+
+    compareBtn.addEventListener("click", async () => {
+      clearError();
+      const prompt = promptInput.value;
+      if (!prompt.trim()) {
+        showError("Enter a prompt before running the A/B lab.");
+        return;
+      }
+      compareBtn.disabled = true;
+      try {
+        const res = await fetch("/v1/compare", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const d = await res.json();
+
+        document.getElementById("compare-section").classList.remove("hidden");
+        const verdictClass = d.verdict === "equivalent" ? "badge-safe" : "badge-review";
+        document.getElementById("compare-meta").innerHTML =
+          `<span class="badge ${verdictClass}">${d.verdict}</span> ` +
+          `<span class="metric-sub" style="margin-left:8px;">Similarity: ${d.similarity_pct}% · Tokens: ${d.tokens_original} -> ${d.tokens_optimized}</span>`;
+        document.getElementById("answer-original").textContent = d.answer_original;
+        document.getElementById("answer-optimized").textContent = d.answer_optimized;
+      } catch (err) {
+        showError(`Compare failed: ${err.message}`);
+      } finally {
+        compareBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("context-trim-btn").addEventListener("click", async () => {
+      clearError();
+      const btn = document.getElementById("context-trim-btn");
+      btn.disabled = true;
+      const sampleMessages = [
+        { role: "system", content: "You are a concise backend assistant." },
+        { role: "user", content: "I hope you are doing well! Please tell me about CSS grid layout." },
+        { role: "assistant", content: "CSS grid is a two-dimensional layout system for web pages." },
+        { role: "user", content: "As I mentioned earlier, kindly explain Redis caching strategies and TTL." },
+        { role: "user", content: "Please summarize Redis caching TTL best practices in 3 bullets." }
+      ];
+      try {
+        const res = await fetch("/v1/context/trim", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messages: sampleMessages,
+            max_tokens: Math.max(0, Number(document.getElementById("context-max-tokens").value || 0)),
+            model: modelInput.value || "default",
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const d = await res.json();
+        document.getElementById("context-result").innerHTML =
+          `Kept <strong>${d.trimmed_messages.length}</strong> of ${sampleMessages.length} turns (dropped ${d.dropped_count}) · ` +
+          `Tokens: <strong>${d.tokens_before} -> ${d.tokens_after}</strong> (${d.saving_pct}% saved)` +
+          `<div class="pre-box" style="margin-top:8px;">${d.trimmed_messages.map(m => `[${m.role}] ${m.content}`).join("\n")}</div>`;
+      } catch (err) {
+        showError(`Context trim failed: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    checkHealth();
+    refreshAnalytics();
+    loadModels();
+    loadSamples();
+  </script>
+</body>
+</html>

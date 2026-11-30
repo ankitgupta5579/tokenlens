@@ -1,0 +1,217 @@
+"""Rule-based prompt compressor preserving numbers, negations, and quoted text."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from app.optimizer.tokens import count_tokens
+
+_QUOTED_TEXT_RE = re.compile(
+    r'"[^"\n]*"|(?<![A-Za-z0-9])\'[^\'\n]+\'(?![A-Za-z0-9])'
+)
+
+# Multi-word fillers ordered longest-first; matches never include numbers or negations.
+_FILLER_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\b(i\s+was\s+wondering\s+if\s+you\s+could)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(i\s+hope\s+you\s+are\s+doing\s+well)\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b(thank\s+you\s+in\s+advance)\b[\s,!.]*", re.IGNORECASE),
+    re.compile(r"\b(as\s+i\s+mentioned\s+earlier)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(kindly)\b[\s,]*", re.IGNORECASE),
+    re.compile(r"\b(please)\b[\s,]*", re.IGNORECASE),
+)
+
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+
+
+@dataclass(frozen=True)
+class CompressionResult:
+    """Result of rule-based prompt compression."""
+
+    compressed_text: str
+    removed_items: list[str]
+    filler_phrases: int
+    duplicate_sentences: int
+
+
+def _protect_quotes(text: str) -> tuple[str, dict[str, str]]:
+    """Temporarily replace quoted spans with opaque sentinels so rules never alter them."""
+    quote_to_sentinel: dict[str, str] = {}
+    sentinel_to_quote: dict[str, str] = {}
+
+    def _replace(match: re.Match[str]) -> str:
+        quoted = match.group(0)
+        sentinel = quote_to_sentinel.get(quoted)
+        if sentinel is None:
+            sentinel = f"\x00QT{len(quote_to_sentinel)}\x00"
+            quote_to_sentinel[quoted] = sentinel
+            sentinel_to_quote[sentinel] = quoted
+        return sentinel
+
+    return _QUOTED_TEXT_RE.sub(_replace, text), sentinel_to_quote
+
+
+def _restore_quotes(text: str, sentinels: dict[str, str]) -> str:
+    for sentinel, quoted in sentinels.items():
+        text = text.replace(sentinel, quoted)
+    return text
+
+
+def compress(text: str) -> CompressionResult:
+    """Remove filler phrases, collapse whitespace, and drop duplicate sentences.
+
+    Numbers, negations, and quoted spans are preserved intact.
+    """
+    if not text or not text.strip():
+        return CompressionResult(
+            compressed_text="",
+            removed_items=[],
+            filler_phrases=0,
+            duplicate_sentences=0,
+        )
+
+    protected, sentinels = _protect_quotes(text)
+    removed_items: list[str] = []
+    filler_count = 0
+
+    for pattern in _FILLER_PATTERNS:
+
+        def _collect_and_strip(match: re.Match[str]) -> str:
+            nonlocal filler_count
+            phrase = re.sub(r"\s+", " ", match.group(1)).strip()
+            removed_items.append(phrase)
+            filler_count += 1
+            return " "
+
+        protected = pattern.sub(_collect_and_strip, protected)
+
+    # Clean up spacing and punctuation artifacts caused by stripping filler clauses.
+    protected = re.sub(r"\s+([,.!?;:])", r"\1", protected)
+    protected = re.sub(r",\s*([.!?])", r"\1", protected)
+    protected = re.sub(r"([.!?])\s*[,.!?;:]+", r"\1", protected)
+    protected = re.sub(r"([.!?]\s+)[,.;:]+", r"\1", protected)
+    protected = re.sub(r"^[\s,.;:!?]+", "", protected)
+    protected = re.sub(r"\s+", " ", protected).strip()
+
+    restored = _restore_quotes(protected, sentinels)
+
+    sentences = _SENTENCE_SPLIT_RE.split(restored) if restored else []
+    seen: set[str] = set()
+    kept: list[str] = []
+    duplicate_count = 0
+
+    for sentence in sentences:
+        cleaned = sentence.strip()
+        if not cleaned:
+            continue
+        normalized = re.sub(r"\s+", " ", cleaned).lower()
+        if normalized in seen:
+            duplicate_count += 1
+            removed_items.append(cleaned)
+            continue
+        seen.add(normalized)
+        kept.append(cleaned)
+
+    compressed_text = re.sub(r"\s+", " ", " ".join(kept)).strip()
+    return CompressionResult(
+        compressed_text=compressed_text,
+        removed_items=removed_items,
+        filler_phrases=filler_count,
+        duplicate_sentences=duplicate_count,
+    )
+
+
+_COMPACT_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bin\s+JSON\s+format\b", re.IGNORECASE), "JSON"),
+    (re.compile(r"\bin\s+(?:a\s+)?markdown\s+table\b", re.IGNORECASE), "markdown table"),
+    (re.compile(r"\bmain\s+benefits\s+of\b", re.IGNORECASE), "benefits of"),
+    (re.compile(r"\bconcrete\s+examples\b", re.IGNORECASE), "examples"),
+    (re.compile(r"\bkeep\s+at\s+least\b", re.IGNORECASE), "at least"),
+    (re.compile(r"\bkeep\s+at\s+most\b", re.IGNORECASE), "at most"),
+    (re.compile(r"\bkeep\s+it\s+concise\b[,.!?]*", re.IGNORECASE), ""),
+    (re.compile(r"\bsummarize\s+the\b", re.IGNORECASE), "summarize"),
+    (re.compile(r"\band\s+(?=at\s+least|at\s+most|not\b)", re.IGNORECASE), ""),
+    (re.compile(r"\bmarketing\s+fluff\b", re.IGNORECASE), "fluff"),
+)
+
+_CLAUSE_SPLIT_RE = re.compile(r"(?<=[.;!?])\s+|,\s+")
+_ARTICLE_RE = re.compile(r"\b(?:the|a|an|very|really|basically|actually)\b\s*", re.IGNORECASE)
+
+
+def _dedupe_clauses(text: str) -> tuple[str, list[str]]:
+    """Drop duplicate sentences or repeated sub-clauses while preserving order."""
+    parts = [p.strip() for p in _CLAUSE_SPLIT_RE.split(text) if p.strip()]
+    seen: set[str] = set()
+    kept: list[str] = []
+    removed: list[str] = []
+
+    for part in parts:
+        core = re.sub(r"^(?:and|also)\s+", "", part, flags=re.IGNORECASE).strip()
+        norm = re.sub(r"[\s.!?,;:]+$", "", core.lower())
+        norm = re.sub(r"\s+", " ", norm)
+        if not norm:
+            continue
+        if norm in seen:
+            removed.append(part)
+            continue
+        seen.add(norm)
+        kept.append(part)
+
+    joined = ". ".join(p.rstrip(". ") for p in kept)
+    if joined and text.rstrip().endswith((".", "!", "?")):
+        joined += text.rstrip()[-1]
+    return re.sub(r"\s+", " ", joined).strip(), removed
+
+
+def condense_to_budget(
+    text: str,
+    budget_tokens: int,
+    encoding_name: str = "cl100k_base",
+) -> tuple[str, list[str]]:
+    """Aggressively condense compressed text to fit within budget_tokens.
+
+    Applies clause deduplication, compact phrasing, filler article stripping, and
+    only falls back to token trimming if still above budget.
+    """
+    if budget_tokens <= 0 or count_tokens(text, encoding_name=encoding_name) <= budget_tokens:
+        return text, []
+
+    removed: list[str] = []
+    candidate, dup_clauses = _dedupe_clauses(text)
+    removed.extend(dup_clauses)
+
+    if count_tokens(candidate, encoding_name=encoding_name) <= budget_tokens:
+        return candidate, removed
+
+    # Apply compact phrasing rules sequentially until within budget.
+    protected, sentinels = _protect_quotes(candidate)
+    for pattern, replacement in _COMPACT_RULES:
+        if count_tokens(_restore_quotes(protected, sentinels), encoding_name=encoding_name) <= budget_tokens:
+            break
+        if pattern.search(protected):
+            protected = pattern.sub(replacement, protected)
+            protected = re.sub(r"\s+([,.!?;:])", r"\1", protected)
+            protected = re.sub(r"[,.]\s*([.!?])", r"\1", protected)
+            protected = re.sub(r"\s+", " ", protected).strip()
+            removed.append(f"compacted:{pattern.pattern}")
+
+    candidate = _restore_quotes(protected, sentinels)
+    if count_tokens(candidate, encoding_name=encoding_name) <= budget_tokens:
+        return candidate, removed
+
+    # Strip non-essential filler articles/adverbs if still over budget.
+    protected, sentinels = _protect_quotes(candidate)
+    stripped = _ARTICLE_RE.sub("", protected)
+    stripped = re.sub(r"\s+", " ", stripped).strip()
+    candidate = _restore_quotes(stripped, sentinels)
+    if count_tokens(candidate, encoding_name=encoding_name) <= budget_tokens:
+        removed.append("stripped filler articles")
+        return candidate, removed
+
+    # Final hard-cap word trim from the end to strictly respect budget_tokens.
+    words = candidate.split()
+    while words and count_tokens(" ".join(words), encoding_name=encoding_name) > budget_tokens:
+        words.pop()
+    trimmed = " ".join(words).rstrip(",;:")
+    removed.append("trimmed tail to budget")
+    return trimmed, removed

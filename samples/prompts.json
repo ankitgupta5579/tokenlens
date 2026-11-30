@@ -1,0 +1,27 @@
+[
+  {
+    "id": "api-json-summary",
+    "title": "JSON Summary with Constraints (Cheap)",
+    "prompt": "I hope you are doing well! I was wondering if you could please kindly summarize the 3 main benefits of caching in JSON format in 50 words. Do not include marketing fluff, and keep at least 2 concrete examples. As I mentioned earlier, keep it concise. Keep at least 2 concrete examples. Thank you in advance!"
+  },
+  {
+    "id": "debug-step-by-step",
+    "title": "Step-by-Step Code Debug (Strong)",
+    "prompt": "I hope you are doing well. Please kindly debug this Python retry loop step by step and compare 2 safer fixes. Never retry on HTTP 400 errors, and make sure there are at most 3 retries with exponential backoff. Please write bullets only. Please write bullets only. Thank you in advance!"
+  },
+  {
+    "id": "quoted-string-preservation",
+    "title": "Quoted Text & Negation Preservation (Cheap)",
+    "prompt": "Please kindly review the onboarding greeting \"I hope you are doing well, please click continue\" and explain why it must not exceed 12 words. As I mentioned earlier, keep the quoted text \"I hope you are doing well, please click continue\" unchanged. Thank you in advance."
+  },
+  {
+    "id": "sql-compare-analysis",
+    "title": "Query Plan Analysis (Strong)",
+    "prompt": "I was wondering if you could please analyze and compare B-tree vs hash indexes for a 10 million row PostgreSQL orders table. Output a markdown table with exactly 4 rows, and do not recommend hash indexes for range queries. Output a markdown table with exactly 4 rows. Thank you in advance!"
+  },
+  {
+    "id": "legal-checklist-budget",
+    "title": "SaaS Terms Review (Strong + Budget Test)",
+    "prompt": "I hope you are doing well! Please kindly review our synthetic SaaS SLA draft for legal risk and list exactly 5 clauses we must clarify. Do not omit data retention limits of 90 days or uptime guarantees of 99.9 percent. As I mentioned earlier, format as bullets. Format as bullets. Thank you in advance!"
+  }
+]
